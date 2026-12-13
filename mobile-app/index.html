@@ -25,7 +25,9 @@ tailwind.config = {
 }
 </script>
 <style>
-  body { font-family: "Hind Siliguri", sans-serif; }
+  body { font-family: "Hind Siliguri", sans-serif; overflow-wrap: break-word; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
   /* Language switch (CSS only) — English is default */
   body:has(#lang-bn:checked) .en { display: none !important; }
   body:not(:has(#lang-bn:checked)) .bn { display: none !important; }
@@ -38,15 +40,15 @@ tailwind.config = {
   body:has(#lang-bn:checked) .lang-card[for="lang-bn"] .tick { display: inline-block; }
 
   .tricolor-bar { background: linear-gradient(90deg,#F58220 0 33.3%,#ffffff 33.3% 66.6%,#1E8E3E 66.6%); }
-  .phone { width: 300px; height: 630px; border-radius: 46px; background: #0D1222; padding: 10px; box-shadow: 0 30px 60px -25px rgba(10,18,64,.55), inset 0 0 0 2px #2A3150; flex-shrink: 0; }
-  .screen { position: relative; height: 100%; border-radius: 37px; overflow: hidden; background: #fff; display: flex; flex-direction: column; font-size: 14px; }
-  .notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 92px; height: 24px; background: #0D1222; border-radius: 9999px; z-index: 20; }
-  .statusbar { height: 40px; padding: 12px 22px 0; display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; flex-shrink: 0; }
-  .scroll { flex: 1; overflow-y: auto; scrollbar-width: none; }
+  .phone { width: 288px; height: 590px; border-radius: 38px; background: #0D1222; padding: 8px; box-shadow: 0 22px 45px -20px rgba(10,18,64,.48), inset 0 0 0 2px #2A3150; flex-shrink: 0; }
+  .screen { position: relative; height: 100%; border-radius: 30px; overflow: hidden; background: #fff; display: flex; flex-direction: column; font-size: 13px; line-height: 1.35; }
+  .notch { position: absolute; top: 6px; left: 50%; transform: translateX(-50%); width: 76px; height: 18px; background: #0D1222; border-radius: 9999px; z-index: 20; }
+  .statusbar { height: 30px; padding: 7px 18px 0; display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+  .scroll { flex: 1; overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }
   .scroll::-webkit-scrollbar { display: none; }
   .spin-slow { animation: spin 30s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
-  .sos-ring { box-shadow: 0 0 0 10px rgba(220,38,38,.15), 0 0 0 22px rgba(220,38,38,.08); }
-  .pulse { animation: pulse 1.8s infinite; } @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,.6);} 70% { box-shadow: 0 0 0 26px rgba(220,38,38,0);} 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0);} }
+  .sos-ring { box-shadow: 0 0 0 8px rgba(220,38,38,.14), 0 0 0 18px rgba(220,38,38,.07); }
+  .pulse { animation: pulse 1.8s infinite; } @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(220,38,38,.6);} 70% { box-shadow: 0 0 0 20px rgba(220,38,38,0);} 100% { box-shadow: 0 0 0 0 rgba(220,38,38,0);} }
   .step-no { background: linear-gradient(135deg,#F58220,#D96A0B); }
 </style>
 </head>
@@ -72,153 +74,135 @@ tailwind.config = {
   </defs>
 </svg>
 
-<!-- Flow summary -->
-<section class="max-w-7xl mx-auto px-4 pt-10">
-  <div class="rounded-3xl bg-white ring-1 ring-slate-200 p-5 overflow-x-auto">
-    <ol class="flex items-center gap-2 text-sm font-semibold whitespace-nowrap min-w-max">
-      <li class="flex items-center gap-2 rounded-full bg-saffron-50 text-saffron-700 px-3 py-1.5"><i class="ri-qr-scan-2-line"></i> <span class="en">Scan QR</span><span class="bn">QR স্ক্যান</span></li><i class="ri-arrow-right-line text-slate-400"></i>
-      <li class="flex items-center gap-2 rounded-full bg-saffron-50 text-saffron-700 px-3 py-1.5"><i class="ri-translate-2"></i> <span class="en">Language</span><span class="bn">ভাষা</span></li><i class="ri-arrow-right-line text-slate-400"></i>
-      <li class="flex items-center gap-2 rounded-full bg-saffron-50 text-saffron-700 px-3 py-1.5"><i class="ri-smartphone-line"></i> <span class="en">Mobile + OTP</span><span class="bn">মোবাইল + OTP</span></li><i class="ri-arrow-right-line text-slate-400"></i>
-      <li class="flex items-center gap-2 rounded-full bg-saffron-50 text-saffron-700 px-3 py-1.5"><i class="ri-user-add-line"></i> <span class="en">Register</span><span class="bn">নিবন্ধন</span></li><i class="ri-arrow-right-line text-slate-400"></i>
-      <li class="flex items-center gap-2 rounded-full bg-amber-50 text-amber-700 px-3 py-1.5"><i class="ri-shield-user-line"></i> <span class="en">Panchayat verifies</span><span class="bn">পঞ্চায়েত যাচাই</span></li><i class="ri-arrow-right-line text-slate-400"></i>
-      <li class="flex items-center gap-2 rounded-full bg-chakra-50 text-chakra-600 px-3 py-1.5"><i class="ri-home-5-line"></i> <span class="en">Home</span><span class="bn">হোম</span></li><i class="ri-arrow-right-line text-slate-400"></i>
-      <li class="flex items-center gap-2 rounded-full bg-red-50 text-red-600 px-3 py-1.5"><i class="ri-alarm-warning-line"></i> SOS</li>
-      <li class="flex items-center gap-2 rounded-full bg-indigreen-50 text-indigreen-700 px-3 py-1.5"><i class="ri-home-office-line"></i> <span class="en">Tax dues</span><span class="bn">কর বকেয়া</span></li>
-      <li class="flex items-center gap-2 rounded-full bg-indigreen-50 text-indigreen-700 px-3 py-1.5"><i class="ri-store-3-line"></i> <span class="en">Trade</span><span class="bn">ট্রেড</span></li>
-      <li class="flex items-center gap-2 rounded-full bg-indigreen-50 text-indigreen-700 px-3 py-1.5"><i class="ri-calendar-event-line"></i> <span class="en">Camps</span><span class="bn">ক্যাম্প</span></li>
-    </ol>
-  </div>
-</section>
-
 <!-- =========================================================
      GROUP 1 : START & REGISTRATION
      ========================================================= -->
-<section id="start" class="max-w-7xl mx-auto px-4 py-12">
+<section id="start" class="max-w-7xl mx-auto px-4 py-8">
   <div class="flex items-center gap-3">
-    <span class="step-no w-12 h-12 rounded-2xl text-white grid place-items-center font-display font-extrabold text-2xl">1</span>
-    <div><h2 class="font-display font-extrabold text-2xl text-chakra-700"><span class="en">Start &amp; Registration</span><span class="bn">শুরু ও নিবন্ধন</span></h2><p class="text-slate-500 text-sm"><span class="en">Register once — everything unlocks after the Panchayat verifies you</span><span class="bn">একবার নিবন্ধন — পঞ্চায়েত যাচাই করলে সব সুবিধা খুলে যাবে</span></p></div>
+    <span class="step-no w-10 h-10 rounded-xl text-white grid place-items-center font-display font-extrabold text-xl">1</span>
+    <div><h2 class="font-display font-extrabold text-xl text-chakra-700"><span class="en">Start &amp; Registration</span><span class="bn">শুরু ও নিবন্ধন</span></h2><p class="text-slate-500 text-xs"><span class="en">Register once — everything unlocks after the Panchayat verifies you</span><span class="bn">একবার নিবন্ধন — পঞ্চায়েত যাচাই করলে সব সুবিধা খুলে যাবে</span></p></div>
   </div>
 
-  <div class="mt-8 flex gap-8 overflow-x-auto pb-6 snap-x">
+  <div class="mt-5 flex gap-6 overflow-x-auto pb-4 snap-x">
 
     <!-- 1 Splash -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-chakra-600 text-white text-sm grid place-items-center">1</span> <span class="en">Opening screen</span><span class="bn">খোলার পাতা</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-chakra-600 text-white text-xs grid place-items-center">1</span> <span class="en">Opening screen</span><span class="bn">খোলার পাতা</span></figcaption>
       <div class="phone"><div class="screen" style="background:linear-gradient(180deg,#FFE3C4 0%,#fff 38%,#fff 60%,#CDEBD3 100%)">
         <div class="notch"></div>
-        <div class="flex-1 flex flex-col items-center justify-center text-center px-6">
-          <div class="w-36 h-36 rounded-full bg-white shadow-xl grid place-items-center"><svg class="w-28 h-28 text-chakra-500 spin-slow"><use href="#chakra"/></svg></div>
-          <h3 class="mt-6 font-display font-extrabold text-2xl text-chakra-700 leading-tight"><span class="en">Bilkanda II<br>Citizen App</span><span class="bn">বিলকান্দা-২<br>নাগরিক অ্যাপ</span></h3>
-          <p class="text-slate-500 text-sm mt-1"><span class="en">বিলকান্দা-২ গ্রাম পঞ্চায়েত</span><span class="bn">Bilkanda II Gram Panchayat</span></p>
-          <span class="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-indigreen-700 bg-indigreen-50 rounded-full px-3 py-1"><i class="ri-shield-check-fill"></i> <span class="en">Official Panchayat app</span><span class="bn">পঞ্চায়েতের আধিকারিক অ্যাপ</span></span>
+        <div class="flex-1 flex flex-col items-center justify-center text-center px-5">
+          <div class="w-28 h-28 rounded-full bg-white shadow-lg grid place-items-center overflow-hidden"><svg class="w-20 h-20 text-chakra-500 spin-slow"><use href="#chakra"/></svg></div>
+          <h3 class="mt-4 font-display font-extrabold text-xl text-chakra-700 leading-tight"><span class="en">Bilkanda II<br>Citizen App</span><span class="bn">বিলকান্দা-২<br>নাগরিক অ্যাপ</span></h3>
+          <p class="text-slate-500 text-xs mt-1"><span class="en">বিলকান্দা-২ গ্রাম পঞ্চায়েত</span><span class="bn">Bilkanda II Gram Panchayat</span></p>
+          <span class="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-indigreen-700 bg-indigreen-50 rounded-full px-2.5 py-1"><i class="ri-shield-check-fill"></i> <span class="en">Official Panchayat app</span><span class="bn">পঞ্চায়েতের আধিকারিক অ্যাপ</span></span>
         </div>
-        <div class="tricolor-bar h-2"></div>
+        <div class="tricolor-bar h-1.5"></div>
       </div></div>
     </figure>
 
     <!-- 2 Language -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-chakra-600 text-white text-sm grid place-items-center">2</span> <span class="en">Choose language</span><span class="bn">ভাষা বেছে নিন</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-chakra-600 text-white text-xs grid place-items-center">2</span> <span class="en">Choose language</span><span class="bn">ভাষা বেছে নিন</span></figcaption>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="statusbar"><span>9:41</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="flex-1 px-5 pt-6 flex flex-col">
-          <span class="w-14 h-14 rounded-2xl bg-saffron-50 text-saffron-600 grid place-items-center text-3xl"><i class="ri-translate-2"></i></span>
-          <h3 class="mt-4 font-display font-extrabold text-2xl"><span class="en">Your language</span><span class="bn">আপনার ভাষা</span></h3>
-          <p class="text-slate-500"><span class="en">আপনার ভাষা বেছে নিন</span><span class="bn">Choose your language</span></p>
-          <div class="mt-6 space-y-3">
-            <label for="lang-en" class="lang-card flex items-center gap-4 rounded-2xl p-4">
-              <span class="w-12 h-12 rounded-xl bg-chakra-600 text-white grid place-items-center font-display font-extrabold text-2xl">A</span>
-              <span class="flex-1"><span class="block font-display font-bold text-xl">English</span><span class="text-xs text-slate-500">ইংরেজি</span></span>
-              <i class="tick ri-checkbox-circle-fill text-2xl text-saffron-500"></i>
+        <div class="flex-1 px-4 pt-3 pb-4 flex flex-col">
+          <span class="w-11 h-11 rounded-xl bg-saffron-50 text-saffron-600 grid place-items-center text-2xl"><i class="ri-translate-2"></i></span>
+          <h3 class="mt-3 font-display font-extrabold text-xl"><span class="en">Your language</span><span class="bn">আপনার ভাষা</span></h3>
+          <p class="text-slate-500 text-xs"><span class="en">আপনার ভাষা বেছে নিন</span><span class="bn">Choose your language</span></p>
+          <div class="mt-4 space-y-2.5">
+            <label for="lang-en" class="lang-card flex items-center gap-3 rounded-xl p-3">
+              <span class="w-10 h-10 rounded-lg bg-chakra-600 text-white grid place-items-center font-display font-extrabold text-xl">A</span>
+              <span class="flex-1"><span class="block font-display font-bold text-base">English</span><span class="text-[11px] text-slate-500">ইংরেজি</span></span>
+              <i class="tick ri-checkbox-circle-fill text-xl text-saffron-500"></i>
             </label>
-            <label for="lang-bn" class="lang-card flex items-center gap-4 rounded-2xl p-4">
-              <span class="w-12 h-12 rounded-xl bg-saffron-500 text-white grid place-items-center font-display font-extrabold text-2xl">অ</span>
-              <span class="flex-1"><span class="block font-display font-bold text-xl">বাংলা</span><span class="text-xs text-slate-500">Bengali</span></span>
-              <i class="tick ri-checkbox-circle-fill text-2xl text-saffron-500"></i>
+            <label for="lang-bn" class="lang-card flex items-center gap-3 rounded-xl p-3">
+              <span class="w-10 h-10 rounded-lg bg-saffron-500 text-white grid place-items-center font-display font-extrabold text-xl">অ</span>
+              <span class="flex-1"><span class="block font-display font-bold text-base">বাংলা</span><span class="text-[11px] text-slate-500">Bengali</span></span>
+              <i class="tick ri-checkbox-circle-fill text-xl text-saffron-500"></i>
             </label>
           </div>
-          <p class="mt-3 text-xs text-slate-400 text-center"><span class="en">Tap a card — this demo page changes language too</span><span class="bn">কার্ডে চাপ দিন — পুরো ডেমো পাতার ভাষা বদলে যাবে</span></p>
-          <button class="mt-auto mb-6 w-full rounded-2xl bg-chakra-600 text-white py-4 font-display font-bold text-lg"><span class="en">Continue</span><span class="bn">এগিয়ে যান</span> <i class="ri-arrow-right-line"></i></button>
+          <p class="mt-3 text-[11px] text-slate-400 text-center"><span class="en">Tap a card — this demo page changes language too</span><span class="bn">কার্ডে চাপ দিন — পুরো ডেমো পাতার ভাষা বদলে যাবে</span></p>
+          <button class="mt-auto w-full rounded-xl bg-chakra-600 text-white py-2.5 font-display font-bold text-base"><span class="en">Continue</span><span class="bn">এগিয়ে যান</span> <i class="ri-arrow-right-line"></i></button>
         </div>
       </div></div>
     </figure>
 
     <!-- 3 Mobile + OTP -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-chakra-600 text-white text-sm grid place-items-center">3</span> <span class="en">Mobile number &amp; OTP</span><span class="bn">মোবাইল নম্বর ও OTP</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-chakra-600 text-white text-xs grid place-items-center">3</span> <span class="en">Mobile number &amp; OTP</span><span class="bn">মোবাইল নম্বর ও OTP</span></figcaption>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="statusbar"><span>9:42</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="flex-1 px-5 pt-4 flex flex-col">
-          <i class="ri-arrow-left-line text-2xl"></i>
-          <h3 class="mt-3 font-display font-extrabold text-2xl"><span class="en">Your mobile number</span><span class="bn">আপনার মোবাইল নম্বর</span></h3>
-          <p class="text-slate-500 text-sm"><span class="en">Use the number registered in the Panchayat tax records</span><span class="bn">যে নম্বর পঞ্চায়েতের করের খাতায় আছে সেটি দিন</span></p>
-          <div class="mt-5 flex items-center rounded-2xl ring-2 ring-chakra-500 px-4 py-3.5 text-lg font-semibold"><span class="text-slate-500 pr-3 border-r border-slate-200">+91</span><span class="pl-3 tracking-wider">98361 24570</span></div>
-          <p class="mt-5 font-semibold"><span class="en">Enter OTP</span><span class="bn">OTP লিখুন</span> <span class="text-slate-400 font-normal text-sm"><span class="en">(sent by SMS)</span><span class="bn">(SMS-এ এসেছে)</span></span></p>
-          <div class="mt-2 grid grid-cols-6 gap-2">
-            <span class="h-12 rounded-xl ring-2 ring-chakra-500 grid place-items-center font-bold text-xl">4</span>
-            <span class="h-12 rounded-xl ring-2 ring-chakra-500 grid place-items-center font-bold text-xl">8</span>
-            <span class="h-12 rounded-xl ring-2 ring-chakra-500 grid place-items-center font-bold text-xl">2</span>
-            <span class="h-12 rounded-xl ring-2 ring-chakra-500 grid place-items-center font-bold text-xl">9</span>
-            <span class="h-12 rounded-xl ring-1 ring-slate-200"></span>
-            <span class="h-12 rounded-xl ring-1 ring-slate-200"></span>
+        <div class="flex-1 px-4 pt-2 pb-4 flex flex-col">
+          <i class="ri-arrow-left-line text-xl"></i>
+          <h3 class="mt-2 font-display font-extrabold text-xl"><span class="en">Your mobile number</span><span class="bn">আপনার মোবাইল নম্বর</span></h3>
+          <p class="text-slate-500 text-xs"><span class="en">Use the number registered in the Panchayat tax records</span><span class="bn">যে নম্বর পঞ্চায়েতের করের খাতায় আছে সেটি দিন</span></p>
+          <div class="mt-3.5 flex items-center rounded-xl ring-2 ring-chakra-500 px-3 py-2.5 text-base font-semibold"><span class="text-slate-500 pr-2.5 border-r border-slate-200">+91</span><span class="pl-2.5 tracking-wider">98361 24570</span></div>
+          <p class="mt-4 font-semibold text-xs"><span class="en">Enter OTP</span><span class="bn">OTP লিখুন</span> <span class="text-slate-400 font-normal"><span class="en">(sent by SMS)</span><span class="bn">(SMS-এ এসেছে)</span></span></p>
+          <div class="mt-2 grid grid-cols-6 gap-1.5">
+            <span class="h-10 rounded-lg ring-2 ring-chakra-500 grid place-items-center font-bold text-lg">4</span>
+            <span class="h-10 rounded-lg ring-2 ring-chakra-500 grid place-items-center font-bold text-lg">8</span>
+            <span class="h-10 rounded-lg ring-2 ring-chakra-500 grid place-items-center font-bold text-lg">2</span>
+            <span class="h-10 rounded-lg ring-2 ring-chakra-500 grid place-items-center font-bold text-lg">9</span>
+            <span class="h-10 rounded-lg ring-1 ring-slate-200"></span>
+            <span class="h-10 rounded-lg ring-1 ring-slate-200"></span>
           </div>
-          <p class="mt-3 text-sm text-slate-500"><span class="en">Resend in 0:42</span><span class="bn">আবার পাঠান ০:৪২ সেকেন্ড পরে</span></p>
-          <button class="mt-auto mb-6 w-full rounded-2xl bg-chakra-600 text-white py-4 font-display font-bold text-lg"><span class="en">Verify</span><span class="bn">যাচাই করুন</span></button>
+          <p class="mt-2.5 text-xs text-slate-500"><span class="en">Resend in 0:42</span><span class="bn">আবার পাঠান ০:৪২ সেকেন্ড পরে</span></p>
+          <button class="mt-auto w-full rounded-xl bg-chakra-600 text-white py-2.5 font-display font-bold text-base"><span class="en">Verify</span><span class="bn">যাচাই করুন</span></button>
         </div>
       </div></div>
     </figure>
 
     <!-- 4 Registration -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-chakra-600 text-white text-sm grid place-items-center">4</span> <span class="en">Register — who are you?</span><span class="bn">নিবন্ধন — আপনি কে?</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-chakra-600 text-white text-xs grid place-items-center">4</span> <span class="en">Register — who are you?</span><span class="bn">নিবন্ধন — আপনি কে?</span></figcaption>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="statusbar"><span>9:43</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="scroll px-5 pt-2 pb-5">
-          <div class="flex gap-1"><span class="h-1.5 flex-1 rounded-full bg-saffron-500"></span><span class="h-1.5 flex-1 rounded-full bg-saffron-500"></span><span class="h-1.5 flex-1 rounded-full bg-slate-200"></span></div>
-          <h3 class="mt-4 font-display font-extrabold text-xl"><span class="en">Who are you?</span><span class="bn">আপনি কে?</span></h3>
-          <div class="mt-3 grid grid-cols-2 gap-2 text-sm font-semibold">
-            <span class="rounded-xl ring-2 ring-indigreen-500 bg-indigreen-50 p-3 text-center"><i class="ri-home-4-fill text-2xl text-indigreen-600 block"></i><span class="en">Taxpayer</span><span class="bn">করদাতা</span></span>
-            <span class="rounded-xl ring-1 ring-slate-200 p-3 text-center"><i class="ri-key-2-line text-2xl text-slate-500 block"></i><span class="en">Tenant</span><span class="bn">ভাড়াটে</span></span>
-            <span class="rounded-xl ring-1 ring-slate-200 p-3 text-center"><i class="ri-parent-line text-2xl text-slate-500 block"></i><span class="en">Family member</span><span class="bn">পরিবারের সদস্য</span></span>
-            <span class="rounded-xl ring-1 ring-slate-200 p-3 text-center"><i class="ri-store-2-line text-2xl text-slate-500 block"></i><span class="en">Business owner</span><span class="bn">ব্যবসায়ী</span></span>
+        <div class="scroll px-4 pt-1.5 pb-3">
+          <div class="flex gap-1"><span class="h-1 flex-1 rounded-full bg-saffron-500"></span><span class="h-1 flex-1 rounded-full bg-saffron-500"></span><span class="h-1 flex-1 rounded-full bg-saffron-500"></span></div>
+          <div class="mt-2 flex items-center gap-1.5"><i class="ri-arrow-left-line text-lg"></i><h3 class="font-display font-extrabold text-lg"><span class="en">Who are you?</span><span class="bn">আপনি কে?</span></h3></div>
+          <div class="mt-2 grid grid-cols-2 gap-1.5 text-xs font-semibold">
+            <span class="rounded-xl ring-2 ring-indigreen-500 bg-indigreen-50 p-2 text-center"><i class="ri-home-4-fill text-lg text-indigreen-600 block"></i><span class="en">Taxpayer</span><span class="bn">করদাতা</span></span>
+            <span class="rounded-xl ring-1 ring-slate-200 p-2 text-center"><i class="ri-key-2-line text-lg text-slate-500 block"></i><span class="en">Tenant</span><span class="bn">ভাড়াটে</span></span>
+            <span class="rounded-xl ring-1 ring-slate-200 p-2 text-center"><i class="ri-parent-line text-lg text-slate-500 block"></i><span class="en">Family member</span><span class="bn">পরিবারের সদস্য</span></span>
+            <span class="rounded-xl ring-1 ring-slate-200 p-2 text-center"><i class="ri-store-2-line text-lg text-slate-500 block"></i><span class="en">Business owner</span><span class="bn">ব্যবসায়ী</span></span>
           </div>
-          <label class="block mt-4 text-sm font-semibold"><span class="en">Full name</span><span class="bn">পুরো নাম</span></label>
-          <div class="mt-1 rounded-xl ring-1 ring-slate-300 px-3 py-2.5"><span class="en">Sumitra Pal</span><span class="bn">সুমিত্রা পাল</span></div>
-          <label class="block mt-3 text-sm font-semibold"><span class="en">Holding number</span><span class="bn">হোল্ডিং নম্বর</span></label>
-          <div class="mt-1 rounded-xl ring-1 ring-slate-300 px-3 py-2.5 flex justify-between">BK2/07/145 <i class="ri-checkbox-circle-fill text-indigreen-500"></i></div>
-          <p class="text-xs text-indigreen-700 mt-1"><i class="ri-information-line"></i> <span class="en">Your mobile matches this number in the tax records</span><span class="bn">করের খাতায় এই নম্বরের সঙ্গে আপনার মোবাইল মিলেছে</span></p>
-          <label class="block mt-3 text-sm font-semibold"><span class="en">Village / Para</span><span class="bn">গ্রাম / পাড়া</span></label>
-          <div class="mt-1 rounded-xl ring-1 ring-slate-300 px-3 py-2.5 flex justify-between"><span class="en">Ruiya, Purbapara</span><span class="bn">রুইয়া, পূর্বপাড়া</span> <i class="ri-arrow-down-s-line"></i></div>
-          <label class="block mt-3 text-sm font-semibold"><span class="en">ID document</span><span class="bn">পরিচয়ের কাগজ</span> <span class="font-normal text-slate-400"><span class="en">(any one)</span><span class="bn">(যেকোনো একটি)</span></span></label>
-          <div class="mt-1 rounded-xl border-2 border-dashed border-slate-300 p-3 text-center text-sm text-slate-500"><i class="ri-camera-line text-2xl block"></i><span class="en">Take a photo of Voter card / Ration card / Tax receipt</span><span class="bn">ভোটার কার্ড / রেশন কার্ড / কর রসিদের ছবি তুলুন</span></div>
-          <p class="mt-2 text-xs text-slate-500"><i class="ri-lock-line"></i> <span class="en">Aadhaar is not mandatory. Only necessary details are taken.</span><span class="bn">আধার কার্ড বাধ্যতামূলক নয়। শুধু দরকারি তথ্য নেওয়া হয়।</span></p>
-          <button class="mt-4 w-full rounded-2xl bg-chakra-600 text-white py-3.5 font-display font-bold text-lg"><span class="en">Submit</span><span class="bn">জমা দিন</span></button>
+          <label class="block mt-2 text-xs font-semibold"><span class="en">Full name</span><span class="bn">পুরো নাম</span></label>
+          <div class="mt-0.5 rounded-lg ring-1 ring-slate-300 px-2.5 py-1.5 text-xs"><span class="en">Sumitra Pal</span><span class="bn">সুমিত্রা পাল</span></div>
+          <label class="block mt-2 text-xs font-semibold"><span class="en">Holding number</span><span class="bn">হোল্ডিং নম্বর</span></label>
+          <div class="mt-0.5 rounded-lg ring-1 ring-slate-300 px-2.5 py-1.5 text-xs flex justify-between items-center">BK2/07/145 <i class="ri-checkbox-circle-fill text-indigreen-500"></i></div>
+          <p class="text-[11px] text-indigreen-700 mt-0.5"><i class="ri-information-line"></i> <span class="en">Mobile matches tax records</span><span class="bn">করের খাতায় এই নম্বরের সঙ্গে মোবাইল মিলেছে</span></p>
+          <label class="block mt-2 text-xs font-semibold"><span class="en">Village / Para</span><span class="bn">গ্রাম / পাড়া</span></label>
+          <div class="mt-0.5 rounded-lg ring-1 ring-slate-300 px-2.5 py-1.5 text-xs flex justify-between items-center"><span class="en">Ruiya, Purbapara</span><span class="bn">রুইয়া, পূর্বপাড়া</span> <i class="ri-arrow-down-s-line"></i></div>
+          <label class="block mt-2 text-xs font-semibold"><span class="en">ID document</span><span class="bn">পরিচয়ের কাগজ</span> <span class="font-normal text-slate-400"><span class="en">(any one)</span><span class="bn">(যেকোনো একটি)</span></span></label>
+          <div class="mt-0.5 rounded-lg border border-dashed border-slate-300 px-2.5 py-2 flex items-center gap-2 text-[11px] text-slate-500"><i class="ri-camera-line text-lg shrink-0"></i><span><span class="en">Photo of Voter card / Ration card / Tax receipt</span><span class="bn">ভোটার / রেশন কার্ড / কর রসিদের ছবি</span></span></div>
+          <p class="mt-1.5 text-[11px] text-slate-500"><i class="ri-lock-line"></i> <span class="en">Aadhaar is not mandatory.</span><span class="bn">আধার কার্ড বাধ্যতামূলক নয়।</span></p>
+          <button class="mt-2.5 w-full rounded-xl bg-chakra-600 text-white py-2.5 font-display font-bold text-sm"><span class="en">Submit</span><span class="bn">জমা দিন</span></button>
         </div>
       </div></div>
     </figure>
 
     <!-- 5 Verification pending -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-chakra-600 text-white text-sm grid place-items-center">5</span> <span class="en">Panchayat is verifying</span><span class="bn">পঞ্চায়েত যাচাই করছে</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-chakra-600 text-white text-xs grid place-items-center">5</span> <span class="en">Panchayat is verifying</span><span class="bn">পঞ্চায়েত যাচাই করছে</span></figcaption>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="statusbar"><span>9:45</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="flex-1 px-5 pt-6 flex flex-col">
-          <div class="mx-auto w-24 h-24 rounded-full bg-amber-50 grid place-items-center"><i class="ri-hourglass-2-fill text-5xl text-amber-500"></i></div>
-          <h3 class="mt-4 text-center font-display font-extrabold text-xl"><span class="en">Application submitted</span><span class="bn">আবেদন জমা হয়েছে</span></h3>
-          <p class="text-center text-sm text-slate-500"><span class="en">The Panchayat is checking your details. This usually takes up to 2 working days.</span><span class="bn">পঞ্চায়েত আপনার তথ্য মিলিয়ে দেখছে। সাধারণত ২ কাজের দিনের মধ্যে হয়ে যায়।</span></p>
-          <ol class="mt-6 space-y-4">
-            <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-indigreen-500 text-white grid place-items-center"><i class="ri-check-line"></i></span><div><p class="font-semibold"><span class="en">Application submitted</span><span class="bn">আবেদন জমা</span></p><p class="text-xs text-slate-500"><span class="en">13 December, 9:44 AM</span><span class="bn">১৩ ডিসেম্বর, সকাল ৯:৪৪</span></p></div></li>
-            <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-indigreen-500 text-white grid place-items-center"><i class="ri-check-line"></i></span><div><p class="font-semibold"><span class="en">Holding number matched</span><span class="bn">হোল্ডিং নম্বর মিলেছে</span></p><p class="text-xs text-slate-500"><span class="en">With tax records</span><span class="bn">করের খাতার সঙ্গে</span></p></div></li>
-            <li class="flex gap-3"><span class="w-8 h-8 rounded-full bg-amber-400 text-white grid place-items-center"><i class="ri-time-line"></i></span><div><p class="font-semibold"><span class="en">Panchayat approval</span><span class="bn">পঞ্চায়েতের অনুমোদন</span></p><p class="text-xs text-slate-500"><span class="en">Waiting</span><span class="bn">অপেক্ষা করা হচ্ছে</span></p></div></li>
-            <li class="flex gap-3 opacity-40"><span class="w-8 h-8 rounded-full bg-slate-200 grid place-items-center"><i class="ri-shield-check-line"></i></span><div><p class="font-semibold"><span class="en">All features on</span><span class="bn">সব সুবিধা চালু</span></p></div></li>
+        <div class="flex-1 px-4 pt-3 pb-3.5 flex flex-col">
+          <div class="mx-auto w-16 h-16 rounded-full bg-amber-50 grid place-items-center"><i class="ri-hourglass-2-fill text-3xl text-amber-500"></i></div>
+          <h3 class="mt-2.5 text-center font-display font-extrabold text-lg"><span class="en">Application submitted</span><span class="bn">আবেদন জমা হয়েছে</span></h3>
+          <p class="text-center text-xs text-slate-500"><span class="en">The Panchayat is checking your details. Usually takes up to 2 working days.</span><span class="bn">পঞ্চায়েত আপনার তথ্য মিলিয়ে দেখছে। সাধারণত ২ কাজের দিনের মধ্যে হয়ে যায়।</span></p>
+          <ol class="mt-4 space-y-2.5 text-xs">
+            <li class="flex items-center gap-2.5"><span class="w-7 h-7 shrink-0 rounded-full bg-indigreen-500 text-white grid place-items-center"><i class="ri-check-line"></i></span><div><p class="font-semibold"><span class="en">Application submitted</span><span class="bn">আবেদন জমা</span></p><p class="text-[11px] text-slate-500"><span class="en">13 December, 9:44 AM</span><span class="bn">১৩ ডিসেম্বর, সকাল ৯:৪৪</span></p></div></li>
+            <li class="flex items-center gap-2.5"><span class="w-7 h-7 shrink-0 rounded-full bg-indigreen-500 text-white grid place-items-center"><i class="ri-check-line"></i></span><div><p class="font-semibold"><span class="en">Holding number matched</span><span class="bn">হোল্ডিং নম্বর মিলেছে</span></p><p class="text-[11px] text-slate-500"><span class="en">With tax records</span><span class="bn">করের খাতার সঙ্গে</span></p></div></li>
+            <li class="flex items-center gap-2.5"><span class="w-7 h-7 shrink-0 rounded-full bg-amber-400 text-white grid place-items-center"><i class="ri-time-line"></i></span><div><p class="font-semibold"><span class="en">Panchayat approval</span><span class="bn">পঞ্চায়েতের অনুমোদন</span></p><p class="text-[11px] text-slate-500"><span class="en">Waiting</span><span class="bn">অপেক্ষা করা হচ্ছে</span></p></div></li>
+            <li class="flex items-center gap-2.5 opacity-40"><span class="w-7 h-7 shrink-0 rounded-full bg-slate-200 grid place-items-center"><i class="ri-shield-check-line"></i></span><div><p class="font-semibold"><span class="en">All features on</span><span class="bn">সব সুবিধা চালু</span></p></div></li>
           </ol>
-          <div class="mt-auto mb-5 rounded-2xl bg-red-50 p-3 text-sm">
+          <div class="mt-auto rounded-xl bg-red-50 p-2.5 text-xs">
             <p class="font-semibold text-red-700"><i class="ri-alarm-warning-line"></i> <span class="en">In danger right now?</span><span class="bn">এখনই বিপদে?</span></p>
-            <p class="text-red-700/80"><span class="en">You can call <b>112</b> directly even before verification.</span><span class="bn">যাচাইয়ের আগেও সরাসরি <b>১১২</b>-এ ফোন করতে পারেন।</span></p>
+            <p class="text-red-700/80 text-[11px]"><span class="en">You can call <b>112</b> directly even before verification.</span><span class="bn">যাচাইয়ের আগেও সরাসরি <b>১১২</b>-এ ফোন করতে পারেন।</span></p>
           </div>
         </div>
       </div></div>
@@ -230,68 +214,68 @@ tailwind.config = {
      GROUP 2 : HOME
      ========================================================= -->
 <section id="home" class="bg-white border-y border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 py-12">
+  <div class="max-w-7xl mx-auto px-4 py-8">
     <div class="flex items-center gap-3">
-      <span class="step-no w-12 h-12 rounded-2xl text-white grid place-items-center font-display font-extrabold text-2xl">2</span>
-      <div><h2 class="font-display font-extrabold text-2xl text-chakra-700"><span class="en">Home</span><span class="bn">হোম</span></h2><p class="text-slate-500 text-sm"><span class="en">Everything on one screen — big pictures, big buttons</span><span class="bn">সব কাজ এক পাতায় — বড় ছবি, বড় বোতাম</span></p></div>
+      <span class="step-no w-10 h-10 rounded-xl text-white grid place-items-center font-display font-extrabold text-xl">2</span>
+      <div><h2 class="font-display font-extrabold text-xl text-chakra-700"><span class="en">Home</span><span class="bn">হোম</span></h2><p class="text-slate-500 text-xs"><span class="en">Everything on one screen — big pictures, big buttons</span><span class="bn">সব কাজ এক পাতায় — বড় ছবি, বড় বোতাম</span></p></div>
     </div>
 
-    <div class="mt-8 flex flex-wrap gap-10 items-start">
+    <div class="mt-5 flex flex-wrap gap-8 items-start">
       <!-- 6 Home -->
       <figure>
-        <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-chakra-600 text-white text-sm grid place-items-center">6</span> <span class="en">Home screen</span><span class="bn">হোম পাতা</span></figcaption>
+        <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-chakra-600 text-white text-xs grid place-items-center">6</span> <span class="en">Home screen</span><span class="bn">হোম পাতা</span></figcaption>
         <div class="phone"><div class="screen bg-slate-50">
           <div class="notch"></div>
           <div class="bg-gradient-to-br from-chakra-600 to-chakra-700 text-white">
             <div class="statusbar"><span>10:02</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-            <div class="px-5 pb-12 flex items-center justify-between">
-              <div><p class="text-white/70 text-sm"><span class="en">Hello,</span><span class="bn">নমস্কার,</span></p><p class="font-display font-bold text-xl leading-tight"><span class="en">Sumitra Pal</span><span class="bn">সুমিত্রা পাল</span> <i class="ri-verified-badge-fill text-green-300 text-base"></i></p><p class="text-xs text-white/60"><span class="en">Holding BK2/07/145 · Ruiya</span><span class="bn">হোল্ডিং BK2/07/145 · রুইয়া</span></p></div>
-              <span class="relative w-11 h-11 rounded-full bg-white/15 grid place-items-center text-xl"><i class="ri-notification-3-line"></i><span class="absolute top-1.5 right-2 w-2.5 h-2.5 rounded-full bg-saffron-400"></span></span>
+            <div class="px-4 pb-7 flex items-center justify-between">
+              <div><p class="text-white/70 text-[11px]"><span class="en">Hello,</span><span class="bn">নমস্কার,</span></p><p class="font-display font-bold text-lg leading-tight"><span class="en">Sumitra Pal</span><span class="bn">সুমিত্রা পাল</span> <i class="ri-verified-badge-fill text-green-300 text-sm"></i></p><p class="text-[11px] text-white/60"><span class="en">Holding BK2/07/145 · Ruiya</span><span class="bn">হোল্ডিং BK2/07/145 · রুইয়া</span></p></div>
+              <span class="relative w-9 h-9 rounded-full bg-white/15 grid place-items-center text-lg"><i class="ri-notification-3-line"></i><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-saffron-400"></span></span>
             </div>
           </div>
-          <div class="scroll -mt-9 px-4 pb-3">
-            <a class="block rounded-3xl bg-red-600 text-white p-4 shadow-lg flex items-center gap-4">
-              <span class="w-16 h-16 rounded-full bg-white text-red-600 grid place-items-center font-display font-extrabold text-xl pulse">SOS</span>
-              <span><span class="block font-display font-bold text-xl leading-tight"><span class="en">Emergency Help</span><span class="bn">জরুরি সাহায্য</span></span><span class="text-sm text-white/80"><span class="en">Tap here in danger</span><span class="bn">বিপদে এখানে চাপ দিন</span></span></span>
-              <i class="ri-arrow-right-s-line ml-auto text-3xl"></i>
+          <div class="scroll -mt-5 px-3.5 pb-2">
+            <a class="block rounded-2xl bg-red-600 text-white p-2.5 shadow-md flex items-center gap-3">
+              <span class="w-11 h-11 shrink-0 rounded-full bg-white text-red-600 grid place-items-center font-display font-extrabold text-sm pulse">SOS</span>
+              <span><span class="block font-display font-bold text-base leading-tight"><span class="en">Emergency Help</span><span class="bn">জরুরি সাহায্য</span></span><span class="text-[11px] text-white/80"><span class="en">Tap here in danger</span><span class="bn">বিপদে এখানে চাপ দিন</span></span></span>
+              <i class="ri-arrow-right-s-line ml-auto text-2xl"></i>
             </a>
-            <div class="mt-3 rounded-2xl bg-saffron-50 ring-1 ring-saffron-100 p-3 flex items-center gap-3">
-              <i class="ri-error-warning-fill text-2xl text-saffron-600"></i>
-              <div class="text-sm"><p class="font-semibold"><span class="en">Holding tax due ₹1,840</span><span class="bn">হোল্ডিং কর বকেয়া ₹১,৮৪০</span></p><p class="text-slate-500 text-xs"><span class="en">2 financial years pending</span><span class="bn">২টি অর্থবছর বাকি</span></p></div>
-              <span class="ml-auto text-xs font-semibold text-saffron-700"><span class="en">View</span><span class="bn">দেখুন</span></span>
+            <div class="mt-2 rounded-xl bg-saffron-50 ring-1 ring-saffron-100 px-2.5 py-2 flex items-center gap-2">
+              <i class="ri-error-warning-fill text-lg text-saffron-600 shrink-0"></i>
+              <div class="text-xs leading-tight"><p class="font-semibold"><span class="en">Holding tax due ₹1,840</span><span class="bn">হোল্ডিং কর বকেয়া ₹১,৮৪০</span></p><p class="text-slate-500 text-[11px]"><span class="en">2 financial years pending</span><span class="bn">২টি অর্থবছর বাকি</span></p></div>
+              <span class="ml-auto text-[11px] font-semibold text-saffron-700 shrink-0"><span class="en">View</span><span class="bn">দেখুন</span></span>
             </div>
-            <div class="mt-3 grid grid-cols-3 gap-2 text-center text-xs font-semibold">
-              <span class="rounded-2xl bg-white p-3 shadow-sm"><span class="mx-auto w-11 h-11 rounded-xl bg-indigreen-50 text-indigreen-600 grid place-items-center text-2xl"><i class="ri-home-office-line"></i></span><span class="block mt-1.5"><span class="en">Tax Dues</span><span class="bn">কর বকেয়া</span></span></span>
-              <span class="rounded-2xl bg-white p-3 shadow-sm"><span class="mx-auto w-11 h-11 rounded-xl bg-sky-50 text-sky-600 grid place-items-center text-2xl"><i class="ri-store-3-line"></i></span><span class="block mt-1.5"><span class="en">Trade Renewal</span><span class="bn">ট্রেড নবীকরণ</span></span></span>
-              <span class="rounded-2xl bg-white p-3 shadow-sm"><span class="mx-auto w-11 h-11 rounded-xl bg-saffron-50 text-saffron-600 grid place-items-center text-2xl"><i class="ri-calendar-event-line"></i></span><span class="block mt-1.5"><span class="en">Camps</span><span class="bn">ক্যাম্প</span></span></span>
-              <span class="rounded-2xl bg-white p-3 shadow-sm"><span class="mx-auto w-11 h-11 rounded-xl bg-amber-50 text-amber-600 grid place-items-center text-2xl"><i class="ri-article-line"></i></span><span class="block mt-1.5"><span class="en">Notices</span><span class="bn">নোটিশ</span></span></span>
-              <span class="rounded-2xl bg-white p-3 shadow-sm"><span class="mx-auto w-11 h-11 rounded-xl bg-pink-50 text-pink-600 grid place-items-center text-2xl"><i class="ri-hand-heart-line"></i></span><span class="block mt-1.5"><span class="en">Services</span><span class="bn">পরিষেবা</span></span></span>
-              <span class="rounded-2xl bg-white p-3 shadow-sm"><span class="mx-auto w-11 h-11 rounded-xl bg-chakra-50 text-chakra-600 grid place-items-center text-2xl"><i class="ri-phone-line"></i></span><span class="block mt-1.5"><span class="en">Panchayat</span><span class="bn">পঞ্চায়েত</span></span></span>
+            <div class="mt-2 grid grid-cols-3 gap-1.5 text-center text-[11px] font-semibold">
+              <span class="rounded-xl bg-white px-1 py-2 shadow-sm"><span class="mx-auto w-8 h-8 rounded-lg bg-indigreen-50 text-indigreen-600 grid place-items-center text-lg"><i class="ri-home-office-line"></i></span><span class="block mt-1 leading-tight"><span class="en">Tax Dues</span><span class="bn">কর বকেয়া</span></span></span>
+              <span class="rounded-xl bg-white px-1 py-2 shadow-sm"><span class="mx-auto w-8 h-8 rounded-lg bg-sky-50 text-sky-600 grid place-items-center text-lg"><i class="ri-store-3-line"></i></span><span class="block mt-1 leading-tight"><span class="en">Trade</span><span class="bn">ট্রেড</span></span></span>
+              <span class="rounded-xl bg-white px-1 py-2 shadow-sm"><span class="mx-auto w-8 h-8 rounded-lg bg-saffron-50 text-saffron-600 grid place-items-center text-lg"><i class="ri-calendar-event-line"></i></span><span class="block mt-1 leading-tight"><span class="en">Camps</span><span class="bn">ক্যাম্প</span></span></span>
+              <span class="rounded-xl bg-white px-1 py-2 shadow-sm"><span class="mx-auto w-8 h-8 rounded-lg bg-amber-50 text-amber-600 grid place-items-center text-lg"><i class="ri-article-line"></i></span><span class="block mt-1 leading-tight"><span class="en">Notices</span><span class="bn">নোটিশ</span></span></span>
+              <span class="rounded-xl bg-white px-1 py-2 shadow-sm"><span class="mx-auto w-8 h-8 rounded-lg bg-pink-50 text-pink-600 grid place-items-center text-lg"><i class="ri-hand-heart-line"></i></span><span class="block mt-1 leading-tight"><span class="en">Services</span><span class="bn">পরিষেবা</span></span></span>
+              <span class="rounded-xl bg-white px-1 py-2 shadow-sm"><span class="mx-auto w-8 h-8 rounded-lg bg-chakra-50 text-chakra-600 grid place-items-center text-lg"><i class="ri-phone-line"></i></span><span class="block mt-1 leading-tight"><span class="en">Panchayat</span><span class="bn">পঞ্চায়েত</span></span></span>
             </div>
-            <p class="mt-4 text-sm font-semibold"><span class="en">Upcoming camp</span><span class="bn">আগামী ক্যাম্প</span></p>
-            <div class="mt-2 rounded-2xl bg-white shadow-sm p-3 flex gap-3">
-              <span class="w-12 rounded-xl bg-saffron-500 text-white text-center py-1.5"><b class="block text-lg leading-none">20</b><span class="text-[10px]"><span class="en">Dec</span><span class="bn">ডিসে</span></span></span>
-              <div class="text-sm"><p class="font-semibold"><span class="en">Duare Sarkar Camp</span><span class="bn">দুয়ারে সরকার ক্যাম্প</span></p><p class="text-xs text-slate-500"><span class="en">10 AM · Panchayat office</span><span class="bn">সকাল ১০টা · পঞ্চায়েত অফিস</span></p></div>
+            <p class="mt-2.5 text-xs font-semibold"><span class="en">Upcoming camp</span><span class="bn">আগামী ক্যাম্প</span></p>
+            <div class="mt-1 rounded-xl bg-white shadow-sm p-2 flex items-center gap-2.5">
+              <span class="w-10 shrink-0 rounded-lg bg-saffron-500 text-white text-center py-1"><b class="block text-sm leading-none">20</b><span class="text-[10px]"><span class="en">Dec</span><span class="bn">ডিসে</span></span></span>
+              <div class="text-xs leading-tight"><p class="font-semibold"><span class="en">Duare Sarkar Camp</span><span class="bn">দুয়ারে সরকার ক্যাম্প</span></p><p class="text-[11px] text-slate-500"><span class="en">10 AM · Panchayat office</span><span class="bn">সকাল ১০টা · পঞ্চায়েত অফিস</span></p></div>
             </div>
           </div>
-          <nav class="grid grid-cols-5 bg-white border-t border-slate-100 text-[10px] font-semibold text-slate-400 pb-3 pt-2">
-            <span class="text-center text-chakra-600"><i class="ri-home-5-fill text-xl block"></i><span class="en">Home</span><span class="bn">হোম</span></span>
-            <span class="text-center"><i class="ri-mail-line text-xl block"></i><span class="en">Messages</span><span class="bn">বার্তা</span></span>
-            <span class="text-center text-red-600"><i class="ri-alarm-warning-fill text-xl block"></i>SOS</span>
-            <span class="text-center"><i class="ri-hand-heart-line text-xl block"></i><span class="en">Services</span><span class="bn">পরিষেবা</span></span>
-            <span class="text-center"><i class="ri-user-3-line text-xl block"></i><span class="en">Me</span><span class="bn">আমি</span></span>
+          <nav class="grid grid-cols-5 bg-white border-t border-slate-100 text-[10px] font-semibold text-slate-400 pb-2 pt-1.5">
+            <span class="text-center text-chakra-600"><i class="ri-home-5-fill text-lg block leading-none mb-0.5"></i><span class="en">Home</span><span class="bn">হোম</span></span>
+            <span class="text-center"><i class="ri-mail-line text-lg block leading-none mb-0.5"></i><span class="en">Messages</span><span class="bn">বার্তা</span></span>
+            <span class="text-center text-red-600"><i class="ri-alarm-warning-fill text-lg block leading-none mb-0.5"></i>SOS</span>
+            <span class="text-center"><i class="ri-hand-heart-line text-lg block leading-none mb-0.5"></i><span class="en">Services</span><span class="bn">পরিষেবা</span></span>
+            <span class="text-center"><i class="ri-user-3-line text-lg block leading-none mb-0.5"></i><span class="en">Me</span><span class="bn">আমি</span></span>
           </nav>
         </div></div>
       </figure>
 
       <div class="flex-1 min-w-[260px] max-w-md">
-        <h3 class="font-display font-bold text-xl"><span class="en">What the home screen shows</span><span class="bn">হোম পাতায় কী কী থাকবে</span></h3>
-        <ul class="mt-4 space-y-3 text-[15px]">
-          <li class="flex gap-3"><span class="w-9 h-9 shrink-0 rounded-xl bg-red-50 text-red-600 grid place-items-center"><i class="ri-alarm-warning-fill"></i></span><span><span class="en"><b>Red SOS button at the top</b> — no searching in danger.</span><span class="bn"><b>সবার উপরে লাল SOS বোতাম</b> — বিপদে খুঁজতে না হয়।</span></span></li>
-          <li class="flex gap-3"><span class="w-9 h-9 shrink-0 rounded-xl bg-saffron-50 text-saffron-600 grid place-items-center"><i class="ri-error-warning-fill"></i></span><span><span class="en"><b>Orange card if tax is due</b> — hidden when nothing is due.</span><span class="bn"><b>বকেয়া থাকলে কমলা কার্ড</b> — না থাকলে দেখাবে না।</span></span></li>
-          <li class="flex gap-3"><span class="w-9 h-9 shrink-0 rounded-xl bg-chakra-50 text-chakra-600 grid place-items-center"><i class="ri-layout-grid-line"></i></span><span><span class="en"><b>6 big buttons</b> — icon + 2-word name.</span><span class="bn"><b>৬টি বড় বোতাম</b> — ছবি + ২ শব্দের নাম।</span></span></li>
-          <li class="flex gap-3"><span class="w-9 h-9 shrink-0 rounded-xl bg-indigreen-50 text-indigreen-600 grid place-items-center"><i class="ri-verified-badge-fill"></i></span><span><span class="en"><b>Green tick next to name</b> — verified by the Panchayat.</span><span class="bn"><b>নামের পাশে সবুজ চিহ্ন</b> — পঞ্চায়েত যাচাই করেছে।</span></span></li>
-          <li class="flex gap-3"><span class="w-9 h-9 shrink-0 rounded-xl bg-slate-100 text-slate-600 grid place-items-center"><i class="ri-layout-bottom-line"></i></span><span><span class="en"><b>5 fixed buttons at the bottom</b> — Home, Messages, SOS, Services, Me.</span><span class="bn"><b>নিচে ৫টি স্থায়ী বোতাম</b> — হোম, বার্তা, SOS, পরিষেবা, আমি।</span></span></li>
+        <h3 class="font-display font-bold text-lg"><span class="en">What the home screen shows</span><span class="bn">হোম পাতায় কী কী থাকবে</span></h3>
+        <ul class="mt-3 space-y-2.5 text-sm">
+          <li class="flex gap-3"><span class="w-8 h-8 shrink-0 rounded-lg bg-red-50 text-red-600 grid place-items-center"><i class="ri-alarm-warning-fill"></i></span><span><span class="en"><b>Red SOS button at the top</b> — no searching in danger.</span><span class="bn"><b>সবার উপরে লাল SOS বোতাম</b> — বিপদে খুঁজতে না হয়।</span></span></li>
+          <li class="flex gap-3"><span class="w-8 h-8 shrink-0 rounded-lg bg-saffron-50 text-saffron-600 grid place-items-center"><i class="ri-error-warning-fill"></i></span><span><span class="en"><b>Orange card if tax is due</b> — hidden when nothing is due.</span><span class="bn"><b>বকেয়া থাকলে কমলা কার্ড</b> — না থাকলে দেখাবে না।</span></span></li>
+          <li class="flex gap-3"><span class="w-8 h-8 shrink-0 rounded-lg bg-chakra-50 text-chakra-600 grid place-items-center"><i class="ri-layout-grid-line"></i></span><span><span class="en"><b>6 big buttons</b> — icon + 1–2 word name.</span><span class="bn"><b>৬টি বড় বোতাম</b> — ছবি + ১–২ শব্দের নাম।</span></span></li>
+          <li class="flex gap-3"><span class="w-8 h-8 shrink-0 rounded-lg bg-indigreen-50 text-indigreen-600 grid place-items-center"><i class="ri-verified-badge-fill"></i></span><span><span class="en"><b>Green tick next to name</b> — verified by the Panchayat.</span><span class="bn"><b>নামের পাশে সবুজ চিহ্ন</b> — পঞ্চায়েত যাচাই করেছে।</span></span></li>
+          <li class="flex gap-3"><span class="w-8 h-8 shrink-0 rounded-lg bg-slate-100 text-slate-600 grid place-items-center"><i class="ri-layout-bottom-line"></i></span><span><span class="en"><b>5 fixed buttons at the bottom</b> — Home, Messages, SOS, Services, Me.</span><span class="bn"><b>নিচে ৫টি স্থায়ী বোতাম</b> — হোম, বার্তা, SOS, পরিষেবা, আমি।</span></span></li>
         </ul>
       </div>
     </div>
@@ -301,39 +285,39 @@ tailwind.config = {
 <!-- =========================================================
      GROUP 3 : EMERGENCY
      ========================================================= -->
-<section id="sos" class="max-w-7xl mx-auto px-4 py-12">
+<section id="sos" class="max-w-7xl mx-auto px-4 py-8">
   <div class="flex items-center gap-3">
-    <span class="w-12 h-12 rounded-2xl bg-red-600 text-white grid place-items-center font-display font-extrabold text-2xl">3</span>
-    <div><h2 class="font-display font-extrabold text-2xl text-red-700"><span class="en">Emergency Help</span><span class="bn">জরুরি সাহায্য</span></h2><p class="text-slate-500 text-sm"><span class="en">Pregnant women · Women safety · Accident — alert in one tap</span><span class="bn">গর্ভবতী মহিলা · মহিলা সুরক্ষা · দুর্ঘটনা — এক চাপে খবর</span></p></div>
+    <span class="w-10 h-10 rounded-xl bg-red-600 text-white grid place-items-center font-display font-extrabold text-xl">3</span>
+    <div><h2 class="font-display font-extrabold text-xl text-red-700"><span class="en">Emergency Help</span><span class="bn">জরুরি সাহায্য</span></h2><p class="text-slate-500 text-xs"><span class="en">Pregnant women · Women safety · Accident — alert in one tap</span><span class="bn">গর্ভবতী মহিলা · মহিলা সুরক্ষা · দুর্ঘটনা — এক চাপে খবর</span></p></div>
   </div>
 
-  <div class="mt-8 flex gap-8 overflow-x-auto pb-6 snap-x">
+  <div class="mt-5 flex gap-6 overflow-x-auto pb-4 snap-x">
     <!-- 7 Emergency menu -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-red-600 text-white text-sm grid place-items-center">7</span> <span class="en">What is the emergency?</span><span class="bn">কী বিপদ?</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-red-600 text-white text-xs grid place-items-center">7</span> <span class="en">What is the emergency?</span><span class="bn">কী বিপদ?</span></figcaption>
       <div class="phone"><div class="screen bg-red-50">
         <div class="notch"></div>
         <div class="statusbar"><span>10:10</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="flex-1 px-4 pt-2 flex flex-col">
-          <div class="flex items-center gap-2"><i class="ri-arrow-left-line text-2xl"></i><h3 class="font-display font-extrabold text-xl text-red-700"><span class="en">Emergency Help</span><span class="bn">জরুরি সাহায্য</span></h3></div>
-          <p class="text-sm text-slate-600 mt-1"><span class="en">What happened? Tap one</span><span class="bn">কোন বিপদ? একটিতে চাপ দিন</span></p>
-          <div class="mt-4 space-y-3">
-            <span class="flex items-center gap-4 rounded-3xl bg-pink-600 text-white p-4 shadow-lg">
-              <span class="w-14 h-14 rounded-2xl bg-white/20 grid place-items-center text-3xl"><i class="ri-women-fill"></i></span>
-              <span><span class="block font-display font-bold text-lg leading-tight"><span class="en">Pregnant Woman</span><span class="bn">গর্ভবতী মহিলা</span></span><span class="text-xs text-white/80"><span class="en">Health centre &amp; ambulance</span><span class="bn">স্বাস্থ্যকেন্দ্র ও অ্যাম্বুলেন্স</span></span></span>
+        <div class="flex-1 px-4 pt-1.5 pb-3.5 flex flex-col">
+          <div class="flex items-center gap-1.5"><i class="ri-arrow-left-line text-xl"></i><h3 class="font-display font-extrabold text-lg text-red-700"><span class="en">Emergency Help</span><span class="bn">জরুরি সাহায্য</span></h3></div>
+          <p class="text-xs text-slate-600 mt-0.5"><span class="en">What happened? Tap one</span><span class="bn">কোন বিপদ? একটিতে চাপ দিন</span></p>
+          <div class="mt-3 space-y-2.5">
+            <span class="flex items-center gap-3 rounded-2xl bg-pink-600 text-white p-3 shadow-md">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-white/20 grid place-items-center text-2xl"><i class="ri-women-fill"></i></span>
+              <span><span class="block font-display font-bold text-base leading-tight"><span class="en">Pregnant Woman</span><span class="bn">গর্ভবতী মহিলা</span></span><span class="text-[11px] text-white/80"><span class="en">Health centre &amp; ambulance</span><span class="bn">স্বাস্থ্যকেন্দ্র ও অ্যাম্বুলেন্স</span></span></span>
             </span>
-            <span class="flex items-center gap-4 rounded-3xl bg-fuchsia-700 text-white p-4 shadow-lg">
-              <span class="w-14 h-14 rounded-2xl bg-white/20 grid place-items-center text-3xl"><i class="ri-shield-user-fill"></i></span>
-              <span><span class="block font-display font-bold text-lg leading-tight"><span class="en">Women Safety</span><span class="bn">মহিলা সুরক্ষা</span></span><span class="text-xs text-white/80"><span class="en">Location to family &amp; police</span><span class="bn">পরিবার ও থানায় অবস্থান</span></span></span>
+            <span class="flex items-center gap-3 rounded-2xl bg-fuchsia-700 text-white p-3 shadow-md">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-white/20 grid place-items-center text-2xl"><i class="ri-shield-user-fill"></i></span>
+              <span><span class="block font-display font-bold text-base leading-tight"><span class="en">Women Safety</span><span class="bn">মহিলা সুরক্ষা</span></span><span class="text-[11px] text-white/80"><span class="en">Location to family &amp; police</span><span class="bn">পরিবার ও থানায় অবস্থান</span></span></span>
             </span>
-            <span class="flex items-center gap-4 rounded-3xl bg-orange-600 text-white p-4 shadow-lg">
-              <span class="w-14 h-14 rounded-2xl bg-white/20 grid place-items-center text-3xl"><i class="ri-car-washing-fill"></i></span>
-              <span><span class="block font-display font-bold text-lg leading-tight"><span class="en">Accident</span><span class="bn">দুর্ঘটনা</span></span><span class="text-xs text-white/80"><span class="en">Ambulance &amp; police</span><span class="bn">অ্যাম্বুলেন্স ও থানা</span></span></span>
+            <span class="flex items-center gap-3 rounded-2xl bg-orange-600 text-white p-3 shadow-md">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-white/20 grid place-items-center text-2xl"><i class="ri-car-washing-fill"></i></span>
+              <span><span class="block font-display font-bold text-base leading-tight"><span class="en">Accident</span><span class="bn">দুর্ঘটনা</span></span><span class="text-[11px] text-white/80"><span class="en">Ambulance &amp; police</span><span class="bn">অ্যাম্বুলেন্স ও থানা</span></span></span>
             </span>
           </div>
-          <div class="mt-auto mb-5 grid grid-cols-2 gap-2">
-            <span class="rounded-2xl bg-white ring-1 ring-red-200 py-3 text-center text-red-700 font-bold"><i class="ri-phone-fill"></i> 112</span>
-            <span class="rounded-2xl bg-white ring-1 ring-red-200 py-3 text-center text-red-700 font-bold"><i class="ri-phone-fill"></i> 108</span>
+          <div class="mt-auto grid grid-cols-2 gap-2 text-sm">
+            <span class="rounded-xl bg-white ring-1 ring-red-200 py-2.5 text-center text-red-700 font-bold"><i class="ri-phone-fill"></i> 112</span>
+            <span class="rounded-xl bg-white ring-1 ring-red-200 py-2.5 text-center text-red-700 font-bold"><i class="ri-phone-fill"></i> 108</span>
           </div>
         </div>
       </div></div>
@@ -341,68 +325,68 @@ tailwind.config = {
 
     <!-- 8 Pregnancy -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-red-600 text-white text-sm grid place-items-center">8</span> <span class="en">Help for pregnant woman</span><span class="bn">গর্ভবতী মহিলার সাহায্য</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-red-600 text-white text-xs grid place-items-center">8</span> <span class="en">Help for pregnant woman</span><span class="bn">গর্ভবতী মহিলার সাহায্য</span></figcaption>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="bg-pink-600 text-white">
           <div class="statusbar"><span>10:11</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-          <div class="px-5 pb-5"><i class="ri-arrow-left-line text-2xl"></i><h3 class="font-display font-extrabold text-xl mt-1"><span class="en">Emergency help for pregnant woman</span><span class="bn">গর্ভবতী মহিলার জরুরি সাহায্য</span></h3></div>
+          <div class="px-4 pb-3 flex items-center gap-2"><i class="ri-arrow-left-line text-xl"></i><h3 class="font-display font-extrabold text-base leading-tight"><span class="en">Pregnant woman help</span><span class="bn">গর্ভবতী মহিলার সাহায্য</span></h3></div>
         </div>
-        <div class="flex-1 px-5 flex flex-col items-center text-center">
-          <button class="mt-8 w-40 h-40 rounded-full bg-pink-600 text-white sos-ring grid place-items-center">
-            <span><i class="ri-hand-heart-fill text-5xl block"></i><span class="font-display font-bold text-lg"><span class="en">Alert in<br>one tap</span><span class="bn">এক চাপে<br>খবর দিন</span></span></span>
+        <div class="flex-1 px-4 pb-3.5 flex flex-col items-center text-center">
+          <button class="mt-5 w-32 h-32 rounded-full bg-pink-600 text-white sos-ring grid place-items-center">
+            <span><i class="ri-hand-heart-fill text-4xl block"></i><span class="font-display font-bold text-sm leading-tight block mt-0.5"><span class="en">Alert in<br>one tap</span><span class="bn">এক চাপে<br>খবর দিন</span></span></span>
           </button>
-          <p class="mt-8 text-sm text-slate-600"><span class="en">One tap alerts:</span><span class="bn">চাপ দিলে খবর যাবে:</span></p>
-          <div class="mt-3 w-full space-y-2 text-left text-sm">
-            <div class="flex items-center gap-3 rounded-xl bg-pink-50 p-3"><i class="ri-hospital-fill text-xl text-pink-600"></i><span class="flex-1"><b><span class="en">Ruiya Sub-Health Centre</span><span class="bn">রুইয়া উপস্বাস্থ্যকেন্দ্র</span></b><br><span class="text-xs text-slate-500"><span class="en">Nearest · 1.2 km</span><span class="bn">নিকটতম · ১.২ কিমি</span></span></span></div>
-            <div class="flex items-center gap-3 rounded-xl bg-pink-50 p-3"><i class="ri-truck-fill text-xl text-pink-600"></i><span class="flex-1"><b><span class="en">Panchayat Ambulance</span><span class="bn">পঞ্চায়েত অ্যাম্বুলেন্স</span></b><br><span class="text-xs text-slate-500">97332 18450</span></span></div>
+          <p class="mt-5 text-xs font-semibold text-slate-600"><span class="en">One tap alerts:</span><span class="bn">চাপ দিলে খবর যাবে:</span></p>
+          <div class="mt-2 w-full space-y-1.5 text-left text-xs">
+            <div class="flex items-center gap-2.5 rounded-xl bg-pink-50 p-2.5"><i class="ri-hospital-fill text-lg text-pink-600 shrink-0"></i><span class="flex-1"><b><span class="en">Ruiya Sub-Health Centre</span><span class="bn">রুইয়া উপস্বাস্থ্যকেন্দ্র</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Nearest · 1.2 km</span><span class="bn">নিকটতম · ১.২ কিমি</span></span></span></div>
+            <div class="flex items-center gap-2.5 rounded-xl bg-pink-50 p-2.5"><i class="ri-truck-fill text-lg text-pink-600 shrink-0"></i><span class="flex-1"><b><span class="en">Panchayat Ambulance</span><span class="bn">পঞ্চায়েত অ্যাম্বুলেন্স</span></b><br><span class="text-[11px] text-slate-500">97332 18450</span></span></div>
           </div>
-          <span class="mt-4 mb-5 w-full rounded-2xl ring-2 ring-pink-600 py-3 font-bold text-pink-700"><i class="ri-phone-fill"></i> <span class="en">Call directly — 102</span><span class="bn">সরাসরি ফোন — ১০২</span></span>
+          <span class="mt-auto w-full rounded-xl ring-2 ring-pink-600 py-2.5 text-sm font-bold text-pink-700"><i class="ri-phone-fill"></i> <span class="en">Call directly — 102</span><span class="bn">সরাসরি ফোন — ১০২</span></span>
         </div>
       </div></div>
     </figure>
 
     <!-- 9 Women safety SOS countdown -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-red-600 text-white text-sm grid place-items-center">9</span> <span class="en">Women safety — SOS</span><span class="bn">মহিলা সুরক্ষা — SOS</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-red-600 text-white text-xs grid place-items-center">9</span> <span class="en">Women safety — SOS</span><span class="bn">মহিলা সুরক্ষা — SOS</span></figcaption>
       <div class="phone"><div class="screen bg-fuchsia-900 text-white">
         <div class="notch"></div>
         <div class="statusbar"><span>10:12</span><span><i class="ri-map-pin-fill text-green-300"></i> <i class="ri-signal-wifi-3-fill"></i></span></div>
-        <div class="flex-1 px-5 flex flex-col items-center text-center">
-          <p class="mt-6 font-display font-bold text-xl"><span class="en">Sending SOS…</span><span class="bn">SOS পাঠানো হচ্ছে…</span></p>
-          <p class="text-white/70 text-sm"><span class="en">Pressed by mistake? Cancel below</span><span class="bn">ভুল করে চাপলে নিচে বাতিল করুন</span></p>
-          <div class="mt-8 w-44 h-44 rounded-full bg-red-600 pulse grid place-items-center">
-            <span><span class="block font-display font-extrabold text-7xl leading-none">5</span><span class="text-sm"><span class="en">seconds</span><span class="bn">সেকেন্ড</span></span></span>
+        <div class="flex-1 px-4 pb-3.5 flex flex-col items-center text-center">
+          <p class="mt-3 font-display font-bold text-lg"><span class="en">Sending SOS…</span><span class="bn">SOS পাঠানো হচ্ছে…</span></p>
+          <p class="text-white/70 text-xs"><span class="en">Pressed by mistake? Cancel below</span><span class="bn">ভুল করে চাপলে নিচে বাতিল করুন</span></p>
+          <div class="mt-5 w-36 h-36 rounded-full bg-red-600 pulse grid place-items-center">
+            <span><span class="block font-display font-extrabold text-6xl leading-none">5</span><span class="text-xs"><span class="en">seconds</span><span class="bn">সেকেন্ড</span></span></span>
           </div>
-          <div class="mt-8 w-full rounded-2xl bg-white/10 p-3 text-left text-sm space-y-2">
+          <div class="mt-5 w-full rounded-xl bg-white/10 p-2.5 text-left text-xs space-y-1.5">
             <p class="flex items-center gap-2"><i class="ri-map-pin-2-fill text-green-300"></i> <span class="en">Your location found</span><span class="bn">আপনার অবস্থান পাওয়া গেছে</span></p>
             <p class="flex items-center gap-2"><i class="ri-group-fill text-saffron-400"></i> <span class="en">Family: husband, daughter (2)</span><span class="bn">পরিবার: স্বামী, মেয়ে (২ জন)</span></p>
             <p class="flex items-center gap-2"><i class="ri-police-car-fill text-sky-300"></i> <span class="en">Assigned police station</span><span class="bn">নির্দিষ্ট থানা</span></p>
           </div>
-          <button class="mt-auto mb-6 w-full rounded-2xl bg-white text-fuchsia-900 py-4 font-display font-extrabold text-xl"><i class="ri-close-circle-fill"></i> <span class="en">Cancel</span><span class="bn">বাতিল করুন</span></button>
+          <button class="mt-auto w-full rounded-xl bg-white text-fuchsia-900 py-2.5 font-display font-extrabold text-base"><i class="ri-close-circle-fill"></i> <span class="en">Cancel</span><span class="bn">বাতিল করুন</span></button>
         </div>
       </div></div>
     </figure>
 
     <!-- 10a Sent -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-red-600 text-white text-sm grid place-items-center">10</span> <span class="en">Alert delivered</span><span class="bn">খবর পৌঁছেছে</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-red-600 text-white text-xs grid place-items-center">10</span> <span class="en">Alert delivered</span><span class="bn">খবর পৌঁছেছে</span></figcaption>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="statusbar"><span>10:12</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="flex-1 px-5 flex flex-col">
-          <div class="mt-4 mx-auto w-24 h-24 rounded-full bg-indigreen-50 grid place-items-center"><i class="ri-checkbox-circle-fill text-6xl text-indigreen-500"></i></div>
-          <h3 class="text-center mt-3 font-display font-extrabold text-xl"><span class="en">Help alert sent</span><span class="bn">সাহায্যের খবর গেছে</span></h3>
-          <p class="text-center text-sm text-slate-500"><span class="en">10:12 AM · with location</span><span class="bn">১০:১২ মিনিট · অবস্থান সহ</span></p>
-          <div class="mt-5 space-y-2 text-sm">
-            <div class="flex items-center gap-3 rounded-xl bg-slate-50 p-3"><i class="ri-user-heart-fill text-xl text-saffron-600"></i><span class="flex-1"><span class="en">Husband — Bikash Pal</span><span class="bn">স্বামী — বিকাশ পাল</span></span><i class="ri-check-double-line text-indigreen-600"></i></div>
-            <div class="flex items-center gap-3 rounded-xl bg-slate-50 p-3"><i class="ri-user-heart-fill text-xl text-saffron-600"></i><span class="flex-1"><span class="en">Daughter — Riya Pal</span><span class="bn">মেয়ে — রিয়া পাল</span></span><i class="ri-check-double-line text-indigreen-600"></i></div>
-            <div class="flex items-center gap-3 rounded-xl bg-slate-50 p-3"><i class="ri-police-car-fill text-xl text-chakra-600"></i><span class="flex-1"><span class="en">Local police station</span><span class="bn">স্থানীয় থানা</span></span><i class="ri-check-double-line text-indigreen-600"></i></div>
+        <div class="flex-1 px-4 pb-3.5 flex flex-col">
+          <div class="mt-3 mx-auto w-16 h-16 rounded-full bg-indigreen-50 grid place-items-center"><i class="ri-checkbox-circle-fill text-4xl text-indigreen-500"></i></div>
+          <h3 class="text-center mt-2 font-display font-extrabold text-lg"><span class="en">Help alert sent</span><span class="bn">সাহায্যের খবর গেছে</span></h3>
+          <p class="text-center text-xs text-slate-500"><span class="en">10:12 AM · with location</span><span class="bn">১০:১২ মিনিট · অবস্থান সহ</span></p>
+          <div class="mt-3.5 space-y-1.5 text-xs">
+            <div class="flex items-center gap-2.5 rounded-xl bg-slate-50 p-2.5"><i class="ri-user-heart-fill text-lg text-saffron-600"></i><span class="flex-1"><span class="en">Husband — Bikash Pal</span><span class="bn">স্বামী — বিকাশ পাল</span></span><i class="ri-check-double-line text-indigreen-600"></i></div>
+            <div class="flex items-center gap-2.5 rounded-xl bg-slate-50 p-2.5"><i class="ri-user-heart-fill text-lg text-saffron-600"></i><span class="flex-1"><span class="en">Daughter — Riya Pal</span><span class="bn">মেয়ে — রিয়া পাল</span></span><i class="ri-check-double-line text-indigreen-600"></i></div>
+            <div class="flex items-center gap-2.5 rounded-xl bg-slate-50 p-2.5"><i class="ri-police-car-fill text-lg text-chakra-600"></i><span class="flex-1"><span class="en">Local police station</span><span class="bn">স্থানীয় থানা</span></span><i class="ri-check-double-line text-indigreen-600"></i></div>
           </div>
-          <div class="mt-4 rounded-xl bg-amber-50 text-amber-800 text-xs p-3"><i class="ri-information-line"></i> <span class="en">Stay in a safe place. Also call directly if you can.</span><span class="bn">নিরাপদ জায়গায় থাকুন। সম্ভব হলে সরাসরি ফোনও করুন।</span></div>
-          <div class="mt-auto mb-5 grid grid-cols-2 gap-2 font-bold">
-            <span class="rounded-2xl bg-red-600 text-white py-3 text-center"><i class="ri-phone-fill"></i> 112</span>
-            <span class="rounded-2xl ring-1 ring-slate-300 py-3 text-center"><span class="en">I am safe</span><span class="bn">আমি নিরাপদ</span></span>
+          <div class="mt-3 rounded-xl bg-amber-50 text-amber-800 text-[11px] p-2.5"><i class="ri-information-line"></i> <span class="en">Stay in a safe place. Also call directly if you can.</span><span class="bn">নিরাপদ জায়গায় থাকুন। সম্ভব হলে সরাসরি ফোনও করুন।</span></div>
+          <div class="mt-auto grid grid-cols-2 gap-2 text-sm font-bold">
+            <span class="rounded-xl bg-red-600 text-white py-2.5 text-center"><i class="ri-phone-fill"></i> 112</span>
+            <span class="rounded-xl ring-1 ring-slate-300 py-2.5 text-center"><span class="en">I am safe</span><span class="bn">আমি নিরাপদ</span></span>
           </div>
         </div>
       </div></div>
@@ -410,58 +394,58 @@ tailwind.config = {
 
     <!-- 10b Failed -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-red-600 text-white text-sm grid place-items-center">10b</span> <span class="en">When there is no network</span><span class="bn">নেটওয়ার্ক না থাকলে</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-red-600 text-white text-xs grid place-items-center">10b</span> <span class="en">When there is no network</span><span class="bn">নেটওয়ার্ক না থাকলে</span></figcaption>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="statusbar"><span>10:13</span><span><i class="ri-signal-wifi-off-line text-red-500"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="flex-1 px-5 flex flex-col">
-          <div class="mt-4 mx-auto w-24 h-24 rounded-full bg-red-50 grid place-items-center"><i class="ri-wifi-off-line text-5xl text-red-500"></i></div>
-          <h3 class="text-center mt-3 font-display font-extrabold text-xl"><span class="en">Alert could not be sent</span><span class="bn">খবর পাঠানো যায়নি</span></h3>
-          <p class="text-center text-sm text-slate-500"><span class="en">No internet or location available</span><span class="bn">ইন্টারনেট বা অবস্থান (লোকেশন) পাওয়া যাচ্ছে না</span></p>
-          <p class="mt-6 font-semibold text-center"><span class="en">Call directly now</span><span class="bn">এখনই সরাসরি ফোন করুন</span></p>
-          <div class="mt-3 space-y-2">
-            <span class="flex items-center justify-center gap-2 rounded-2xl bg-red-600 text-white py-4 font-display font-extrabold text-2xl"><i class="ri-phone-fill"></i> 112</span>
-            <div class="grid grid-cols-2 gap-2 text-sm font-bold">
-              <span class="rounded-xl bg-fuchsia-50 text-fuchsia-700 py-3 text-center"><span class="en">Women 1091</span><span class="bn">মহিলা ১০৯১</span></span>
-              <span class="rounded-xl bg-red-50 text-red-700 py-3 text-center"><span class="en">Ambulance 108</span><span class="bn">অ্যাম্বুলেন্স ১০৮</span></span>
+        <div class="flex-1 px-4 pb-3.5 flex flex-col">
+          <div class="mt-3 mx-auto w-16 h-16 rounded-full bg-red-50 grid place-items-center"><i class="ri-wifi-off-line text-3xl text-red-500"></i></div>
+          <h3 class="text-center mt-2 font-display font-extrabold text-lg"><span class="en">Alert could not be sent</span><span class="bn">খবর পাঠানো যায়নি</span></h3>
+          <p class="text-center text-xs text-slate-500"><span class="en">No internet or location available</span><span class="bn">ইন্টারনেট বা অবস্থান (লোকেশন) পাওয়া যাচ্ছে না</span></p>
+          <p class="mt-4 font-semibold text-xs text-center"><span class="en">Call directly now</span><span class="bn">এখনই সরাসরি ফোন করুন</span></p>
+          <div class="mt-2 space-y-2">
+            <span class="flex items-center justify-center gap-2 rounded-xl bg-red-600 text-white py-3 font-display font-extrabold text-xl"><i class="ri-phone-fill"></i> 112</span>
+            <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+              <span class="rounded-xl bg-fuchsia-50 text-fuchsia-700 py-2.5 text-center"><span class="en">Women 1091</span><span class="bn">মহিলা ১০৯১</span></span>
+              <span class="rounded-xl bg-red-50 text-red-700 py-2.5 text-center"><span class="en">Ambulance 108</span><span class="bn">অ্যাম্বুলেন্স ১০৮</span></span>
             </div>
           </div>
-          <div class="mt-auto mb-5 rounded-xl bg-slate-50 p-3 text-xs text-slate-600"><i class="ri-message-2-line"></i> <span class="en">The app retries as soon as the network returns. Trying to alert family by SMS.</span><span class="bn">নেটওয়ার্ক ফিরলেই অ্যাপ নিজে আবার চেষ্টা করবে। SMS-এ পরিবারকে খবর পাঠানোর চেষ্টা চলছে।</span></div>
+          <div class="mt-auto rounded-xl bg-slate-50 p-2.5 text-[11px] text-slate-600"><i class="ri-message-2-line"></i> <span class="en">The app retries as soon as the network returns. Trying to alert family by SMS.</span><span class="bn">নেটওয়ার্ক ফিরলেই অ্যাপ নিজে আবার চেষ্টা করবে। SMS-এ পরিবারকে খবর পাঠানোর চেষ্টা চলছে।</span></div>
         </div>
       </div></div>
     </figure>
 
     <!-- 11 Emergency contacts -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-red-600 text-white text-sm grid place-items-center">11</span> <span class="en">Emergency contacts</span><span class="bn">জরুরি পরিচিতি</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-red-600 text-white text-xs grid place-items-center">11</span> <span class="en">Emergency contacts</span><span class="bn">জরুরি পরিচিতি</span></figcaption>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="statusbar"><span>10:20</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="scroll px-5 pb-5">
-          <div class="flex items-center gap-2"><i class="ri-arrow-left-line text-2xl"></i><h3 class="font-display font-extrabold text-xl"><span class="en">Emergency contacts</span><span class="bn">জরুরি পরিচিতি</span></h3></div>
-          <p class="text-sm text-slate-500 mt-1"><span class="en">These people get alerts in an emergency</span><span class="bn">বিপদে এঁদের কাছে খবর যাবে</span></p>
-          <p class="mt-4 text-xs font-semibold text-slate-400 uppercase"><span class="en">Family (max 3)</span><span class="bn">পরিবার (সর্বোচ্চ ৩ জন)</span></p>
-          <div class="mt-2 space-y-2 text-sm">
-            <div class="flex items-center gap-3 rounded-xl ring-1 ring-slate-200 p-3"><span class="w-10 h-10 rounded-full bg-saffron-100 text-saffron-700 grid place-items-center font-bold"><span class="en">BP</span><span class="bn">বি</span></span><span class="flex-1"><b><span class="en">Bikash Pal</span><span class="bn">বিকাশ পাল</span></b><br><span class="text-xs text-slate-500"><span class="en">Husband</span><span class="bn">স্বামী</span> · 98361 70432</span></span><i class="ri-pencil-line text-slate-400"></i></div>
-            <div class="flex items-center gap-3 rounded-xl ring-1 ring-slate-200 p-3"><span class="w-10 h-10 rounded-full bg-saffron-100 text-saffron-700 grid place-items-center font-bold"><span class="en">RP</span><span class="bn">রি</span></span><span class="flex-1"><b><span class="en">Riya Pal</span><span class="bn">রিয়া পাল</span></b><br><span class="text-xs text-slate-500"><span class="en">Daughter</span><span class="bn">মেয়ে</span> · 90073 51846</span></span><i class="ri-pencil-line text-slate-400"></i></div>
-            <div class="rounded-xl border-2 border-dashed border-slate-300 p-3 text-center text-slate-500"><i class="ri-user-add-line"></i> <span class="en">Add one more</span><span class="bn">আরেকজন যোগ করুন</span></div>
+        <div class="scroll px-4 pt-1 pb-3">
+          <div class="flex items-center gap-1.5"><i class="ri-arrow-left-line text-xl"></i><h3 class="font-display font-extrabold text-lg"><span class="en">Emergency contacts</span><span class="bn">জরুরি পরিচিতি</span></h3></div>
+          <p class="text-xs text-slate-500 mt-0.5"><span class="en">These people get alerts in an emergency</span><span class="bn">বিপদে এঁদের কাছে খবর যাবে</span></p>
+          <p class="mt-2.5 text-[10px] font-semibold text-slate-400 uppercase tracking-wide"><span class="en">Family (max 3)</span><span class="bn">পরিবার (সর্বোচ্চ ৩ জন)</span></p>
+          <div class="mt-1.5 space-y-1.5 text-xs">
+            <div class="flex items-center gap-2.5 rounded-xl ring-1 ring-slate-200 p-2"><span class="w-8 h-8 shrink-0 rounded-full bg-saffron-100 text-saffron-700 grid place-items-center font-bold text-xs"><span class="en">BP</span><span class="bn">বি</span></span><span class="flex-1 leading-tight"><b><span class="en">Bikash Pal</span><span class="bn">বিকাশ পাল</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Husband</span><span class="bn">স্বামী</span> · 98361 70432</span></span><i class="ri-pencil-line text-slate-400"></i></div>
+            <div class="flex items-center gap-2.5 rounded-xl ring-1 ring-slate-200 p-2"><span class="w-8 h-8 shrink-0 rounded-full bg-saffron-100 text-saffron-700 grid place-items-center font-bold text-xs"><span class="en">RP</span><span class="bn">রি</span></span><span class="flex-1 leading-tight"><b><span class="en">Riya Pal</span><span class="bn">রিয়া পাল</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Daughter</span><span class="bn">মেয়ে</span> · 90073 51846</span></span><i class="ri-pencil-line text-slate-400"></i></div>
+            <div class="rounded-xl border border-dashed border-slate-300 p-2 text-center text-slate-500 text-xs"><i class="ri-user-add-line"></i> <span class="en">Add one more</span><span class="bn">আরেকজন যোগ করুন</span></div>
           </div>
-          <p class="mt-5 text-xs font-semibold text-slate-400 uppercase"><span class="en">Panchayat-approved numbers</span><span class="bn">পঞ্চায়েতের অনুমোদিত নম্বর</span></p>
-          <div class="mt-2 space-y-2 text-sm">
-            <div class="flex items-center gap-3 rounded-xl bg-chakra-50 p-3"><i class="ri-police-car-fill text-xl text-chakra-600"></i><span class="flex-1"><b><span class="en">Local police station</span><span class="bn">স্থানীয় থানা</span></b><br><span class="text-xs text-slate-500">033 2565 1200</span></span><i class="ri-lock-line text-slate-400"></i></div>
-            <div class="flex items-center gap-3 rounded-xl bg-pink-50 p-3"><i class="ri-hospital-fill text-xl text-pink-600"></i><span class="flex-1"><b><span class="en">Ruiya Sub-Health Centre</span><span class="bn">রুইয়া উপস্বাস্থ্যকেন্দ্র</span></b><br><span class="text-xs text-slate-500">83481 26607</span></span><i class="ri-lock-line text-slate-400"></i></div>
-            <div class="flex items-center gap-3 rounded-xl bg-red-50 p-3"><i class="ri-truck-fill text-xl text-red-600"></i><span class="flex-1"><b><span class="en">Panchayat Ambulance</span><span class="bn">পঞ্চায়েত অ্যাম্বুলেন্স</span></b><br><span class="text-xs text-slate-500">97332 18450</span></span><i class="ri-lock-line text-slate-400"></i></div>
+          <p class="mt-3 text-[10px] font-semibold text-slate-400 uppercase tracking-wide"><span class="en">Panchayat-approved numbers</span><span class="bn">পঞ্চায়েতের অনুমোদিত নম্বর</span></p>
+          <div class="mt-1.5 space-y-1.5 text-xs">
+            <div class="flex items-center gap-2.5 rounded-xl bg-chakra-50 p-2"><i class="ri-police-car-fill text-lg text-chakra-600 shrink-0"></i><span class="flex-1 leading-tight"><b><span class="en">Local police station</span><span class="bn">স্থানীয় থানা</span></b><br><span class="text-[11px] text-slate-500">033 2565 1200</span></span><i class="ri-lock-line text-slate-400"></i></div>
+            <div class="flex items-center gap-2.5 rounded-xl bg-pink-50 p-2"><i class="ri-hospital-fill text-lg text-pink-600 shrink-0"></i><span class="flex-1 leading-tight"><b><span class="en">Ruiya Sub-Health Centre</span><span class="bn">রুইয়া উপস্বাস্থ্যকেন্দ্র</span></b><br><span class="text-[11px] text-slate-500">83481 26607</span></span><i class="ri-lock-line text-slate-400"></i></div>
+            <div class="flex items-center gap-2.5 rounded-xl bg-red-50 p-2"><i class="ri-truck-fill text-lg text-red-600 shrink-0"></i><span class="flex-1 leading-tight"><b><span class="en">Panchayat Ambulance</span><span class="bn">পঞ্চায়েত অ্যাম্বুলেন্স</span></b><br><span class="text-[11px] text-slate-500">97332 18450</span></span><i class="ri-lock-line text-slate-400"></i></div>
           </div>
-          <p class="mt-3 text-xs text-slate-500"><i class="ri-information-line"></i> <span class="en">Numbers with a lock are set by the Panchayat.</span><span class="bn">তালার চিহ্ন দেওয়া নম্বর পঞ্চায়েত ঠিক করে।</span></p>
+          <p class="mt-2 text-[11px] text-slate-500"><i class="ri-information-line"></i> <span class="en">Numbers with a lock are set by the Panchayat.</span><span class="bn">তালার চিহ্ন দেওয়া নম্বর পঞ্চায়েত ঠিক করে।</span></p>
         </div>
       </div></div>
     </figure>
   </div>
 
-  <div class="mt-4 rounded-3xl bg-white ring-1 ring-red-100 p-5 grid md:grid-cols-3 gap-4 text-sm">
-    <p class="flex gap-3"><i class="ri-test-tube-line text-2xl text-red-500"></i><span><span class="en"><b>Test before launch:</b> show that alerts and location reach the approved test number.</span><span class="bn"><b>চালুর আগে পরীক্ষা:</b> অনুমোদিত পরীক্ষামূলক নম্বরে বার্তা ও অবস্থান পৌঁছচ্ছে কি না দেখানো হবে।</span></span></p>
-    <p class="flex gap-3"><i class="ri-close-circle-line text-2xl text-red-500"></i><span><span class="en"><b>False alarm:</b> can be cancelled within 5 seconds. Tapping “I am safe” later informs everyone.</span><span class="bn"><b>ভুল সংকেত:</b> ৫ সেকেন্ডের মধ্যে বাতিল করা যাবে। পরে "আমি নিরাপদ" চাপলে সবাই জানবে।</span></span></p>
-    <p class="flex gap-3"><i class="ri-information-line text-2xl text-red-500"></i><span><span class="en"><b>Remember:</b> this does not replace government 112. No 24-hour monitoring is promised.</span><span class="bn"><b>মনে রাখুন:</b> এটি সরকারি ১১২-এর বিকল্প নয়। ২৪ ঘণ্টা নজরদারির প্রতিশ্রুতি নেই।</span></span></p>
+  <div class="mt-3 rounded-2xl bg-white ring-1 ring-red-100 p-4 grid md:grid-cols-3 gap-3 text-xs">
+    <p class="flex gap-2.5"><i class="ri-test-tube-line text-xl text-red-500 shrink-0"></i><span><span class="en"><b>Test before launch:</b> show that alerts and location reach the approved test number.</span><span class="bn"><b>চালুর আগে পরীক্ষা:</b> অনুমোদিত পরীক্ষামূলক নম্বরে বার্তা ও অবস্থান পৌঁছচ্ছে কি না দেখানো হবে।</span></span></p>
+    <p class="flex gap-2.5"><i class="ri-close-circle-line text-xl text-red-500 shrink-0"></i><span><span class="en"><b>False alarm:</b> can be cancelled within 5 seconds. Tapping “I am safe” later informs everyone.</span><span class="bn"><b>ভুল সংকেত:</b> ৫ সেকেন্ডের মধ্যে বাতিল করা যাবে। পরে "আমি নিরাপদ" চাপলে সবাই জানবে।</span></span></p>
+    <p class="flex gap-2.5"><i class="ri-information-line text-xl text-red-500 shrink-0"></i><span><span class="en"><b>Remember:</b> this does not replace government 112. No 24-hour monitoring is promised.</span><span class="bn"><b>মনে রাখুন:</b> এটি সরকারি ১১২-এর বিকল্প নয়। ২৪ ঘণ্টা নজরদারির প্রতিশ্রুতি নেই।</span></span></p>
   </div>
 </section>
 
@@ -469,61 +453,61 @@ tailwind.config = {
      GROUP 4 : TAX & TRADE
      ========================================================= -->
 <section id="tax" class="bg-white border-y border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 py-12">
+  <div class="max-w-7xl mx-auto px-4 py-8">
     <div class="flex items-center gap-3">
-      <span class="w-12 h-12 rounded-2xl bg-indigreen-600 text-white grid place-items-center font-display font-extrabold text-2xl">4</span>
-      <div><h2 class="font-display font-extrabold text-2xl text-indigreen-700"><span class="en">Holding Tax &amp; Trade Renewal</span><span class="bn">হোল্ডিং কর ও ট্রেড নবীকরণ</span></h2><p class="text-slate-500 text-sm"><span class="en">See exactly how much is due for each year</span><span class="bn">কোন বছরের কত টাকা বাকি — আলাদা করে দেখা যাবে</span></p></div>
+      <span class="w-10 h-10 rounded-xl bg-indigreen-600 text-white grid place-items-center font-display font-extrabold text-xl">4</span>
+      <div><h2 class="font-display font-extrabold text-xl text-indigreen-700"><span class="en">Holding Tax &amp; Trade Renewal</span><span class="bn">হোল্ডিং কর ও ট্রেড নবীকরণ</span></h2><p class="text-slate-500 text-xs"><span class="en">See exactly how much is due for each year</span><span class="bn">কোন বছরের কত টাকা বাকি — আলাদা করে দেখা যাবে</span></p></div>
     </div>
 
-    <div class="mt-8 flex gap-8 overflow-x-auto pb-6 snap-x">
+    <div class="mt-5 flex gap-6 overflow-x-auto pb-4 snap-x">
       <!-- 12 Holding tax -->
       <figure class="snap-start">
-        <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-indigreen-600 text-white text-sm grid place-items-center">12</span> <span class="en">Holding tax dues</span><span class="bn">হোল্ডিং কর বকেয়া</span></figcaption>
+        <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-indigreen-600 text-white text-xs grid place-items-center">12</span> <span class="en">Holding tax dues</span><span class="bn">হোল্ডিং কর বকেয়া</span></figcaption>
         <div class="phone"><div class="screen bg-slate-50">
           <div class="notch"></div>
           <div class="bg-indigreen-600 text-white">
             <div class="statusbar"><span>10:30</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-            <div class="px-5 pb-6"><div class="flex items-center gap-2"><i class="ri-arrow-left-line text-2xl"></i><h3 class="font-display font-bold text-lg"><span class="en">Holding Tax</span><span class="bn">হোল্ডিং কর</span></h3></div>
-              <div class="mt-3 flex gap-2 text-xs font-semibold"><span class="rounded-full bg-white text-indigreen-700 px-3 py-1">BK2/07/145</span><span class="rounded-full bg-white/15 px-3 py-1">BK2/07/146</span></div>
-              <p class="mt-3 text-white/70 text-sm"><span class="en">Total due</span><span class="bn">মোট বকেয়া</span></p><p class="font-display font-extrabold text-4xl"><span class="en">₹1,840</span><span class="bn">₹১,৮৪০</span></p>
+            <div class="px-4 pb-3.5"><div class="flex items-center gap-1.5"><i class="ri-arrow-left-line text-xl"></i><h3 class="font-display font-bold text-base"><span class="en">Holding Tax</span><span class="bn">হোল্ডিং কর</span></h3></div>
+              <div class="mt-2 flex gap-1.5 text-[11px] font-semibold"><span class="rounded-full bg-white text-indigreen-700 px-2.5 py-0.5">BK2/07/145</span><span class="rounded-full bg-white/15 px-2.5 py-0.5">BK2/07/146</span></div>
+              <p class="mt-2 text-white/70 text-[11px]"><span class="en">Total due</span><span class="bn">মোট বকেয়া</span></p><p class="font-display font-extrabold text-3xl leading-tight"><span class="en">₹1,840</span><span class="bn">₹১,৮৪০</span></p>
             </div>
           </div>
-          <div class="scroll px-4 py-4 space-y-2 text-sm">
-            <div class="rounded-2xl bg-white p-3 shadow-sm flex items-center gap-3 ring-1 ring-red-100"><span class="w-10 h-10 rounded-xl bg-red-50 text-red-600 grid place-items-center"><i class="ri-calendar-close-line"></i></span><span class="flex-1"><b>2025-26</b><br><span class="text-xs text-red-600"><span class="en">Overdue</span><span class="bn">বাকি</span></span></span><b class="text-red-600"><span class="en">₹920</span><span class="bn">₹৯২০</span></b></div>
-            <div class="rounded-2xl bg-white p-3 shadow-sm flex items-center gap-3 ring-1 ring-amber-100"><span class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 grid place-items-center"><i class="ri-calendar-todo-line"></i></span><span class="flex-1"><b>2026-27</b><br><span class="text-xs text-amber-600"><span class="en">Current year · by 31 March</span><span class="bn">চলতি বছর · ৩১ মার্চের মধ্যে</span></span></span><b class="text-amber-600"><span class="en">₹920</span><span class="bn">₹৯২০</span></b></div>
-            <div class="rounded-2xl bg-white p-3 shadow-sm flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-indigreen-50 text-indigreen-600 grid place-items-center"><i class="ri-calendar-check-line"></i></span><span class="flex-1"><b>2024-25</b><br><span class="text-xs text-indigreen-600"><span class="en">Paid · Receipt no. 24187</span><span class="bn">জমা হয়েছে · রসিদ নং ২৪১৮৭</span></span></span><i class="ri-checkbox-circle-fill text-xl text-indigreen-500"></i></div>
-            <div class="rounded-2xl bg-chakra-50 p-3 text-chakra-700 text-xs"><p class="font-semibold text-sm"><i class="ri-building-2-line"></i> <span class="en">Where to pay?</span><span class="bn">কোথায় জমা দেবেন?</span></p><span class="en">At the Panchayat office or a tax collection camp. The list updates after payment.</span><span class="bn">পঞ্চায়েত অফিসে বা কর আদায় শিবিরে। জমা দিলে তালিকা আপডেট হবে।</span></div>
-            <p class="text-[11px] text-slate-400 text-center"><span class="en">Last updated: 10 December 2026</span><span class="bn">শেষ আপডেট: ১০ ডিসেম্বর ২০২৬</span></p>
+          <div class="scroll px-3.5 py-2.5 space-y-1.5 text-xs">
+            <div class="rounded-xl bg-white p-2.5 shadow-sm flex items-center gap-2.5 ring-1 ring-red-100"><span class="w-8 h-8 shrink-0 rounded-lg bg-red-50 text-red-600 grid place-items-center"><i class="ri-calendar-close-line"></i></span><span class="flex-1 leading-tight"><b>2025-26</b><br><span class="text-[11px] text-red-600"><span class="en">Overdue</span><span class="bn">বাকি</span></span></span><b class="text-red-600"><span class="en">₹920</span><span class="bn">₹৯২০</span></b></div>
+            <div class="rounded-xl bg-white p-2.5 shadow-sm flex items-center gap-2.5 ring-1 ring-amber-100"><span class="w-8 h-8 shrink-0 rounded-lg bg-amber-50 text-amber-600 grid place-items-center"><i class="ri-calendar-todo-line"></i></span><span class="flex-1 leading-tight"><b>2026-27</b><br><span class="text-[11px] text-amber-600"><span class="en">Current year · by 31 March</span><span class="bn">চলতি বছর · ৩১ মার্চের মধ্যে</span></span></span><b class="text-amber-600"><span class="en">₹920</span><span class="bn">₹৯২০</span></b></div>
+            <div class="rounded-xl bg-white p-2.5 shadow-sm flex items-center gap-2.5"><span class="w-8 h-8 shrink-0 rounded-lg bg-indigreen-50 text-indigreen-600 grid place-items-center"><i class="ri-calendar-check-line"></i></span><span class="flex-1 leading-tight"><b>2024-25</b><br><span class="text-[11px] text-indigreen-600"><span class="en">Paid · Receipt no. 24187</span><span class="bn">জমা হয়েছে · রসিদ নং ২৪১৮৭</span></span></span><i class="ri-checkbox-circle-fill text-lg text-indigreen-500"></i></div>
+            <div class="rounded-xl bg-chakra-50 p-2.5 text-chakra-700 text-[11px] leading-snug"><p class="font-semibold text-xs"><i class="ri-building-2-line"></i> <span class="en">Where to pay?</span><span class="bn">কোথায় জমা দেবেন?</span></p><span class="en">At the Panchayat office or a tax collection camp. The list updates after payment.</span><span class="bn">পঞ্চায়েত অফিসে বা কর আদায় শিবিরে। জমা দিলে তালিকা আপডেট হবে।</span></div>
+            <p class="text-[10px] text-slate-400 text-center"><span class="en">Last updated: 10 December 2026</span><span class="bn">শেষ আপডেট: ১০ ডিসেম্বর ২০২৬</span></p>
           </div>
-          <div class="p-4 bg-white border-t border-slate-100"><span class="block w-full rounded-2xl bg-indigreen-600 text-white py-3 text-center font-bold"><i class="ri-phone-fill"></i> <span class="en">Call tax section</span><span class="bn">কর বিভাগে ফোন</span></span></div>
+          <div class="p-3 bg-white border-t border-slate-100"><span class="block w-full rounded-xl bg-indigreen-600 text-white py-2.5 text-center text-sm font-bold"><i class="ri-phone-fill"></i> <span class="en">Call tax section</span><span class="bn">কর বিভাগে ফোন</span></span></div>
         </div></div>
       </figure>
 
       <!-- 13 Trade renewal -->
       <figure class="snap-start">
-        <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-indigreen-600 text-white text-sm grid place-items-center">13</span> <span class="en">Trade registration renewal</span><span class="bn">ট্রেড রেজিস্ট্রেশন নবীকরণ</span></figcaption>
+        <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-indigreen-600 text-white text-xs grid place-items-center">13</span> <span class="en">Trade registration renewal</span><span class="bn">ট্রেড রেজিস্ট্রেশন নবীকরণ</span></figcaption>
         <div class="phone"><div class="screen bg-slate-50">
           <div class="notch"></div>
           <div class="statusbar"><span>10:40</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-          <div class="scroll px-4 pb-4">
-            <div class="flex items-center gap-2"><i class="ri-arrow-left-line text-2xl"></i><h3 class="font-display font-extrabold text-xl"><span class="en">Trade Renewal</span><span class="bn">ট্রেড নবীকরণ</span></h3></div>
-            <div class="mt-4 rounded-3xl bg-white shadow-sm overflow-hidden">
-              <div class="bg-sky-600 text-white p-4 flex items-center gap-3"><span class="w-12 h-12 rounded-xl bg-white/20 grid place-items-center text-2xl"><i class="ri-store-3-fill"></i></span><div><p class="font-display font-bold text-lg leading-tight"><span class="en">Pal Bastralaya</span><span class="bn">পাল বস্ত্রালয়</span></p><p class="text-xs text-white/80"><span class="en">Cloth shop · Ruiya Bazar</span><span class="bn">কাপড়ের দোকান · রুইয়া বাজার</span></p></div></div>
-              <div class="p-4 text-sm space-y-2">
+          <div class="scroll px-4 pt-1 pb-3">
+            <div class="flex items-center gap-1.5"><i class="ri-arrow-left-line text-xl"></i><h3 class="font-display font-extrabold text-lg"><span class="en">Trade Renewal</span><span class="bn">ট্রেড নবীকরণ</span></h3></div>
+            <div class="mt-2.5 rounded-2xl bg-white shadow-sm overflow-hidden">
+              <div class="bg-sky-600 text-white p-3 flex items-center gap-2.5"><span class="w-10 h-10 shrink-0 rounded-lg bg-white/20 grid place-items-center text-xl"><i class="ri-store-3-fill"></i></span><div><p class="font-display font-bold text-base leading-tight"><span class="en">Pal Bastralaya</span><span class="bn">পাল বস্ত্রালয়</span></p><p class="text-[11px] text-white/80"><span class="en">Cloth shop · Ruiya Bazar</span><span class="bn">কাপড়ের দোকান · রুইয়া বাজার</span></p></div></div>
+              <div class="p-3 text-xs space-y-1.5">
                 <p class="flex justify-between"><span class="text-slate-500"><span class="en">Registration no.</span><span class="bn">রেজিস্ট্রেশন নং</span></span><b>TR/BK2/2023/084</b></p>
                 <p class="flex justify-between"><span class="text-slate-500"><span class="en">Valid till</span><span class="bn">মেয়াদ শেষ</span></span><b class="text-red-600"><span class="en">31 December 2026</span><span class="bn">৩১ ডিসেম্বর ২০২৬</span></b></p>
-                <p class="flex justify-between items-center"><span class="text-slate-500"><span class="en">Status</span><span class="bn">অবস্থা</span></span><span class="rounded-full bg-amber-100 text-amber-700 px-2.5 py-0.5 text-xs font-semibold"><span class="en">Renewal pending</span><span class="bn">নবীকরণ বাকি</span></span></p>
+                <p class="flex justify-between items-center"><span class="text-slate-500"><span class="en">Status</span><span class="bn">অবস্থা</span></span><span class="rounded-full bg-amber-100 text-amber-700 px-2 py-0.5 text-[11px] font-semibold"><span class="en">Renewal pending</span><span class="bn">নবীকরণ বাকি</span></span></p>
               </div>
             </div>
-            <div class="mt-3 rounded-2xl bg-amber-50 ring-1 ring-amber-200 p-3 flex gap-3 text-sm"><span class="font-display font-extrabold text-3xl text-amber-600 leading-none">18</span><span><span class="en">days left. Renew before the last date.</span><span class="bn">দিন বাকি। শেষ তারিখের আগে নবীকরণ করে নিন।</span></span></div>
-            <p class="mt-4 text-sm font-semibold"><span class="en">How to renew</span><span class="bn">কীভাবে নবীকরণ করবেন</span></p>
-            <ol class="mt-2 space-y-2 text-sm">
-              <li class="flex gap-2"><span class="w-6 h-6 shrink-0 rounded-full bg-sky-100 text-sky-700 text-xs grid place-items-center font-bold">1</span><span class="en">Bring old licence and last receipt</span><span class="bn">পুরনো লাইসেন্স ও শেষ রসিদ নিয়ে আসুন</span></li>
-              <li class="flex gap-2"><span class="w-6 h-6 shrink-0 rounded-full bg-sky-100 text-sky-700 text-xs grid place-items-center font-bold">2</span><span class="en">Apply at the Panchayat office or govt. portal</span><span class="bn">পঞ্চায়েত অফিসে বা সরকারি পোর্টালে আবেদন</span></li>
+            <div class="mt-2.5 rounded-xl bg-amber-50 ring-1 ring-amber-200 p-2.5 flex items-center gap-2.5 text-xs"><span class="font-display font-extrabold text-2xl text-amber-600 leading-none">18</span><span><span class="en">days left. Renew before the last date.</span><span class="bn">দিন বাকি। শেষ তারিখের আগে নবীকরণ করে নিন।</span></span></div>
+            <p class="mt-3 text-xs font-semibold"><span class="en">How to renew</span><span class="bn">কীভাবে নবীকরণ করবেন</span></p>
+            <ol class="mt-1.5 space-y-1.5 text-xs">
+              <li class="flex items-center gap-2"><span class="w-5 h-5 shrink-0 rounded-full bg-sky-100 text-sky-700 text-[11px] grid place-items-center font-bold">1</span><span class="en">Bring old licence and last receipt</span><span class="bn">পুরনো লাইসেন্স ও শেষ রসিদ নিয়ে আসুন</span></li>
+              <li class="flex items-center gap-2"><span class="w-5 h-5 shrink-0 rounded-full bg-sky-100 text-sky-700 text-[11px] grid place-items-center font-bold">2</span><span class="en">Apply at the Panchayat office or govt. portal</span><span class="bn">পঞ্চায়েত অফিসে বা সরকারি পোর্টালে আবেদন</span></li>
             </ol>
-            <div class="mt-4 grid grid-cols-2 gap-2 text-sm font-bold">
-              <span class="rounded-2xl bg-sky-600 text-white py-3 text-center"><i class="ri-external-link-line"></i> <span class="en">Portal</span><span class="bn">পোর্টাল</span></span>
-              <span class="rounded-2xl ring-1 ring-sky-300 text-sky-700 py-3 text-center"><i class="ri-phone-fill"></i> <span class="en">Office</span><span class="bn">অফিস</span></span>
+            <div class="mt-3 grid grid-cols-2 gap-2 text-xs font-bold">
+              <span class="rounded-xl bg-sky-600 text-white py-2.5 text-center"><i class="ri-external-link-line"></i> <span class="en">Portal</span><span class="bn">পোর্টাল</span></span>
+              <span class="rounded-xl ring-1 ring-sky-300 text-sky-700 py-2.5 text-center"><i class="ri-phone-fill"></i> <span class="en">Office</span><span class="bn">অফিস</span></span>
             </div>
           </div>
         </div></div>
@@ -535,33 +519,33 @@ tailwind.config = {
 <!-- =========================================================
      GROUP 5 : CAMP, MESSAGES, SERVICES
      ========================================================= -->
-<section id="camp" class="max-w-7xl mx-auto px-4 py-12">
+<section id="camp" class="max-w-7xl mx-auto px-4 py-8">
   <div class="flex items-center gap-3">
-    <span class="step-no w-12 h-12 rounded-2xl text-white grid place-items-center font-display font-extrabold text-2xl">5</span>
-    <div><h2 class="font-display font-extrabold text-2xl text-chakra-700"><span class="en">Camps, Messages &amp; Services</span><span class="bn">ক্যাম্প, বার্তা ও পরিষেবা</span></h2><p class="text-slate-500 text-sm"><span class="en">News reaches the phone directly — no repeated miking needed</span><span class="bn">বারবার মাইকিং ছাড়াই খবর সরাসরি ফোনে</span></p></div>
+    <span class="step-no w-10 h-10 rounded-xl text-white grid place-items-center font-display font-extrabold text-xl">5</span>
+    <div><h2 class="font-display font-extrabold text-xl text-chakra-700"><span class="en">Camps, Messages &amp; Services</span><span class="bn">ক্যাম্প, বার্তা ও পরিষেবা</span></h2><p class="text-slate-500 text-xs"><span class="en">News reaches the phone directly — no repeated miking needed</span><span class="bn">বারবার মাইকিং ছাড়াই খবর সরাসরি ফোনে</span></p></div>
   </div>
 
-  <div class="mt-8 flex gap-8 overflow-x-auto pb-6 snap-x">
+  <div class="mt-5 flex gap-6 overflow-x-auto pb-4 snap-x">
     <!-- 14 Camp -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-saffron-500 text-white text-sm grid place-items-center">14</span> <span class="en">Camp news</span><span class="bn">ক্যাম্পের খবর</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-saffron-500 text-white text-xs grid place-items-center">14</span> <span class="en">Camp news</span><span class="bn">ক্যাম্পের খবর</span></figcaption>
       <div class="phone"><div class="screen bg-slate-50">
         <div class="notch"></div>
         <div class="statusbar"><span>11:00</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="scroll px-4 pb-4">
-          <div class="flex items-center gap-2"><i class="ri-arrow-left-line text-2xl"></i><h3 class="font-display font-extrabold text-xl"><span class="en">Camps</span><span class="bn">ক্যাম্প</span></h3></div>
-          <div class="mt-4 rounded-3xl bg-white shadow-sm overflow-hidden">
-            <div class="bg-gradient-to-r from-saffron-500 to-saffron-400 text-white p-4">
-              <span class="text-xs bg-white/20 rounded-full px-2 py-0.5"><span class="en">For you</span><span class="bn">আপনার জন্য</span></span>
-              <p class="font-display font-extrabold text-xl mt-1"><span class="en">Duare Sarkar Camp</span><span class="bn">দুয়ারে সরকার ক্যাম্প</span></p>
+        <div class="scroll px-4 pt-1 pb-3">
+          <div class="flex items-center gap-1.5"><i class="ri-arrow-left-line text-xl"></i><h3 class="font-display font-extrabold text-lg"><span class="en">Camps</span><span class="bn">ক্যাম্প</span></h3></div>
+          <div class="mt-2.5 rounded-2xl bg-white shadow-sm overflow-hidden">
+            <div class="bg-gradient-to-r from-saffron-500 to-saffron-400 text-white p-3">
+              <span class="text-[11px] bg-white/20 rounded-full px-2 py-0.5"><span class="en">For you</span><span class="bn">আপনার জন্য</span></span>
+              <p class="font-display font-extrabold text-lg mt-1 leading-tight"><span class="en">Duare Sarkar Camp</span><span class="bn">দুয়ারে সরকার ক্যাম্প</span></p>
             </div>
-            <div class="p-4 text-sm space-y-2.5">
-              <p class="flex gap-3"><i class="ri-calendar-2-fill text-xl text-saffron-600"></i><span><span class="en"><b>20 December 2026</b>, Sunday</span><span class="bn"><b>২০ ডিসেম্বর ২০২৬</b>, রবিবার</span></span></p>
-              <p class="flex gap-3"><i class="ri-time-fill text-xl text-saffron-600"></i><span><span class="en">10 AM – 4 PM</span><span class="bn">সকাল ১০টা – বিকেল ৪টা</span></span></p>
-              <p class="flex gap-3"><i class="ri-map-pin-2-fill text-xl text-saffron-600"></i><span><span class="en">Panchayat office ground, Bilkanda</span><span class="bn">পঞ্চায়েত অফিস প্রাঙ্গণ, বিলকান্দা</span></span></p>
-              <div class="rounded-xl bg-saffron-50 p-3">
+            <div class="p-3 text-xs space-y-2">
+              <p class="flex items-center gap-2"><i class="ri-calendar-2-fill text-base text-saffron-600"></i><span><span class="en"><b>20 December 2026</b>, Sunday</span><span class="bn"><b>২০ ডিসেম্বর ২০২৬</b>, রবিবার</span></span></p>
+              <p class="flex items-center gap-2"><i class="ri-time-fill text-base text-saffron-600"></i><span><span class="en">10 AM – 4 PM</span><span class="bn">সকাল ১০টা – বিকেল ৪টা</span></span></p>
+              <p class="flex items-center gap-2"><i class="ri-map-pin-2-fill text-base text-saffron-600"></i><span><span class="en">Panchayat office ground, Bilkanda</span><span class="bn">পঞ্চায়েত অফিস প্রাঙ্গণ, বিলকান্দা</span></span></p>
+              <div class="rounded-xl bg-saffron-50 p-2.5">
                 <p class="font-semibold"><i class="ri-folder-3-fill text-saffron-600"></i> <span class="en">Please bring</span><span class="bn">সঙ্গে আনুন</span></p>
-                <ul class="mt-1 space-y-1">
+                <ul class="mt-1 space-y-0.5 text-[11px]">
                   <li><i class="ri-checkbox-circle-line text-indigreen-600"></i> <span class="en">Voter card</span><span class="bn">ভোটার কার্ড</span></li>
                   <li><i class="ri-checkbox-circle-line text-indigreen-600"></i> <span class="en">First page of bank passbook</span><span class="bn">ব্যাংক পাসবইয়ের প্রথম পাতা</span></li>
                   <li><i class="ri-checkbox-circle-line text-indigreen-600"></i> <span class="en">2 passport-size photos</span><span class="bn">২ কপি পাসপোর্ট ছবি</span></li>
@@ -569,9 +553,9 @@ tailwind.config = {
               </div>
             </div>
           </div>
-          <div class="mt-3 rounded-2xl bg-white shadow-sm p-3 flex gap-3 text-sm">
-            <span class="w-12 rounded-xl bg-indigreen-600 text-white text-center py-1.5"><b class="block text-lg leading-none">27</b><span class="text-[10px]"><span class="en">Dec</span><span class="bn">ডিসে</span></span></span>
-            <div><p class="font-semibold"><span class="en">Mother &amp; Child Health Camp</span><span class="bn">মা ও শিশু স্বাস্থ্য শিবির</span></p><p class="text-xs text-slate-500"><span class="en">9 AM · Ruiya Sub-Health Centre</span><span class="bn">সকাল ৯টা · রুইয়া উপস্বাস্থ্যকেন্দ্র</span></p></div>
+          <div class="mt-2.5 rounded-xl bg-white shadow-sm p-2.5 flex items-center gap-2.5 text-xs">
+            <span class="w-10 shrink-0 rounded-lg bg-indigreen-600 text-white text-center py-1"><b class="block text-sm leading-none">27</b><span class="text-[10px]"><span class="en">Dec</span><span class="bn">ডিসে</span></span></span>
+            <div class="leading-tight"><p class="font-semibold"><span class="en">Mother &amp; Child Health Camp</span><span class="bn">মা ও শিশু স্বাস্থ্য শিবির</span></p><p class="text-[11px] text-slate-500"><span class="en">9 AM · Ruiya Sub-Health Centre</span><span class="bn">সকাল ৯টা · রুইয়া উপস্বাস্থ্যকেন্দ্র</span></p></div>
           </div>
         </div>
       </div></div>
@@ -579,57 +563,57 @@ tailwind.config = {
 
     <!-- 15 Inbox -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-saffron-500 text-white text-sm grid place-items-center">15</span> <span class="en">Messages</span><span class="bn">বার্তা</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-saffron-500 text-white text-xs grid place-items-center">15</span> <span class="en">Messages</span><span class="bn">বার্তা</span></figcaption>
       <div class="phone"><div class="screen">
         <div class="notch"></div>
         <div class="statusbar"><span>11:05</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="scroll px-4 pb-2">
-          <h3 class="font-display font-extrabold text-xl"><span class="en">Messages</span><span class="bn">বার্তা</span></h3>
-          <div class="mt-3 flex gap-2 text-xs font-semibold"><span class="rounded-full bg-chakra-600 text-white px-3 py-1"><span class="en">All</span><span class="bn">সব</span></span><span class="rounded-full bg-slate-100 px-3 py-1"><span class="en">Tax</span><span class="bn">কর</span></span><span class="rounded-full bg-slate-100 px-3 py-1"><span class="en">Camps</span><span class="bn">ক্যাম্প</span></span><span class="rounded-full bg-slate-100 px-3 py-1"><span class="en">Notices</span><span class="bn">নোটিশ</span></span></div>
-          <ul class="mt-3 divide-y divide-slate-100 text-sm">
-            <li class="py-3 flex gap-3"><span class="w-10 h-10 shrink-0 rounded-xl bg-saffron-50 text-saffron-600 grid place-items-center"><i class="ri-home-office-line"></i></span><span class="flex-1"><b><span class="en">Holding tax due</span><span class="bn">হোল্ডিং কর বকেয়া</span></b><br><span class="text-xs text-slate-500"><span class="en">₹920 due for 2025-26…</span><span class="bn">২০২৫-২৬ সালের ₹৯২০ বকেয়া…</span></span><br><span class="text-[10px] bg-chakra-50 text-chakra-600 rounded px-1.5"><span class="en">App</span><span class="bn">অ্যাপ</span></span></span><span class="text-[10px] text-slate-400"><span class="en">now</span><span class="bn">এখন</span></span></li>
-            <li class="py-3 flex gap-3"><span class="w-10 h-10 shrink-0 rounded-xl bg-indigreen-50 text-indigreen-600 grid place-items-center"><i class="ri-calendar-event-line"></i></span><span class="flex-1"><b><span class="en">Duare Sarkar Camp</span><span class="bn">দুয়ারে সরকার ক্যাম্প</span></b><br><span class="text-xs text-slate-500"><span class="en">20 December, 10 AM…</span><span class="bn">২০ ডিসেম্বর, সকাল ১০টা…</span></span><br><span class="text-[10px] bg-slate-100 text-slate-600 rounded px-1.5">SMS</span></span><span class="text-[10px] text-slate-400"><span class="en">2 hrs</span><span class="bn">২ ঘণ্টা</span></span></li>
-            <li class="py-3 flex gap-3"><span class="w-10 h-10 shrink-0 rounded-xl bg-sky-50 text-sky-600 grid place-items-center"><i class="ri-store-3-line"></i></span><span class="flex-1"><b><span class="en">Trade renewal reminder</span><span class="bn">ট্রেড নবীকরণ রিমাইন্ডার</span></b><br><span class="text-xs text-slate-500"><span class="en">Pal Bastralaya — expires 31/12…</span><span class="bn">পাল বস্ত্রালয় — মেয়াদ শেষ ৩১/১২…</span></span><br><span class="text-[10px] bg-green-50 text-green-700 rounded px-1.5">WhatsApp</span></span><span class="text-[10px] text-slate-400"><span class="en">yesterday</span><span class="bn">গতকাল</span></span></li>
-            <li class="py-3 flex gap-3"><span class="w-10 h-10 shrink-0 rounded-xl bg-amber-50 text-amber-600 grid place-items-center"><i class="ri-team-line"></i></span><span class="flex-1"><b><span class="en">Special Gram Sabha</span><span class="bn">বিশেষ গ্রামসভা</span></b><br><span class="text-xs text-slate-500"><span class="en">28 December, 12 noon…</span><span class="bn">২৮ ডিসেম্বর, দুপুর ১২টা…</span></span><br><span class="text-[10px] bg-chakra-50 text-chakra-600 rounded px-1.5"><span class="en">App</span><span class="bn">অ্যাপ</span></span></span><span class="text-[10px] text-slate-400"><span class="en">12 Dec</span><span class="bn">১২ ডিসে</span></span></li>
+        <div class="scroll px-3.5 pt-1 pb-2">
+          <h3 class="font-display font-extrabold text-lg"><span class="en">Messages</span><span class="bn">বার্তা</span></h3>
+          <div class="mt-2 flex gap-1.5 text-[11px] font-semibold"><span class="rounded-full bg-chakra-600 text-white px-2.5 py-0.5"><span class="en">All</span><span class="bn">সব</span></span><span class="rounded-full bg-slate-100 px-2.5 py-0.5"><span class="en">Tax</span><span class="bn">কর</span></span><span class="rounded-full bg-slate-100 px-2.5 py-0.5"><span class="en">Camps</span><span class="bn">ক্যাম্প</span></span><span class="rounded-full bg-slate-100 px-2.5 py-0.5"><span class="en">Notices</span><span class="bn">নোটিশ</span></span></div>
+          <ul class="mt-2 divide-y divide-slate-100 text-xs">
+            <li class="py-2 flex gap-2.5"><span class="w-8 h-8 shrink-0 rounded-lg bg-saffron-50 text-saffron-600 grid place-items-center text-sm"><i class="ri-home-office-line"></i></span><span class="flex-1 leading-tight"><b><span class="en">Holding tax due</span><span class="bn">হোল্ডিং কর বকেয়া</span></b><br><span class="text-[11px] text-slate-500"><span class="en">₹920 due for 2025-26…</span><span class="bn">২০২৫-২৬ সালের ₹৯২০ বকেয়া…</span></span><br><span class="inline-block mt-0.5 text-[10px] bg-chakra-50 text-chakra-600 rounded px-1.5"><span class="en">App</span><span class="bn">অ্যাপ</span></span></span><span class="text-[10px] text-slate-400 shrink-0"><span class="en">now</span><span class="bn">এখন</span></span></li>
+            <li class="py-2 flex gap-2.5"><span class="w-8 h-8 shrink-0 rounded-lg bg-indigreen-50 text-indigreen-600 grid place-items-center text-sm"><i class="ri-calendar-event-line"></i></span><span class="flex-1 leading-tight"><b><span class="en">Duare Sarkar Camp</span><span class="bn">দুয়ারে সরকার ক্যাম্প</span></b><br><span class="text-[11px] text-slate-500"><span class="en">20 December, 10 AM…</span><span class="bn">২০ ডিসেম্বর, সকাল ১০টা…</span></span><br><span class="inline-block mt-0.5 text-[10px] bg-slate-100 text-slate-600 rounded px-1.5">SMS</span></span><span class="text-[10px] text-slate-400 shrink-0"><span class="en">2 hrs</span><span class="bn">২ ঘণ্টা</span></span></li>
+            <li class="py-2 flex gap-2.5"><span class="w-8 h-8 shrink-0 rounded-lg bg-sky-50 text-sky-600 grid place-items-center text-sm"><i class="ri-store-3-line"></i></span><span class="flex-1 leading-tight"><b><span class="en">Trade renewal reminder</span><span class="bn">ট্রেড নবীকরণ রিমাইন্ডার</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Pal Bastralaya — expires 31/12…</span><span class="bn">পাল বস্ত্রালয় — মেয়াদ শেষ ৩১/১২…</span></span><br><span class="inline-block mt-0.5 text-[10px] bg-green-50 text-green-700 rounded px-1.5">WhatsApp</span></span><span class="text-[10px] text-slate-400 shrink-0"><span class="en">yesterday</span><span class="bn">গতকাল</span></span></li>
+            <li class="py-2 flex gap-2.5"><span class="w-8 h-8 shrink-0 rounded-lg bg-amber-50 text-amber-600 grid place-items-center text-sm"><i class="ri-team-line"></i></span><span class="flex-1 leading-tight"><b><span class="en">Special Gram Sabha</span><span class="bn">বিশেষ গ্রামসভা</span></b><br><span class="text-[11px] text-slate-500"><span class="en">28 December, 12 noon…</span><span class="bn">২৮ ডিসেম্বর, দুপুর ১২টা…</span></span><br><span class="inline-block mt-0.5 text-[10px] bg-chakra-50 text-chakra-600 rounded px-1.5"><span class="en">App</span><span class="bn">অ্যাপ</span></span></span><span class="text-[10px] text-slate-400 shrink-0"><span class="en">12 Dec</span><span class="bn">১২ ডিসে</span></span></li>
           </ul>
         </div>
-        <nav class="grid grid-cols-5 bg-white border-t border-slate-100 text-[10px] font-semibold text-slate-400 pb-3 pt-2">
-          <span class="text-center"><i class="ri-home-5-line text-xl block"></i><span class="en">Home</span><span class="bn">হোম</span></span>
-          <span class="text-center text-chakra-600"><i class="ri-mail-fill text-xl block"></i><span class="en">Messages</span><span class="bn">বার্তা</span></span>
-          <span class="text-center text-red-600"><i class="ri-alarm-warning-fill text-xl block"></i>SOS</span>
-          <span class="text-center"><i class="ri-hand-heart-line text-xl block"></i><span class="en">Services</span><span class="bn">পরিষেবা</span></span>
-          <span class="text-center"><i class="ri-user-3-line text-xl block"></i><span class="en">Me</span><span class="bn">আমি</span></span>
+        <nav class="grid grid-cols-5 bg-white border-t border-slate-100 text-[10px] font-semibold text-slate-400 pb-2 pt-1.5">
+          <span class="text-center"><i class="ri-home-5-line text-lg block leading-none mb-0.5"></i><span class="en">Home</span><span class="bn">হোম</span></span>
+          <span class="text-center text-chakra-600"><i class="ri-mail-fill text-lg block leading-none mb-0.5"></i><span class="en">Messages</span><span class="bn">বার্তা</span></span>
+          <span class="text-center text-red-600"><i class="ri-alarm-warning-fill text-lg block leading-none mb-0.5"></i>SOS</span>
+          <span class="text-center"><i class="ri-hand-heart-line text-lg block leading-none mb-0.5"></i><span class="en">Services</span><span class="bn">পরিষেবা</span></span>
+          <span class="text-center"><i class="ri-user-3-line text-lg block leading-none mb-0.5"></i><span class="en">Me</span><span class="bn">আমি</span></span>
         </nav>
       </div></div>
     </figure>
 
     <!-- 16 Services -->
     <figure class="snap-start">
-      <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-saffron-500 text-white text-sm grid place-items-center">16</span> <span class="en">Local services</span><span class="bn">স্থানীয় পরিষেবা</span></figcaption>
+      <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-saffron-500 text-white text-xs grid place-items-center">16</span> <span class="en">Local services</span><span class="bn">স্থানীয় পরিষেবা</span></figcaption>
       <div class="phone"><div class="screen bg-slate-50">
         <div class="notch"></div>
         <div class="statusbar"><span>11:10</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-        <div class="scroll px-4 pb-2">
-          <h3 class="font-display font-extrabold text-xl"><span class="en">Services</span><span class="bn">পরিষেবা</span></h3>
-          <div class="mt-3 grid grid-cols-4 gap-2 text-center text-[11px] font-semibold">
-            <span class="rounded-xl bg-red-600 text-white p-2"><i class="ri-truck-line text-xl block"></i><span class="en">Ambulance</span><span class="bn">অ্যাম্বুলেন্স</span></span>
-            <span class="rounded-xl bg-white p-2"><i class="ri-drop-line text-xl block text-sky-600"></i><span class="en">Water</span><span class="bn">জল</span></span>
-            <span class="rounded-xl bg-white p-2"><i class="ri-parent-line text-xl block text-pink-600"></i>ICDS</span>
-            <span class="rounded-xl bg-white p-2"><i class="ri-school-line text-xl block text-indigreen-600"></i><span class="en">School</span><span class="bn">স্কুল</span></span>
+        <div class="scroll px-3.5 pt-1 pb-2">
+          <h3 class="font-display font-extrabold text-lg"><span class="en">Services</span><span class="bn">পরিষেবা</span></h3>
+          <div class="mt-2 grid grid-cols-4 gap-1 text-center text-[9.5px] font-semibold leading-tight">
+            <span class="rounded-lg bg-red-600 text-white px-0.5 py-1.5 whitespace-nowrap"><i class="ri-truck-line text-lg block"></i><span class="en">Ambulance</span><span class="bn">অ্যাম্বুলেন্স</span></span>
+            <span class="rounded-lg bg-white px-0.5 py-1.5 whitespace-nowrap"><i class="ri-drop-line text-lg block text-sky-600"></i><span class="en">Water</span><span class="bn">জল</span></span>
+            <span class="rounded-lg bg-white px-0.5 py-1.5 whitespace-nowrap"><i class="ri-parent-line text-lg block text-pink-600"></i>ICDS</span>
+            <span class="rounded-lg bg-white px-0.5 py-1.5 whitespace-nowrap"><i class="ri-school-line text-lg block text-indigreen-600"></i><span class="en">School</span><span class="bn">স্কুল</span></span>
           </div>
-          <div class="mt-3 space-y-2 text-sm">
-            <div class="rounded-2xl bg-white p-3 shadow-sm flex items-center gap-3"><span class="w-12 h-12 rounded-xl bg-red-50 text-red-600 grid place-items-center text-2xl"><i class="ri-truck-fill"></i></span><span class="flex-1"><b><span class="en">Panchayat Ambulance</span><span class="bn">পঞ্চায়েত অ্যাম্বুলেন্স</span></b><br><span class="text-xs text-slate-500"><span class="en">With oxygen · 24 hrs</span><span class="bn">অক্সিজেন সহ · ২৪ ঘণ্টা</span></span></span><span class="w-10 h-10 rounded-full bg-red-600 text-white grid place-items-center"><i class="ri-phone-fill"></i></span></div>
-            <div class="rounded-2xl bg-white p-3 shadow-sm flex items-center gap-3"><span class="w-12 h-12 rounded-xl bg-red-50 text-red-600 grid place-items-center text-2xl"><i class="ri-hospital-line"></i></span><span class="flex-1"><b><span class="en">Maa Tara Ambulance</span><span class="bn">মা তারা অ্যাম্বুলেন্স</span></b><br><span class="text-xs text-slate-500"><span class="en">Ruiya More</span><span class="bn">রুইয়া মোড়</span></span></span><span class="w-10 h-10 rounded-full bg-red-600 text-white grid place-items-center"><i class="ri-phone-fill"></i></span></div>
-            <div class="rounded-2xl bg-white p-3 shadow-sm flex items-center gap-3"><span class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 grid place-items-center text-2xl"><i class="ri-taxi-line"></i></span><span class="flex-1"><b><span class="en">Emergency Vehicle</span><span class="bn">জরুরি গাড়ি</span></b><br><span class="text-xs text-slate-500"><span class="en">Mohanpur Bazar</span><span class="bn">মোহনপুর বাজার</span></span></span><span class="w-10 h-10 rounded-full bg-red-600 text-white grid place-items-center"><i class="ri-phone-fill"></i></span></div>
+          <div class="mt-2.5 space-y-2 text-xs">
+            <div class="rounded-xl bg-white p-2.5 shadow-sm flex items-center gap-2.5"><span class="w-10 h-10 shrink-0 rounded-lg bg-red-50 text-red-600 grid place-items-center text-xl"><i class="ri-truck-fill"></i></span><span class="flex-1 leading-tight"><b><span class="en">Panchayat Ambulance</span><span class="bn">পঞ্চায়েত অ্যাম্বুলেন্স</span></b><br><span class="text-[11px] text-slate-500"><span class="en">With oxygen · 24 hrs</span><span class="bn">অক্সিজেন সহ · ২৪ ঘণ্টা</span></span></span><span class="w-8 h-8 shrink-0 rounded-full bg-red-600 text-white grid place-items-center text-sm"><i class="ri-phone-fill"></i></span></div>
+            <div class="rounded-xl bg-white p-2.5 shadow-sm flex items-center gap-2.5"><span class="w-10 h-10 shrink-0 rounded-lg bg-red-50 text-red-600 grid place-items-center text-xl"><i class="ri-hospital-line"></i></span><span class="flex-1 leading-tight"><b><span class="en">Maa Tara Ambulance</span><span class="bn">মা তারা অ্যাম্বুলেন্স</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Ruiya More</span><span class="bn">রুইয়া মোড়</span></span></span><span class="w-8 h-8 shrink-0 rounded-full bg-red-600 text-white grid place-items-center text-sm"><i class="ri-phone-fill"></i></span></div>
+            <div class="rounded-xl bg-white p-2.5 shadow-sm flex items-center gap-2.5"><span class="w-10 h-10 shrink-0 rounded-lg bg-amber-50 text-amber-600 grid place-items-center text-xl"><i class="ri-taxi-line"></i></span><span class="flex-1 leading-tight"><b><span class="en">Emergency Vehicle</span><span class="bn">জরুরি গাড়ি</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Mohanpur Bazar</span><span class="bn">মোহনপুর বাজার</span></span></span><span class="w-8 h-8 shrink-0 rounded-full bg-red-600 text-white grid place-items-center text-sm"><i class="ri-phone-fill"></i></span></div>
           </div>
-          <p class="mt-3 text-[11px] text-slate-500 text-center"><span class="en">Settle fare and booking by talking directly</span><span class="bn">ভাড়া ও বুকিং সরাসরি কথা বলে ঠিক করুন</span></p>
+          <p class="mt-2.5 text-[11px] text-slate-500 text-center"><span class="en">Settle fare and booking by talking directly</span><span class="bn">ভাড়া ও বুকিং সরাসরি কথা বলে ঠিক করুন</span></p>
         </div>
-        <nav class="grid grid-cols-5 bg-white border-t border-slate-100 text-[10px] font-semibold text-slate-400 pb-3 pt-2">
-          <span class="text-center"><i class="ri-home-5-line text-xl block"></i><span class="en">Home</span><span class="bn">হোম</span></span>
-          <span class="text-center"><i class="ri-mail-line text-xl block"></i><span class="en">Messages</span><span class="bn">বার্তা</span></span>
-          <span class="text-center text-red-600"><i class="ri-alarm-warning-fill text-xl block"></i>SOS</span>
-          <span class="text-center text-chakra-600"><i class="ri-hand-heart-fill text-xl block"></i><span class="en">Services</span><span class="bn">পরিষেবা</span></span>
-          <span class="text-center"><i class="ri-user-3-line text-xl block"></i><span class="en">Me</span><span class="bn">আমি</span></span>
+        <nav class="grid grid-cols-5 bg-white border-t border-slate-100 text-[10px] font-semibold text-slate-400 pb-2 pt-1.5">
+          <span class="text-center"><i class="ri-home-5-line text-lg block leading-none mb-0.5"></i><span class="en">Home</span><span class="bn">হোম</span></span>
+          <span class="text-center"><i class="ri-mail-line text-lg block leading-none mb-0.5"></i><span class="en">Messages</span><span class="bn">বার্তা</span></span>
+          <span class="text-center text-red-600"><i class="ri-alarm-warning-fill text-lg block leading-none mb-0.5"></i>SOS</span>
+          <span class="text-center text-chakra-600"><i class="ri-hand-heart-fill text-lg block leading-none mb-0.5"></i><span class="en">Services</span><span class="bn">পরিষেবা</span></span>
+          <span class="text-center"><i class="ri-user-3-line text-lg block leading-none mb-0.5"></i><span class="en">Me</span><span class="bn">আমি</span></span>
         </nav>
       </div></div>
     </figure>
@@ -640,61 +624,61 @@ tailwind.config = {
      GROUP 6 : PROFILE
      ========================================================= -->
 <section id="profile" class="bg-white border-y border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 py-12">
+  <div class="max-w-7xl mx-auto px-4 py-8">
     <div class="flex items-center gap-3">
-      <span class="step-no w-12 h-12 rounded-2xl text-white grid place-items-center font-display font-extrabold text-2xl">6</span>
-      <div><h2 class="font-display font-extrabold text-2xl text-chakra-700"><span class="en">Profile &amp; Privacy</span><span class="bn">প্রোফাইল ও নিরাপত্তা</span></h2><p class="text-slate-500 text-sm"><span class="en">Only you can see your own details — nobody else</span><span class="bn">নিজের তথ্য শুধু নিজে দেখবেন — অন্য কেউ নয়</span></p></div>
+      <span class="step-no w-10 h-10 rounded-xl text-white grid place-items-center font-display font-extrabold text-xl">6</span>
+      <div><h2 class="font-display font-extrabold text-xl text-chakra-700"><span class="en">Profile &amp; Privacy</span><span class="bn">প্রোফাইল ও নিরাপত্তা</span></h2><p class="text-slate-500 text-xs"><span class="en">Only you can see your own details — nobody else</span><span class="bn">নিজের তথ্য শুধু নিজে দেখবেন — অন্য কেউ নয়</span></p></div>
     </div>
 
-    <div class="mt-8 flex flex-wrap gap-10 items-start">
+    <div class="mt-5 flex flex-wrap gap-8 items-start">
       <!-- 17 Profile -->
       <figure>
-        <figcaption class="mb-3 flex items-center gap-2 font-semibold"><span class="w-7 h-7 rounded-full bg-chakra-600 text-white text-sm grid place-items-center">17</span> <span class="en">My profile</span><span class="bn">আমার প্রোফাইল</span></figcaption>
+        <figcaption class="mb-2 flex items-center gap-2 text-sm font-semibold"><span class="w-6 h-6 rounded-full bg-chakra-600 text-white text-xs grid place-items-center">17</span> <span class="en">My profile</span><span class="bn">আমার প্রোফাইল</span></figcaption>
         <div class="phone"><div class="screen bg-slate-50">
           <div class="notch"></div>
           <div class="statusbar"><span>11:20</span><span><i class="ri-signal-wifi-3-fill"></i> <i class="ri-battery-2-charge-fill"></i></span></div>
-          <div class="scroll px-4 pb-2">
-            <div class="rounded-3xl bg-white p-4 shadow-sm flex items-center gap-3">
-              <span class="w-14 h-14 rounded-2xl bg-saffron-100 text-saffron-700 grid place-items-center font-display font-extrabold text-xl"><span class="en">SP</span><span class="bn">সু</span></span>
-              <div><p class="font-display font-bold text-lg leading-tight"><span class="en">Sumitra Pal</span><span class="bn">সুমিত্রা পাল</span></p><p class="text-xs text-slate-500">+91 98361 24570</p><span class="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold text-indigreen-700 bg-indigreen-50 rounded-full px-2"><i class="ri-verified-badge-fill"></i> <span class="en">Verified resident</span><span class="bn">যাচাই করা বাসিন্দা</span></span></div>
+          <div class="scroll px-3.5 pt-1 pb-2">
+            <div class="rounded-2xl bg-white p-2.5 shadow-sm flex items-center gap-2.5">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-saffron-100 text-saffron-700 grid place-items-center font-display font-extrabold text-base"><span class="en">SP</span><span class="bn">সু</span></span>
+              <div class="leading-tight"><p class="font-display font-bold text-base leading-tight"><span class="en">Sumitra Pal</span><span class="bn">সুমিত্রা পাল</span></p><p class="text-[11px] text-slate-500">+91 98361 24570</p><span class="mt-0.5 inline-flex items-center gap-1 text-[10px] font-semibold text-indigreen-700 bg-indigreen-50 rounded-full px-2"><i class="ri-verified-badge-fill"></i> <span class="en">Verified resident</span><span class="bn">যাচাই করা বাসিন্দা</span></span></div>
             </div>
-            <ul class="mt-3 rounded-3xl bg-white shadow-sm divide-y divide-slate-100 text-sm">
-              <li class="p-3.5 flex items-center gap-3"><i class="ri-home-4-line text-xl text-indigreen-600"></i><span class="flex-1"><span class="en">My holdings (2)</span><span class="bn">আমার হোল্ডিং (২টি)</span></span><i class="ri-arrow-right-s-line text-slate-400"></i></li>
-              <li class="p-3.5 flex items-center gap-3"><i class="ri-contacts-book-line text-xl text-red-600"></i><span class="flex-1"><span class="en">Emergency contacts</span><span class="bn">জরুরি পরিচিতি</span></span><i class="ri-arrow-right-s-line text-slate-400"></i></li>
-              <li class="p-3.5 flex items-center gap-3"><i class="ri-translate-2 text-xl text-saffron-600"></i><span class="flex-1"><span class="en">Language</span><span class="bn">ভাষা</span></span><span class="text-xs text-slate-500"><span class="en">English</span><span class="bn">বাংলা</span></span><i class="ri-arrow-right-s-line text-slate-400"></i></li>
-              <li class="p-3.5 flex items-center gap-3"><i class="ri-notification-3-line text-xl text-chakra-600"></i><span class="flex-1"><span class="en">Messages on / off</span><span class="bn">বার্তা চালু / বন্ধ</span></span><span class="w-9 h-5 rounded-full bg-indigreen-500 relative"><span class="absolute right-0.5 top-0.5 w-4 h-4 rounded-full bg-white"></span></span></li>
-              <li class="p-3.5 flex items-center gap-3"><i class="ri-lock-2-line text-xl text-slate-600"></i><span class="flex-1"><span class="en">Privacy</span><span class="bn">গোপনীয়তা</span></span><i class="ri-arrow-right-s-line text-slate-400"></i></li>
-              <li class="p-3.5 flex items-center gap-3"><i class="ri-customer-service-2-line text-xl text-slate-600"></i><span class="flex-1"><span class="en">Contact Panchayat</span><span class="bn">পঞ্চায়েতে যোগাযোগ</span></span><i class="ri-arrow-right-s-line text-slate-400"></i></li>
+            <ul class="mt-2 rounded-2xl bg-white shadow-sm divide-y divide-slate-100 text-xs">
+              <li class="px-3 py-2 flex items-center gap-2.5"><i class="ri-home-4-line text-base text-indigreen-600"></i><span class="flex-1"><span class="en">My holdings (2)</span><span class="bn">আমার হোল্ডিং (২টি)</span></span><i class="ri-arrow-right-s-line text-slate-400"></i></li>
+              <li class="px-3 py-2 flex items-center gap-2.5"><i class="ri-contacts-book-line text-base text-red-600"></i><span class="flex-1"><span class="en">Emergency contacts</span><span class="bn">জরুরি পরিচিতি</span></span><i class="ri-arrow-right-s-line text-slate-400"></i></li>
+              <li class="px-3 py-2 flex items-center gap-2.5"><i class="ri-translate-2 text-base text-saffron-600"></i><span class="flex-1"><span class="en">Language</span><span class="bn">ভাষা</span></span><span class="text-[11px] text-slate-500"><span class="en">English</span><span class="bn">বাংলা</span></span><i class="ri-arrow-right-s-line text-slate-400"></i></li>
+              <li class="px-3 py-2 flex items-center gap-2.5"><i class="ri-notification-3-line text-base text-chakra-600"></i><span class="flex-1"><span class="en">Messages on / off</span><span class="bn">বার্তা চালু / বন্ধ</span></span><span class="w-8 h-4 rounded-full bg-indigreen-500 relative"><span class="absolute right-0.5 top-0.5 w-3 h-3 rounded-full bg-white"></span></span></li>
+              <li class="px-3 py-2 flex items-center gap-2.5"><i class="ri-lock-2-line text-base text-slate-600"></i><span class="flex-1"><span class="en">Privacy</span><span class="bn">গোপনীয়তা</span></span><i class="ri-arrow-right-s-line text-slate-400"></i></li>
+              <li class="px-3 py-2 flex items-center gap-2.5"><i class="ri-customer-service-2-line text-base text-slate-600"></i><span class="flex-1"><span class="en">Contact Panchayat</span><span class="bn">পঞ্চায়েতে যোগাযোগ</span></span><i class="ri-arrow-right-s-line text-slate-400"></i></li>
             </ul>
-            <div class="mt-3 rounded-2xl bg-amber-50 ring-1 ring-amber-200 p-3 text-xs text-amber-900">
-              <p class="font-semibold text-sm"><i class="ri-error-warning-fill"></i> <span class="en">Beware of fake apps</span><span class="bn">নকল অ্যাপ থেকে সাবধান</span></p>
+            <div class="mt-2 rounded-xl bg-amber-50 ring-1 ring-amber-200 p-2.5 text-[11px] text-amber-900 leading-snug">
+              <p class="font-semibold text-xs"><i class="ri-error-warning-fill"></i> <span class="en">Beware of fake apps</span><span class="bn">নকল অ্যাপ থেকে সাবধান</span></p>
               <span class="en">The real app is only at <b>bilkanda2gp.gov.in/app</b>. If in doubt, call: <b>033 2563 4182</b></span><span class="bn">আসল অ্যাপ শুধু <b>bilkanda2gp.gov.in/app</b> থেকে। সন্দেহ হলে জানান: <b>033 2563 4182</b></span>
             </div>
           </div>
-          <nav class="grid grid-cols-5 bg-white border-t border-slate-100 text-[10px] font-semibold text-slate-400 pb-3 pt-2">
-            <span class="text-center"><i class="ri-home-5-line text-xl block"></i><span class="en">Home</span><span class="bn">হোম</span></span>
-            <span class="text-center"><i class="ri-mail-line text-xl block"></i><span class="en">Messages</span><span class="bn">বার্তা</span></span>
-            <span class="text-center text-red-600"><i class="ri-alarm-warning-fill text-xl block"></i>SOS</span>
-            <span class="text-center"><i class="ri-hand-heart-line text-xl block"></i><span class="en">Services</span><span class="bn">পরিষেবা</span></span>
-            <span class="text-center text-chakra-600"><i class="ri-user-3-fill text-xl block"></i><span class="en">Me</span><span class="bn">আমি</span></span>
+          <nav class="grid grid-cols-5 bg-white border-t border-slate-100 text-[10px] font-semibold text-slate-400 pb-2 pt-1.5">
+            <span class="text-center"><i class="ri-home-5-line text-lg block leading-none mb-0.5"></i><span class="en">Home</span><span class="bn">হোম</span></span>
+            <span class="text-center"><i class="ri-mail-line text-lg block leading-none mb-0.5"></i><span class="en">Messages</span><span class="bn">বার্তা</span></span>
+            <span class="text-center text-red-600"><i class="ri-alarm-warning-fill text-lg block leading-none mb-0.5"></i>SOS</span>
+            <span class="text-center"><i class="ri-hand-heart-line text-lg block leading-none mb-0.5"></i><span class="en">Services</span><span class="bn">পরিষেবা</span></span>
+            <span class="text-center text-chakra-600"><i class="ri-user-3-fill text-lg block leading-none mb-0.5"></i><span class="en">Me</span><span class="bn">আমি</span></span>
           </nav>
         </div></div>
       </figure>
 
-      <div class="flex-1 min-w-[260px] max-w-md space-y-4">
-        <div class="rounded-3xl bg-chakra-50 p-5">
-          <h3 class="font-display font-bold text-lg text-chakra-700"><i class="ri-shield-keyhole-line"></i> <span class="en">What is collected, what is not</span><span class="bn">কী নেওয়া হয়, কী হয় না</span></h3>
-          <ul class="mt-3 space-y-2 text-[15px]">
-            <li class="flex gap-2"><i class="ri-check-line text-indigreen-600 mt-1"></i> <span class="en">Name, mobile, holding number, para</span><span class="bn">নাম, মোবাইল, হোল্ডিং নম্বর, পাড়া</span></li>
-            <li class="flex gap-2"><i class="ri-check-line text-indigreen-600 mt-1"></i> <span class="en">One ID document (for verification)</span><span class="bn">একটি পরিচয়ের কাগজ (যাচাইয়ের জন্য)</span></li>
-            <li class="flex gap-2"><i class="ri-close-line text-red-500 mt-1"></i> <span class="en">Aadhaar is not mandatory</span><span class="bn">আধার বাধ্যতামূলক নয়</span></li>
-            <li class="flex gap-2"><i class="ri-close-line text-red-500 mt-1"></i> <span class="en">Tax, ID and location are never shown on the website</span><span class="bn">কর, পরিচয়পত্র ও অবস্থান ওয়েবসাইটে প্রকাশ হয় না</span></li>
-            <li class="flex gap-2"><i class="ri-close-line text-red-500 mt-1"></i> <span class="en">Nobody can see others' data without permission</span><span class="bn">অনুমতি ছাড়া অন্যের তথ্য দেখা যায় না</span></li>
+      <div class="flex-1 min-w-[260px] max-w-md space-y-3">
+        <div class="rounded-2xl bg-chakra-50 p-4">
+          <h3 class="font-display font-bold text-base text-chakra-700"><i class="ri-shield-keyhole-line"></i> <span class="en">What is collected, what is not</span><span class="bn">কী নেওয়া হয়, কী হয় না</span></h3>
+          <ul class="mt-2.5 space-y-1.5 text-sm">
+            <li class="flex gap-2"><i class="ri-check-line text-indigreen-600 mt-0.5"></i> <span class="en">Name, mobile, holding number, para</span><span class="bn">নাম, মোবাইল, হোল্ডিং নম্বর, পাড়া</span></li>
+            <li class="flex gap-2"><i class="ri-check-line text-indigreen-600 mt-0.5"></i> <span class="en">One ID document (for verification)</span><span class="bn">একটি পরিচয়ের কাগজ (যাচাইয়ের জন্য)</span></li>
+            <li class="flex gap-2"><i class="ri-close-line text-red-500 mt-0.5"></i> <span class="en">Aadhaar is not mandatory</span><span class="bn">আধার বাধ্যতামূলক নয়</span></li>
+            <li class="flex gap-2"><i class="ri-close-line text-red-500 mt-0.5"></i> <span class="en">Tax, ID and location are never shown on the website</span><span class="bn">কর, পরিচয়পত্র ও অবস্থান ওয়েবসাইটে প্রকাশ হয় না</span></li>
+            <li class="flex gap-2"><i class="ri-close-line text-red-500 mt-0.5"></i> <span class="en">Nobody can see others' data without permission</span><span class="bn">অনুমতি ছাড়া অন্যের তথ্য দেখা যায় না</span></li>
           </ul>
         </div>
-        <div class="rounded-3xl bg-saffron-50 p-5">
-          <h3 class="font-display font-bold text-lg text-saffron-700"><i class="ri-question-line"></i> <span class="en">Client decisions pending</span><span class="bn">ক্লায়েন্টের সিদ্ধান্ত বাকি</span></h3>
-          <ul class="mt-3 space-y-1.5 text-[15px] text-slate-700 list-disc pl-5">
+        <div class="rounded-2xl bg-saffron-50 p-4">
+          <h3 class="font-display font-bold text-base text-saffron-700"><i class="ri-question-line"></i> <span class="en">Client decisions pending</span><span class="bn">ক্লায়েন্টের সিদ্ধান্ত বাকি</span></h3>
+          <ul class="mt-2.5 space-y-1 text-sm text-slate-700 list-disc pl-5">
             <li><span class="en">Who approves tenants and family members</span><span class="bn">ভাড়াটে ও পরিবারের সদস্যের নিবন্ধন কে অনুমোদন করবেন</span></li>
             <li><span class="en">Should SOS work outside the Panchayat area</span><span class="bn">এলাকার বাইরে থাকলে SOS চলবে কি না</span></li>
             <li><span class="en">Is in-app payment / receipt needed</span><span class="bn">অ্যাপে টাকা জমা / রসিদ লাগবে কি না</span></li>
@@ -709,13 +693,13 @@ tailwind.config = {
 <!-- =========================================================
      QR LEAFLET
      ========================================================= -->
-<section id="leaflet" class="max-w-7xl mx-auto px-4 py-12">
+<section id="leaflet" class="max-w-7xl mx-auto px-4 py-8">
   <div class="flex items-center gap-3">
-    <span class="w-12 h-12 rounded-2xl bg-saffron-500 text-white grid place-items-center text-2xl"><i class="ri-qr-code-line"></i></span>
-    <div><h2 class="font-display font-extrabold text-2xl text-chakra-700"><span class="en">App Distribution — QR Leaflet</span><span class="bn">অ্যাপ বিতরণ — QR লিফলেট</span></h2><p class="text-slate-500 text-sm"><span class="en">Printed and given door to door · Scanning opens the official download page</span><span class="bn">ছাপিয়ে বাড়ি বাড়ি দেওয়া হবে · স্ক্যান করলে আধিকারিক ডাউনলোড পাতা খুলবে</span></p></div>
+    <span class="w-10 h-10 rounded-xl bg-saffron-500 text-white grid place-items-center text-xl"><i class="ri-qr-code-line"></i></span>
+    <div><h2 class="font-display font-extrabold text-xl text-chakra-700"><span class="en">App Distribution — QR Leaflet</span><span class="bn">অ্যাপ বিতরণ — QR লিফলেট</span></h2><p class="text-slate-500 text-xs"><span class="en">Printed and given door to door · Scanning opens the official download page</span><span class="bn">ছাপিয়ে বাড়ি বাড়ি দেওয়া হবে · স্ক্যান করলে আধিকারিক ডাউনলোড পাতা খুলবে</span></p></div>
   </div>
 
-  <div class="mt-8 mx-auto max-w-3xl rounded-[2rem] overflow-hidden bg-white shadow-2xl ring-1 ring-slate-200 grid md:grid-cols-2">
+  <div class="mt-5 mx-auto max-w-3xl rounded-3xl overflow-hidden bg-white shadow-xl ring-1 ring-slate-200 grid md:grid-cols-2">
     <div class="p-8 text-center" style="background:linear-gradient(180deg,#FFE3C4 0%,#fff 45%,#fff 60%,#CDEBD3 100%)">
       <svg class="mx-auto w-16 h-16 text-chakra-500"><use href="#chakra"/></svg>
       <p class="mt-2 font-display font-extrabold text-2xl text-chakra-700 leading-tight"><span class="en">Bilkanda II Gram Panchayat</span><span class="bn">বিলকান্দা-২ গ্রাম পঞ্চায়েত</span></p>
