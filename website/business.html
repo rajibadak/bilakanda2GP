@@ -207,8 +207,16 @@ tailwind.config = {
       <a href="#advertise" class="rounded-full bg-chakra-500 text-white px-5 py-2.5 font-semibold hover:bg-chakra-600 shadow"><i class="ri-add-circle-line"></i> <span class="en">Advertise here</span><span class="bn">বিজ্ঞাপন দিন</span></a>
     </div>
 
-    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-      <article class="card-lift rounded-3xl bg-white overflow-hidden ring-1 ring-slate-200 shadow-sm">
+    <div role="group" aria-label="Shop Categories" class="mt-6 flex flex-wrap gap-2 text-sm font-semibold">
+      <button type="button" aria-pressed="true" data-filter-group="shops" data-filter-val="all" class="rounded-full px-4 py-1.5 transition"><span class="en">All Shops</span><span class="bn">সব দোকান</span></button>
+      <button type="button" aria-pressed="false" data-filter-group="shops" data-filter-val="food" class="rounded-full px-4 py-1.5 transition"><span class="en">Food &amp; Sweets</span><span class="bn">মিষ্টি ও খাবার</span></button>
+      <button type="button" aria-pressed="false" data-filter-group="shops" data-filter-val="agri" class="rounded-full px-4 py-1.5 transition"><span class="en">Agriculture</span><span class="bn">কৃষি ও বীজ</span></button>
+      <button type="button" aria-pressed="false" data-filter-group="shops" data-filter-val="shg" class="rounded-full px-4 py-1.5 transition"><span class="en">Self-Help Group</span><span class="bn">স্বনির্ভর গোষ্ঠী</span></button>
+      <button type="button" aria-pressed="false" data-filter-group="shops" data-filter-val="repairs" class="rounded-full px-4 py-1.5 transition"><span class="en">Repairs</span><span class="bn">মেরামত</span></button>
+    </div>
+
+    <div class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <article data-filter-item="shops" data-filter-cat="food" class="card-lift rounded-3xl bg-white overflow-hidden ring-1 ring-slate-200 shadow-sm">
         <div class="h-36 overflow-hidden bg-slate-100"><img src="../assets/business/sweets-shop.jpg" alt="Annapurna Mishtanna Bhandar" class="w-full h-full object-cover"></div>
         <div class="p-4">
           <span class="text-xs font-semibold text-saffron-600"><span class="en">Sweet shop</span><span class="bn">মিষ্টির দোকান</span></span>
@@ -218,7 +226,7 @@ tailwind.config = {
           <a href="tel:9883027415" class="mt-3 block text-center rounded-xl bg-chakra-500 hover:bg-chakra-600 text-white py-2 font-semibold"><i class="ri-phone-fill"></i> 98830 27415</a>
         </div>
       </article>
-      <article class="card-lift rounded-3xl bg-white overflow-hidden ring-1 ring-slate-200 shadow-sm">
+      <article data-filter-item="shops" data-filter-cat="agri" class="card-lift rounded-3xl bg-white overflow-hidden ring-1 ring-slate-200 shadow-sm">
         <div class="h-36 overflow-hidden bg-slate-100"><img src="../assets/business/agri-shop.jpg" alt="Sabuj Sathi Krishi Seva" class="w-full h-full object-cover"></div>
         <div class="p-4">
           <span class="text-xs font-semibold text-chakra-500"><span class="en">Vegetables &amp; Farming</span><span class="bn">সবজি ও কৃষি</span></span>
@@ -228,7 +236,7 @@ tailwind.config = {
           <a href="tel:7001834562" class="mt-3 block text-center rounded-xl bg-chakra-700 hover:bg-chakra-900 text-white py-2 font-semibold"><i class="ri-phone-fill"></i> 70018 34562</a>
         </div>
       </article>
-      <article class="card-lift rounded-3xl bg-white overflow-hidden ring-1 ring-slate-200 shadow-sm">
+      <article data-filter-item="shops" data-filter-cat="shg" class="card-lift rounded-3xl bg-white overflow-hidden ring-1 ring-slate-200 shadow-sm">
         <div class="h-36 overflow-hidden bg-slate-100"><img src="../assets/business/shg-handloom.jpg" alt="Maa Sarada Self-Help Group" class="w-full h-full object-cover"></div>
         <div class="p-4">
           <span class="text-xs font-semibold text-chakra-500"><span class="en">Self-Help Group</span><span class="bn">স্বনির্ভর গোষ্ঠী</span></span>
@@ -238,7 +246,7 @@ tailwind.config = {
           <a href="tel:9126405873" class="mt-3 block text-center rounded-xl bg-chakra-500 hover:bg-chakra-600 text-white py-2 font-semibold"><i class="ri-phone-fill"></i> 91264 05873</a>
         </div>
       </article>
-      <article class="card-lift rounded-3xl bg-white overflow-hidden ring-1 ring-slate-200 shadow-sm">
+      <article data-filter-item="shops" data-filter-cat="repairs" class="card-lift rounded-3xl bg-white overflow-hidden ring-1 ring-slate-200 shadow-sm">
         <div class="h-36 overflow-hidden bg-slate-100"><img src="../assets/business/electric-repair.jpg" alt="Das Electric &amp; Mobile Repair" class="w-full h-full object-cover"></div>
         <div class="p-4">
           <span class="text-xs font-semibold text-chakra-500"><span class="en">Repairs</span><span class="bn">মেরামত</span></span>

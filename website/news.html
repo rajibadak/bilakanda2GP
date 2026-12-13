@@ -198,29 +198,37 @@ tailwind.config = {
 <section id="news" class="max-w-7xl mx-auto px-4 py-12">
   <div class="grid lg:grid-cols-5 gap-8">
     <div class="lg:col-span-3">
-      <h2 class="section-title font-display font-extrabold text-3xl text-chakra-700"><span class="en">Notice Board</span><span class="bn">নোটিশ বোর্ড</span></h2>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="section-title font-display font-extrabold text-3xl text-chakra-700"><span class="en">Notice Board</span><span class="bn">নোটিশ বোর্ড</span></h2>
+        <div role="group" aria-label="Notice Categories" class="flex flex-wrap gap-1.5 text-xs font-semibold">
+          <button type="button" aria-pressed="true" data-filter-group="notices" data-filter-val="all" class="rounded-full px-3.5 py-1.5 transition"><span class="en">All</span><span class="bn">সব</span></button>
+          <button type="button" aria-pressed="false" data-filter-group="notices" data-filter-val="camps" class="rounded-full px-3.5 py-1.5 transition"><span class="en">Camps &amp; Sabha</span><span class="bn">ক্যাম্প ও সভা</span></button>
+          <button type="button" aria-pressed="false" data-filter-group="notices" data-filter-val="tax" class="rounded-full px-3.5 py-1.5 transition"><span class="en">Tax &amp; Trade</span><span class="bn">কর ও ট্রেড</span></button>
+          <button type="button" aria-pressed="false" data-filter-group="notices" data-filter-val="jobs" class="rounded-full px-3.5 py-1.5 transition"><span class="en">Recruitment</span><span class="bn">নিয়োগ</span></button>
+        </div>
+      </div>
       <ul class="mt-6 space-y-3">
-        <li class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 flex items-center gap-4 shadow-sm">
+        <li data-filter-item="notices" data-filter-cat="camps" class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 flex items-center gap-4 shadow-sm">
           <span class="w-16 shrink-0 text-center rounded-xl bg-saffron-50 py-2"><span class="block font-display font-extrabold text-2xl text-saffron-600 leading-none"><span class="en">12</span><span class="bn">১২</span></span><span class="text-xs text-slate-500"><span class="en">Dec</span><span class="bn">ডিসেম্বর</span></span></span>
           <div class="flex-1 min-w-0"><p class="font-semibold"><span class="en">Special Gram Sabha — 28 December 2026, 12 noon</span><span class="bn">বিশেষ গ্রামসভা — ২৮ ডিসেম্বর ২০২৬, দুপুর ১২টা</span> <span class="ml-1 text-xs bg-red-100 text-red-600 rounded-full px-2 align-middle"><span class="en">New</span><span class="bn">নতুন</span></span></p><p class="text-sm text-slate-500"><span class="en">Venue: Panchayat office ground · Topic: Annual plan</span><span class="bn">স্থান: পঞ্চায়েত অফিস প্রাঙ্গণ · বিষয়: বার্ষিক পরিকল্পনা</span></p></div>
           <button type="button" data-modal-title="Special Gram Sabha Notice (12 Dec 2026)" data-modal-html="<p class='text-slate-700'>A Special Gram Sabha will be held on <b>28 December 2026 at 12 noon</b> at the Bilkanda II Gram Panchayat office ground to finalize the 2026-27 Annual Development Plan. All residents are requested to attend.</p>" class="shrink-0 w-11 h-11 rounded-xl bg-chakra-50 hover:bg-chakra-100 text-chakra-600 grid place-items-center text-xl" aria-label="View Notice PDF"><i class="ri-file-pdf-2-line"></i></button>
         </li>
-        <li class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 flex items-center gap-4 shadow-sm">
+        <li data-filter-item="notices" data-filter-cat="camps" class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 flex items-center gap-4 shadow-sm">
           <span class="w-16 shrink-0 text-center rounded-xl bg-saffron-50 py-2"><span class="block font-display font-extrabold text-2xl text-saffron-600 leading-none"><span class="en">10</span><span class="bn">১০</span></span><span class="text-xs text-slate-500"><span class="en">Dec</span><span class="bn">ডিসেম্বর</span></span></span>
           <div class="flex-1 min-w-0"><p class="font-semibold"><span class="en">Duare Sarkar Camp — 20 December</span><span class="bn">দুয়ারে সরকার ক্যাম্প — ২০ ডিসেম্বর</span> <span class="ml-1 text-xs bg-red-100 text-red-600 rounded-full px-2 align-middle"><span class="en">New</span><span class="bn">নতুন</span></span></p><p class="text-sm text-slate-500"><span class="en">Applications for Lakshmir Bhandar, Swasthya Sathi, Caste Certificate</span><span class="bn">লক্ষ্মীর ভাণ্ডার, স্বাস্থ্যসাথী, জাতি সার্টিফিকেটের আবেদন</span></p></div>
           <button type="button" data-modal-title="Duare Sarkar Camp Notice (10 Dec 2026)" data-modal-html="<p class='text-slate-700'>Special outreach desks for Lakshmir Bhandar, Swasthya Sathi, and Caste Certificate applications at Panchayat office ground on <b>20 December 2026 (10 AM – 4 PM)</b>.</p>" class="shrink-0 w-11 h-11 rounded-xl bg-chakra-50 hover:bg-chakra-100 text-chakra-600 grid place-items-center text-xl" aria-label="View Notice PDF"><i class="ri-file-pdf-2-line"></i></button>
         </li>
-        <li class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 flex items-center gap-4 shadow-sm">
+        <li data-filter-item="notices" data-filter-cat="tax" class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 flex items-center gap-4 shadow-sm">
           <span class="w-16 shrink-0 text-center rounded-xl bg-slate-50 py-2"><span class="block font-display font-extrabold text-2xl text-slate-600 leading-none"><span class="en">02</span><span class="bn">০২</span></span><span class="text-xs text-slate-500"><span class="en">Dec</span><span class="bn">ডিসেম্বর</span></span></span>
           <div class="flex-1 min-w-0"><p class="font-semibold"><span class="en">Holding tax payment notice for FY 2026-27</span><span class="bn">২০২৬-২৭ অর্থবছরের হোল্ডিং কর জমার বিজ্ঞপ্তি</span></p><p class="text-sm text-slate-500"><span class="en">Last date 31 March 2027</span><span class="bn">শেষ তারিখ ৩১ মার্চ ২০২৭</span></p></div>
           <button type="button" data-modal-title="Holding Tax Notice FY 2026-27" data-modal-html="<p class='text-slate-700'>Property taxpayers under Bilkanda II Gram Panchayat are notified to clear FY 2026-27 holding tax dues on or before <b>31 March 2027</b>.</p>" class="shrink-0 w-11 h-11 rounded-xl bg-chakra-50 hover:bg-chakra-100 text-chakra-600 grid place-items-center text-xl" aria-label="View Notice PDF"><i class="ri-file-pdf-2-line"></i></button>
         </li>
-        <li class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 flex items-center gap-4 shadow-sm">
+        <li data-filter-item="notices" data-filter-cat="tax" class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 flex items-center gap-4 shadow-sm">
           <span class="w-16 shrink-0 text-center rounded-xl bg-slate-50 py-2"><span class="block font-display font-extrabold text-2xl text-slate-600 leading-none"><span class="en">25</span><span class="bn">২৫</span></span><span class="text-xs text-slate-500"><span class="en">Nov</span><span class="bn">নভেম্বর</span></span></span>
           <div class="flex-1 min-w-0"><p class="font-semibold"><span class="en">Trade registration renewal — last date 31 January 2027</span><span class="bn">ট্রেড রেজিস্ট্রেশন নবীকরণ — শেষ তারিখ ৩১ জানুয়ারি ২০২৭</span></p><p class="text-sm text-slate-500"><span class="en">Contact the office if your renewal is pending</span><span class="bn">নবীকরণ বাকি থাকলে অফিসে যোগাযোগ করুন</span></p></div>
           <button type="button" data-modal-title="Trade Registration Renewal Notice" data-modal-html="<p class='text-slate-700'>All shop owners and traders must renew their Panchayat trade registrations before <b>31 January 2027</b>.</p>" class="shrink-0 w-11 h-11 rounded-xl bg-chakra-50 hover:bg-chakra-100 text-chakra-600 grid place-items-center text-xl" aria-label="View Notice PDF"><i class="ri-file-pdf-2-line"></i></button>
         </li>
-        <li class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 flex items-center gap-4 shadow-sm">
+        <li data-filter-item="notices" data-filter-cat="jobs" class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 p-4 flex items-center gap-4 shadow-sm">
           <span class="w-16 shrink-0 text-center rounded-xl bg-slate-50 py-2"><span class="block font-display font-extrabold text-2xl text-slate-600 leading-none"><span class="en">18</span><span class="bn">১৮</span></span><span class="text-xs text-slate-500"><span class="en">Nov</span><span class="bn">নভেম্বর</span></span></span>
           <div class="flex-1 min-w-0"><p class="font-semibold"><span class="en">Recruitment of contractual tax collector in Gram Panchayat</span><span class="bn">গ্রাম পঞ্চায়েতে চুক্তিভিত্তিক কর আদায়কারী নিয়োগ বিজ্ঞপ্তি</span></p><p class="text-sm text-slate-500"><span class="en">Last date to apply: 20 December 2026</span><span class="bn">আবেদনের শেষ তারিখ ২০ ডিসেম্বর ২০২৬</span></p></div>
           <button type="button" data-modal-title="Contractual Tax Collector Recruitment" data-modal-html="<p class='text-slate-700'>Applications are invited from eligible residents of Bilkanda II GP for contractual tax collection work. Last date to submit applications at the office: <b>20 December 2026</b>.</p>" class="shrink-0 w-11 h-11 rounded-xl bg-chakra-50 hover:bg-chakra-100 text-chakra-600 grid place-items-center text-xl" aria-label="View Notice PDF"><i class="ri-file-pdf-2-line"></i></button>
@@ -233,24 +241,28 @@ tailwind.config = {
       <h2 class="section-title font-display font-extrabold text-3xl text-chakra-700"><span class="en">News</span><span class="bn">খবর</span></h2>
       <div class="mt-6 space-y-5">
         <article class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 overflow-hidden shadow-sm">
+          <a href="#" data-modal-title="1.8 km Concrete Road Completed (Ruiya to Mohanpur)" data-modal-html="<p class='text-slate-700'>Under the Panchayat Development Grant 2026-27, the 1.8 km all-weather concrete road connecting Ruiya More to Mohanpur Bazar has been completed with roadside drainage channels.</p><p class='mt-2 text-slate-500'>Benefiting over 4,500 commuters, school children, and agricultural transport daily.</p>" class="block">
           <div class="h-44 overflow-hidden relative bg-slate-100">
             <img src="../assets/site/concrete-road.jpg" alt="1.8 km concrete road from Ruiya to Mohanpur" class="w-full h-full object-cover">
             <span class="absolute left-3 top-3 text-xs bg-white/95 text-chakra-700 font-semibold rounded-full px-2.5 py-0.5 shadow"><span class="en">Development</span><span class="bn">উন্নয়ন</span></span>
           </div>
           <div class="p-4">
             <p class="text-xs text-slate-500"><span class="en">8 December 2026</span><span class="bn">৮ ডিসেম্বর ২০২৬</span></p>
-            <h3 class="font-display font-bold text-lg leading-snug"><span class="en">1.8 km concrete road from Ruiya to Mohanpur completed</span><span class="bn">রুইয়া থেকে মোহনপুর ১.৮ কিমি ঢালাই রাস্তার কাজ শেষ</span></h3>
+            <h3 class="font-display font-bold text-lg leading-snug hover:text-chakra-600"><span class="en">1.8 km concrete road from Ruiya to Mohanpur completed</span><span class="bn">রুইয়া থেকে মোহনপুর ১.৮ কিমি ঢালাই রাস্তার কাজ শেষ</span></h3>
           </div>
+          </a>
         </article>
         <article class="card-lift rounded-2xl bg-white ring-1 ring-slate-200/80 overflow-hidden shadow-sm">
+          <a href="#" data-modal-title="2nd Place in District — Nirmal Bangla Mission" data-modal-html="<p class='text-slate-700'>Bilkanda II Gram Panchayat secured 2nd rank in North 24 Parganas under the Nirmal Bangla Mission for household waste segregation, plastic-free markets, and community sanitation.</p><p class='mt-2 text-slate-500'>Pradhan Smt. Ruma Sarkar received the commendation shield at the District Felicitation Program.</p>" class="block">
           <div class="h-44 overflow-hidden relative bg-slate-100">
             <img src="../assets/gallery/award-distribution.jpg" alt="Panchayat wins 2nd place under Nirmal Bangla Mission" class="w-full h-full object-cover">
             <span class="absolute left-3 top-3 text-xs bg-white/95 text-saffron-700 font-semibold rounded-full px-2.5 py-0.5 shadow"><span class="en">Award</span><span class="bn">পুরস্কার</span></span>
           </div>
           <div class="p-4">
             <p class="text-xs text-slate-500"><span class="en">29 November 2026</span><span class="bn">২৯ নভেম্বর ২০২৬</span></p>
-            <h3 class="font-display font-bold text-lg leading-snug"><span class="en">Panchayat wins 2nd place in district under Nirmal Bangla Mission</span><span class="bn">নির্মল বাংলা অভিযানে জেলাস্তরে দ্বিতীয় স্থান পেল পঞ্চায়েত</span></h3>
+            <h3 class="font-display font-bold text-lg leading-snug hover:text-chakra-600"><span class="en">Panchayat wins 2nd place in district under Nirmal Bangla Mission</span><span class="bn">নির্মল বাংলা অভিযানে জেলাস্তরে দ্বিতীয় স্থান পেল পঞ্চায়েত</span></h3>
           </div>
+          </a>
         </article>
       </div>
     </div>

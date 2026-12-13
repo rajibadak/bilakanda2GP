@@ -104,6 +104,62 @@
     });
   }
 
+  // ---- Generic Category Filter Tabs (News & Business pages) ----
+  document.querySelectorAll('[data-filter-group][data-filter-val]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const group = btn.dataset.filterGroup;
+      const val = btn.dataset.filterVal;
+      document.querySelectorAll(`[data-filter-group="${group}"]`).forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      document.querySelectorAll(`[data-filter-item="${group}"]`).forEach((item) => {
+        const cats = (item.dataset.filterCat || '').split(/\s+/);
+        item.hidden = val !== 'all' && !cats.includes(val);
+      });
+    });
+  });
+
+  // ---- Population: Live Village Search ----
+  const villageSearch = document.getElementById('village-search');
+  if (villageSearch) {
+    const villageRows = document.querySelectorAll('tbody tr[data-village]');
+    villageSearch.addEventListener('input', () => {
+      const q = villageSearch.value.trim().toLowerCase();
+      if (q && extraVillagesRow && !extraVillagesRow.hidden) {
+        document.querySelectorAll('tr.extra-village-row').forEach((r) => { r.hidden = false; });
+        extraVillagesRow.hidden = true;
+      }
+      villageRows.forEach((row) => {
+        if (!q) {
+          const isExtra = row.classList.contains('extra-village-row');
+          row.hidden = isExtra && extraVillagesRow && !extraVillagesRow.hidden;
+        } else {
+          const hay = (row.dataset.village + ' ' + row.textContent).toLowerCase();
+          row.hidden = !hay.includes(q);
+        }
+      });
+    });
+  }
+
+  // ---- Contact Page: Citizen Message / Callback Request Form ----
+  const contactForm = document.getElementById('contact-inquiry-form');
+  const contactStatus = document.getElementById('contact-inquiry-status');
+  if (contactForm && contactStatus) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      const name = contactForm.querySelector('#inquiry-name')?.value.trim() || 'Citizen';
+      const phone = contactForm.querySelector('#inquiry-phone')?.value.trim() || '';
+      const refId = 'BK2-' + String(Date.now()).slice(-6);
+      const isBn = document.documentElement.classList.contains('lang-bn');
+      contactStatus.innerHTML = isBn
+        ? `<i class="ri-checkbox-circle-fill text-lg"></i> <span>ধন্যবাদ <b>${name}</b>। আপনার বার্তাটি নথিভুক্ত হয়েছে (রেফ: <b>${refId}</b>)। জরুরি প্রয়োজনে হেল্পলাইন <b>033 2563 4182</b> নম্বরে যোগাযোগ করুন।</span>`
+        : `<i class="ri-checkbox-circle-fill text-lg"></i> <span>Thank you, <b>${name}</b>. Your request is logged (Ref: <b>${refId}</b>). We will reach out on <b>${phone}</b> or contact Helpline <b>033 2563 4182</b>.</span>`;
+      contactStatus.classList.remove('hidden');
+      contactForm.reset();
+    });
+  }
+
   // ---- Interactive clicks (Lightboxes, Notice previews, Camps, Portal notices) ----
   document.addEventListener('click', (e) => {
     const trigger = e.target.closest('[data-modal-title]');

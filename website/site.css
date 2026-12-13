@@ -140,12 +140,14 @@ dialog#site-modal::backdrop {
   backdrop-filter: blur(4px);
 }
 
-/* Gallery tabs active styling */
-[data-gallery-filter][aria-selected="true"] {
+/* Gallery & generic filter tabs active styling */
+[data-gallery-filter][aria-selected="true"],
+[data-filter-group][aria-pressed="true"] {
   background: #1D4ED8;
   color: #ffffff;
 }
-[data-gallery-filter][aria-selected="false"] {
+[data-gallery-filter][aria-selected="false"],
+[data-filter-group][aria-pressed="false"] {
   background: #F1F5F9;
   color: #334155;
 }
