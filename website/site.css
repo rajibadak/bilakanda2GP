@@ -1,5 +1,13 @@
 :root {
   --site-scale: 1;
+  --gov-navy-950: #040D24;
+  --gov-navy-900: #061538;
+  --gov-navy-800: #0B235A;
+  --gov-blue: #1D4ED8;
+  --gov-saffron: #D96A0B;
+  --gov-gold: #C8973E;
+  --gov-surface: #F3F6FA;
+  --gov-border: #D6DFEC;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -7,10 +15,10 @@
     navigation: auto;
   }
   ::view-transition-old(root) {
-    animation: 180ms ease-out both bk2-fade-out;
+    animation: 150ms ease-out both bk2-fade-out;
   }
   ::view-transition-new(root) {
-    animation: 240ms ease-out both bk2-fade-in;
+    animation: 220ms ease-out both bk2-fade-in;
   }
 }
 
@@ -18,14 +26,17 @@
   @view-transition {
     navigation: none;
   }
+  .ticker, .spin-slow, .pulse-ring {
+    animation: none !important;
+  }
 }
 
 @keyframes bk2-fade-out {
-  to { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 0; }
 }
 
 @keyframes bk2-fade-in {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(4px); }
 }
 
 html {
@@ -34,10 +45,29 @@ html {
 }
 
 body {
-  font-family: "Hind Siliguri", sans-serif;
-  background: #F8FAFC;
+  font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+  background: var(--gov-surface);
   color: #0F172A;
   font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #D96A0B;
+  outline-offset: 2px;
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", "Noto Sans Bengali", sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.font-serif {
+  font-family: "Noto Serif", "Noto Sans Bengali", Georgia, serif;
+}
+
+.font-gazette {
+  font-family: "Noto Serif", "Noto Sans Bengali", Georgia, serif;
 }
 
 /* Bilingual persistence across pages without flash */
@@ -46,23 +76,24 @@ html:not(.lang-bn) .bn { display: none !important; }
 
 html:not(.lang-bn) [data-lang-switch="en"],
 html.lang-bn [data-lang-switch="bn"] {
-  background: #F58220;
+  background: #D96A0B;
   color: #ffffff;
+  font-weight: 700;
 }
 
 .tricolor-bar {
-  background: linear-gradient(90deg, #F58220 0 33.3%, #ffffff 33.3% 66.6%, #1E8E3E 66.6%);
+  background: linear-gradient(90deg, #F58220 0 33.33%, #FFFFFF 33.33% 66.66%, #137A30 66.66%);
 }
 
 .spin-slow {
-  animation: bk2-spin 42s linear infinite;
+  animation: bk2-spin 54s linear infinite;
 }
 @keyframes bk2-spin {
   to { transform: rotate(360deg); }
 }
 
 .ticker {
-  animation: bk2-ticker 38s linear infinite;
+  animation: bk2-ticker 44s linear infinite;
 }
 .ticker:hover {
   animation-play-state: paused;
@@ -72,39 +103,52 @@ html.lang-bn [data-lang-switch="bn"] {
   to { transform: translateX(-50%); }
 }
 
-.hero-civic {
-  background:
-    radial-gradient(circle at 12% 18%, rgba(29, 78, 216, 0.09), transparent 46%),
-    radial-gradient(circle at 88% 82%, rgba(245, 130, 32, 0.06), transparent 44%),
-    linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 55%, #F8FAFC 100%);
-}
-
+/* Sovereign Inner Page Banner with refined guilloche lattice overlay */
 .page-hero {
-  background:
-    radial-gradient(circle at 86% 22%, rgba(56, 189, 248, 0.25), transparent 44%),
-    radial-gradient(circle at 12% 88%, rgba(245, 130, 32, 0.20), transparent 42%),
-    linear-gradient(125deg, #0B1E5B 0%, #16389E 55%, #1D4ED8 100%);
+  background-color: #071946;
+  background-image:
+    radial-gradient(circle at 86% 18%, rgba(200, 151, 62, 0.20), transparent 40%),
+    radial-gradient(circle at 12% 88%, rgba(29, 78, 216, 0.35), transparent 48%),
+    linear-gradient(120deg, #040F2B 0%, #0B235A 52%, #133A8A 100%);
+  border-bottom: 3px solid #D96A0B;
 }
 
 .paper-grain {
-  background-image: radial-gradient(rgba(28, 35, 51, 0.05) 1px, transparent 1px);
-  background-size: 14px 14px;
+  background-image:
+    linear-gradient(to right, rgba(11, 35, 90, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 35, 90, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
+/* Elevated Sovereign Surface & Micro-lift */
 .card-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  box-shadow:
+    0 1px 2px rgba(6, 21, 56, 0.04),
+    0 6px 16px -6px rgba(11, 35, 90, 0.07);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease;
 }
 .card-lift:hover {
   transform: translateY(-3px);
-  box-shadow: 0 18px 34px -14px rgba(15, 26, 94, 0.22);
+  box-shadow:
+    0 4px 10px -2px rgba(6, 21, 56, 0.08),
+    0 18px 34px -12px rgba(11, 35, 90, 0.18);
+  border-color: #93C5FD;
+}
+
+.command-strip {
+  box-shadow:
+    0 1px 3px rgba(6, 21, 56, 0.08),
+    0 20px 44px -16px rgba(4, 13, 36, 0.38);
 }
 
 .pulse-ring {
-  box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
-  animation: bk2-pulse 2s infinite;
+  box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45);
+  animation: bk2-pulse 2.2s infinite;
 }
 @keyframes bk2-pulse {
-  70% { box-shadow: 0 0 0 14px rgba(220, 38, 38, 0); }
+  70% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0); }
   100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
 }
 
@@ -112,42 +156,53 @@ html.lang-bn [data-lang-switch="bn"] {
   content: "";
   display: block;
   width: 64px;
-  height: 4px;
+  height: 3px;
   margin-top: 8px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #1D4ED8 0 72%, #F58220 72%);
+  border-radius: 0;
+  background: linear-gradient(90deg, #0B235A 0 58%, #C8973E 58% 82%, #D96A0B 82%);
 }
 
 details > summary { list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
 details[open] .chev { transform: rotate(180deg); }
 
-/* Active page link indicator (WCAG 1.4.1 non-color + high contrast) */
+/* Primary Solid Navy Navigation Bar Active Indicator */
 .site-nav-link {
   position: relative;
   transition: color 0.15s ease, background-color 0.15s ease;
 }
 .site-nav-link[aria-current="page"] {
-  color: #1D4ED8;
-  background: #EFF6FF;
-  border-bottom-color: #1D4ED8;
+  background: linear-gradient(180deg, #16389E 0%, #102D7E 100%);
+  color: #ffffff;
+  border-bottom-color: #F59E0B;
   font-weight: 700;
+}
+
+/* Mobile Nav active indicator */
+#mobile-nav-panel .site-nav-link[aria-current="page"] {
+  background: #EFF6FF;
+  color: #0B235A;
+  border-left: 4px solid #D96A0B;
+  border-bottom-color: transparent;
 }
 
 /* Dialog / Modal styling */
 dialog#site-modal::backdrop {
-  background: rgba(11, 30, 91, 0.52);
+  background: rgba(4, 13, 36, 0.68);
   backdrop-filter: blur(4px);
 }
 
-/* Gallery & generic filter tabs active styling */
+/* Gallery & generic filter tabs */
 [data-gallery-filter][aria-selected="true"],
 [data-filter-group][aria-pressed="true"] {
-  background: #1D4ED8 !important;
+  background: #0B235A !important;
   color: #ffffff !important;
+  border-color: #0B235A !important;
+  box-shadow: 0 4px 10px -3px rgba(11, 35, 90, 0.35);
 }
 [data-gallery-filter][aria-selected="false"],
 [data-filter-group][aria-pressed="false"] {
-  background: #F1F5F9 !important;
+  background: #FFFFFF !important;
   color: #334155 !important;
+  border: 1px solid #CBD5E1 !important;
 }

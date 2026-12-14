@@ -13,9 +13,28 @@
 <link rel="expect" href="#page-top" blocking="render">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        saffron: { 50:'#FFF7ED', 100:'#FFEDD5', 400:'#F59E0B', 500:'#D96A0B', 600:'#B45309', 700:'#92400E' },
+        indigreen: { 50:'#ECFDF5', 100:'#D1FAE5', 500:'#15803D', 600:'#166534', 700:'#14532D', 800:'#064E3B' },
+        chakra: { 50:'#EFF6FF', 100:'#DBEAFE', 400:'#60A5FA', 500:'#1D4ED8', 600:'#16389E', 700:'#0B235A', 900:'#061538' },
+        paper: '#F4F7FB', ink: '#0F172A'
+      },
+      fontFamily: {
+        display: ['"Plus Jakarta Sans"', '"Noto Sans Bengali"', 'sans-serif'],
+        serif: ['"Noto Serif"', '"Noto Sans Bengali"', 'Georgia', 'serif'],
+        body: ['"Plus Jakarta Sans"', '"Noto Sans Bengali"', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
 <script>
 tailwind.config = {
   theme: {
@@ -34,11 +53,11 @@ tailwind.config = {
   }
 }
 </script>
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v=3">
 </head>
 <body class="bg-paper text-ink text-[16px] leading-relaxed flex flex-col min-h-dvh">
 
-<!-- Ashoka Chakra symbol -->
+<!-- Official Symbols (Ashoka Chakra & State Lion Emblem) -->
 <svg width="0" height="0" class="absolute" aria-hidden="true">
   <defs>
     <symbol id="chakra" viewBox="0 0 100 100">
@@ -61,95 +80,125 @@ tailwind.config = {
         </g>
       </g>
     </symbol>
+    <symbol id="emblem" viewBox="0 0 64 80">
+      <g fill="currentColor">
+        <path d="M26 11c0-3 2.5-6 6-6s6 3 6 6v8h3v-6c3 0 5 2.5 5 6 0 4-2.5 7.5-5 9.5V36H23v-7.5C20.5 26.5 18 23 18 19c0-3.5 2-6 5-6v6h3v-8z"/>
+        <circle cx="22" cy="18" r="3.5"/>
+        <circle cx="42" cy="18" r="3.5"/>
+        <circle cx="32" cy="14" r="4"/>
+        <rect x="19" y="38" width="26" height="4" rx="1"/>
+        <rect x="16" y="44" width="32" height="10" rx="1.5"/>
+        <circle cx="32" cy="49" r="3.5" fill="#fff"/>
+        <path d="M13 56h38l-2 5H15l-2-5z"/>
+        <path d="M18 65h28v3H18z" opacity=".85"/>
+      </g>
+    </symbol>
   </defs>
 </svg>
 
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to main content</a>
 
-<!-- ============ TOP BAR ============ -->
-<div class="bg-chakra-900 text-white text-xs sm:text-sm">
-  <div class="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-      <span class="flex items-center gap-1.5"><i class="ri-government-line text-saffron-400"></i> <span class="en">Government of West Bengal · Panchayats &amp; Rural Development Dept.</span><span class="bn">পশ্চিমবঙ্গ সরকার · পঞ্চায়েত ও গ্রামোন্নয়ন দপ্তর</span></span>
+<!-- ============ TOP GOVERNMENT UTILITY BAR ============ -->
+<div class="tricolor-bar h-[3px]"></div>
+<div class="bg-[#061538] text-slate-200 text-xs border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <span class="flex items-center gap-1.5 font-medium"><i class="ri-government-fill text-saffron-400"></i> <span class="en">Government of West Bengal · Dept. of Panchayats &amp; Rural Development</span><span class="bn">পশ্চিমবঙ্গ সরকার · পঞ্চায়েত ও গ্রামোন্নয়ন দপ্তর</span></span>
+      <span class="hidden md:inline text-white/25">|</span>
       <a href="tel:03325634182" class="flex items-center gap-1.5 hover:text-saffron-400 transition"><i class="ri-customer-service-2-line"></i> <span class="en">Helpline:</span><span class="bn">হেল্পলাইন:</span> 033 2563 4182</a>
-      <a href="https://wa.me/919830041827" class="flex items-center gap-1.5 hover:text-saffron-400 transition"><i class="ri-whatsapp-line text-green-400"></i> 98300 41827</a>
+      <a href="https://wa.me/919830041827" class="flex items-center gap-1.5 hover:text-saffron-400 transition"><i class="ri-whatsapp-line text-emerald-400"></i> 98300 41827</a>
     </div>
     <div class="flex items-center gap-2">
-      <span class="hidden sm:inline text-white/60 text-xs"><span class="en">Text:</span><span class="bn">অক্ষর:</span></span>
-      <button type="button" data-text-scale="dec" class="w-7 h-7 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold transition" aria-label="Smaller text">A-</button>
-      <button type="button" data-text-scale="reset" class="w-7 h-7 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold transition" aria-label="Normal text">A</button>
-      <button type="button" data-text-scale="inc" class="w-7 h-7 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold transition" aria-label="Larger text">A+</button>
-      <span class="mx-1 h-4 w-px bg-white/20"></span>
-      <div class="flex rounded-full bg-white/10 p-0.5 text-xs font-semibold">
-        <button type="button" data-lang-switch="en" class="lang-btn px-3 py-1 rounded-full transition">English</button>
-        <button type="button" data-lang-switch="bn" class="lang-btn px-3 py-1 rounded-full transition">বাংলা</button>
+      <a href="#main" class="hidden xl:inline text-white/75 hover:text-white pr-2 border-r border-white/20"><span class="en">Skip to Main Content</span><span class="bn">মূল বিষয়ে যান</span></a>
+      <span class="hidden sm:inline text-white/60"><span class="en">Text:</span><span class="bn">অক্ষর:</span></span>
+      <div class="inline-flex border border-white/20 rounded overflow-hidden">
+        <button type="button" data-text-scale="dec" class="w-6 h-6 bg-white/5 hover:bg-white/15 text-[11px] font-semibold transition border-r border-white/15" aria-label="Smaller text">A-</button>
+        <button type="button" data-text-scale="reset" class="w-6 h-6 bg-white/5 hover:bg-white/15 text-[11px] font-semibold transition border-r border-white/15" aria-label="Normal text">A</button>
+        <button type="button" data-text-scale="inc" class="w-6 h-6 bg-white/5 hover:bg-white/15 text-[11px] font-semibold transition" aria-label="Larger text">A+</button>
+      </div>
+      <div class="inline-flex border border-white/25 rounded overflow-hidden text-xs font-semibold">
+        <button type="button" data-lang-switch="en" class="lang-btn px-2.5 py-1 transition">English</button>
+        <button type="button" data-lang-switch="bn" class="lang-btn px-2.5 py-1 transition border-l border-white/20">বাংলা</button>
       </div>
     </div>
   </div>
 </div>
-<div class="tricolor-bar h-1"></div>
 
-<!-- ============ HEADER ============ -->
-<header class="bg-white/95 backdrop-blur-md border-b border-chakra-100 sticky top-0 z-40 shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-4">
-    <a href="index.html" class="flex items-center gap-3 min-w-0">
-      <span class="relative w-12 h-12 shrink-0 rounded-full bg-chakra-50 ring-2 ring-chakra-100 grid place-items-center">
-        <svg class="w-8 h-8 text-chakra-500"><use href="#chakra"/></svg>
+<!-- ============ OFFICIAL MASTHEAD & SOLID NAVY GOV NAV ============ -->
+<header class="bg-white sticky top-0 z-40 shadow-sm border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-3.5 min-w-0">
+      <span class="shrink-0 flex items-center border-r border-slate-300 pr-3.5">
+        <img src="../assets/site/ashok-stambh.png" alt="State Emblem of India" class="h-12 w-auto object-contain">
+      </span>
+      <span class="hidden sm:grid w-11 h-11 shrink-0 rounded-full bg-chakra-50 border border-chakra-100 place-items-center" aria-hidden="true">
+        <svg class="w-7 h-7 text-chakra-700"><use href="#chakra"/></svg>
       </span>
       <span class="leading-tight min-w-0">
-        <span class="block font-display font-extrabold text-lg sm:text-xl text-chakra-700 truncate"><span class="en">Bilkanda II Gram Panchayat</span><span class="bn">বিলকান্দা-২ গ্রাম পঞ্চায়েত</span></span>
-        <span class="block text-xs text-slate-500 font-medium tracking-wide truncate"><span class="en">বিলকান্দা-২ গ্রাম পঞ্চায়েত · Barrackpore-II Block, North 24 Parganas</span><span class="bn">BILKANDA II GRAM PANCHAYAT · ব্যারাকপুর-২ ব্লক, উত্তর ২৪ পরগনা</span></span>
+        <span class="block text-[11px] font-bold uppercase tracking-wider text-saffron-600"><span class="en">Official Gram Panchayat Portal</span><span class="bn">সরকারি গ্রাম পঞ্চায়েত পোর্টাল</span></span>
+        <span class="block font-serif font-bold text-lg sm:text-[1.4rem] text-[#0B235A] truncate"><span class="en">Bilkanda II Gram Panchayat</span><span class="bn">বিলকান্দা-২ গ্রাম পঞ্চায়েত</span></span>
+        <span class="block text-xs text-slate-600 font-medium truncate"><span class="en">Barrackpore-II Development Block · North 24 Parganas · West Bengal</span><span class="bn">ব্যারাকপুর-২ উন্নয়ন ব্লক · উত্তর ২৪ পরগনা · পশ্চিমবঙ্গ</span></span>
       </span>
     </a>
-    <div class="hidden lg:flex items-center gap-2.5 shrink-0">
-      <span class="text-xs text-slate-500 flex items-center gap-1 bg-slate-50 px-2.5 py-1.5 rounded-full ring-1 ring-slate-200"><i class="ri-shield-check-line text-chakra-500"></i> bilkanda2gp.gov.in</span>
-      <a href="app.html" class="flex items-center gap-1.5 rounded-full bg-chakra-500 hover:bg-chakra-600 text-white px-4 py-2 text-sm font-semibold shadow-sm transition"><i class="ri-smartphone-line"></i> <span class="en">Download App</span><span class="bn">অ্যাপ ডাউনলোড</span></a>
-      <a href="services.html#ambulance" class="flex items-center gap-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-sm font-semibold pulse-ring transition"><i class="ri-alarm-warning-line"></i> <span class="en">Emergency</span><span class="bn">জরুরি</span></a>
+    <div class="hidden lg:flex items-center gap-2 shrink-0">
+      <a href="app.html" class="flex items-center gap-1.5 rounded bg-[#0B235A] hover:bg-[#16389E] text-white px-4 py-2 text-xs font-bold uppercase tracking-wide shadow-sm transition"><i class="ri-smartphone-line"></i> <span class="en">Citizen App</span><span class="bn">নাগরিক অ্যাপ</span></a>
+      <a href="services.html#ambulance" class="flex items-center gap-1.5 rounded bg-red-600 hover:bg-red-700 text-white px-4 py-2 text-xs font-bold uppercase tracking-wide pulse-ring transition"><i class="ri-alarm-warning-fill"></i> <span class="en">Emergency 108</span><span class="bn">জরুরি ১০৮</span></a>
     </div>
-    <button type="button" id="mobile-menu-toggle" class="lg:hidden w-10 h-10 shrink-0 grid place-items-center rounded-xl bg-chakra-50 text-chakra-700 text-xl" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav-panel"><i class="ri-menu-3-line"></i></button>
+    <button type="button" id="mobile-menu-toggle" class="lg:hidden w-10 h-10 shrink-0 grid place-items-center rounded border border-slate-300 bg-slate-50 text-[#0B235A] text-xl" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav-panel"><i class="ri-menu-3-line"></i></button>
   </div>
 
-  <!-- Desktop Nav -->
-  <nav id="menu" aria-label="Primary" class="hidden lg:block border-t border-slate-100 bg-white">
-    <ul class="max-w-7xl mx-auto px-4 flex gap-0.5 overflow-x-auto text-[14px] font-semibold text-slate-700 whitespace-nowrap">
-      <li><a href="index.html"  class="site-nav-link flex items-center gap-1.5 px-3 py-2.5 border-b-[3px] border-transparent rounded-t-lg hover:bg-chakra-50/70 hover:text-chakra-700"><i class="ri-home-5-line"></i> <span class="en">Home</span><span class="bn">হোম</span></a></li>
-      <li><a href="about.html"  class="site-nav-link flex items-center gap-1.5 px-3 py-2.5 border-b-[3px] border-transparent rounded-t-lg hover:bg-chakra-50/70 hover:text-chakra-700"><i class="ri-building-2-line"></i> <span class="en">About Panchayat</span><span class="bn">পঞ্চায়েত পরিচিতি</span></a></li>
-      <li><a href="services.html"  class="site-nav-link flex items-center gap-1.5 px-3 py-2.5 border-b-[3px] border-transparent rounded-t-lg hover:bg-chakra-50/70 hover:text-chakra-700"><i class="ri-hand-heart-line"></i> <span class="en">Local Services</span><span class="bn">স্থানীয় পরিষেবা</span></a></li>
-      <li><a href="population.html" aria-current="page" class="site-nav-link flex items-center gap-1.5 px-3 py-2.5 border-b-[3px] border-transparent rounded-t-lg hover:bg-chakra-50/70 hover:text-chakra-700"><i class="ri-group-line"></i> <span class="en">Area & Population</span><span class="bn">এলাকা ও জনসংখ্যা</span></a></li>
-      <li><a href="links.html"  class="site-nav-link flex items-center gap-1.5 px-3 py-2.5 border-b-[3px] border-transparent rounded-t-lg hover:bg-chakra-50/70 hover:text-chakra-700"><i class="ri-links-line"></i> <span class="en">Govt. Services</span><span class="bn">সরকারি পরিষেবা</span></a></li>
-      <li><a href="news.html"  class="site-nav-link flex items-center gap-1.5 px-3 py-2.5 border-b-[3px] border-transparent rounded-t-lg hover:bg-chakra-50/70 hover:text-chakra-700"><i class="ri-notification-3-line"></i> <span class="en">News & Notices</span><span class="bn">খবর ও নোটিশ</span></a></li>
-      <li><a href="gallery.html"  class="site-nav-link flex items-center gap-1.5 px-3 py-2.5 border-b-[3px] border-transparent rounded-t-lg hover:bg-chakra-50/70 hover:text-chakra-700"><i class="ri-gallery-line"></i> <span class="en">Photos</span><span class="bn">ছবি</span></a></li>
-      <li><a href="business.html"  class="site-nav-link flex items-center gap-1.5 px-3 py-2.5 border-b-[3px] border-transparent rounded-t-lg hover:bg-chakra-50/70 hover:text-chakra-700"><i class="ri-store-2-line"></i> <span class="en">Local Business</span><span class="bn">স্থানীয় ব্যবসা</span></a></li>
-      <li><a href="app.html"  class="site-nav-link flex items-center gap-1.5 px-3 py-2.5 border-b-[3px] border-transparent rounded-t-lg hover:bg-chakra-50/70 hover:text-chakra-700"><i class="ri-qr-code-line"></i> <span class="en">Citizen App</span><span class="bn">নাগরিক অ্যাপ</span></a></li>
-      <li><a href="contact.html"  class="site-nav-link flex items-center gap-1.5 px-3 py-2.5 border-b-[3px] border-transparent rounded-t-lg hover:bg-chakra-50/70 hover:text-chakra-700"><i class="ri-phone-line"></i> <span class="en">Contact</span><span class="bn">যোগাযোগ</span></a></li>
+  <!-- Solid Navy Gov Navigation Bar -->
+  <nav id="menu" aria-label="Primary" class="hidden lg:block bg-[#0B235A] border-t border-[#16389E]">
+    <ul class="max-w-7xl mx-auto px-4 flex justify-between overflow-x-auto text-[12.5px] xl:text-[13px] font-semibold whitespace-nowrap">
+      <li><a href="index.html" class="site-nav-link flex items-center gap-1.5 px-2.5 xl:px-3 py-2.5 border-r border-white/10 border-b-[3px] border-b-transparent text-white/90 hover:bg-white/10 hover:text-white"><i class="ri-home-5-line"></i> <span class="en">Home</span><span class="bn">হোম</span></a></li>
+      <li><a href="about.html" class="site-nav-link flex items-center gap-1.5 px-2.5 xl:px-3 py-2.5 border-r border-white/10 border-b-[3px] border-b-transparent text-white/90 hover:bg-white/10 hover:text-white"><i class="ri-building-2-line"></i> <span class="en">About Panchayat</span><span class="bn">পঞ্চায়েত পরিচিতি</span></a></li>
+      <li><a href="services.html" class="site-nav-link flex items-center gap-1.5 px-2.5 xl:px-3 py-2.5 border-r border-white/10 border-b-[3px] border-b-transparent text-white/90 hover:bg-white/10 hover:text-white"><i class="ri-hand-heart-line"></i> <span class="en">Local Services</span><span class="bn">স্থানীয় পরিষেবা</span></a></li>
+      <li><a href="population.html" aria-current="page" class="site-nav-link flex items-center gap-1.5 px-2.5 xl:px-3 py-2.5 border-r border-white/10 border-b-[3px] border-b-transparent text-white/90 hover:bg-white/10 hover:text-white"><i class="ri-group-line"></i> <span class="en">Area & Population</span><span class="bn">এলাকা ও জনসংখ্যা</span></a></li>
+      <li><a href="links.html" class="site-nav-link flex items-center gap-1.5 px-2.5 xl:px-3 py-2.5 border-r border-white/10 border-b-[3px] border-b-transparent text-white/90 hover:bg-white/10 hover:text-white"><i class="ri-links-line"></i> <span class="en">Govt. Services</span><span class="bn">সরকারি পরিষেবা</span></a></li>
+      <li><a href="news.html" class="site-nav-link flex items-center gap-1.5 px-2.5 xl:px-3 py-2.5 border-r border-white/10 border-b-[3px] border-b-transparent text-white/90 hover:bg-white/10 hover:text-white"><i class="ri-notification-3-line"></i> <span class="en">News & Notices</span><span class="bn">খবর ও নোটিশ</span></a></li>
+      <li><a href="gallery.html" class="site-nav-link flex items-center gap-1.5 px-2.5 xl:px-3 py-2.5 border-r border-white/10 border-b-[3px] border-b-transparent text-white/90 hover:bg-white/10 hover:text-white"><i class="ri-gallery-line"></i> <span class="en">Photos</span><span class="bn">ছবি</span></a></li>
+      <li><a href="business.html" class="site-nav-link flex items-center gap-1.5 px-2.5 xl:px-3 py-2.5 border-r border-white/10 border-b-[3px] border-b-transparent text-white/90 hover:bg-white/10 hover:text-white"><i class="ri-store-2-line"></i> <span class="en">Local Business</span><span class="bn">স্থানীয় ব্যবসা</span></a></li>
+      <li><a href="app.html" class="site-nav-link flex items-center gap-1.5 px-2.5 xl:px-3 py-2.5 border-r border-white/10 border-b-[3px] border-b-transparent text-white/90 hover:bg-white/10 hover:text-white"><i class="ri-qr-code-line"></i> <span class="en">Citizen App</span><span class="bn">নাগরিক অ্যাপ</span></a></li>
+      <li><a href="contact.html" class="site-nav-link flex items-center gap-1.5 px-2.5 xl:px-3 py-2.5 border-r border-white/10 border-b-[3px] border-b-transparent text-white/90 hover:bg-white/10 hover:text-white"><i class="ri-phone-line"></i> <span class="en">Contact</span><span class="bn">যোগাযোগ</span></a></li>
     </ul>
   </nav>
 
-  <!-- Mobile Nav -->
-  <nav id="mobile-nav-panel" aria-label="Mobile Primary" class="hidden lg:hidden border-t border-slate-100 bg-white px-4 py-3 shadow-lg">
-    <div class="grid sm:grid-cols-2 gap-1.5">
-      <a href="index.html"  class="site-nav-link flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold border-b-[2px] border-transparent hover:bg-chakra-50"><i class="ri-home-5-line text-chakra-600 text-lg"></i> <span class="en">Home</span><span class="bn">হোম</span></a>
-      <a href="about.html"  class="site-nav-link flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold border-b-[2px] border-transparent hover:bg-chakra-50"><i class="ri-building-2-line text-chakra-600 text-lg"></i> <span class="en">About Panchayat</span><span class="bn">পঞ্চায়েত পরিচিতি</span></a>
-      <a href="services.html"  class="site-nav-link flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold border-b-[2px] border-transparent hover:bg-chakra-50"><i class="ri-hand-heart-line text-chakra-600 text-lg"></i> <span class="en">Local Services</span><span class="bn">স্থানীয় পরিষেবা</span></a>
-      <a href="population.html" aria-current="page" class="site-nav-link flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold border-b-[2px] border-transparent hover:bg-chakra-50"><i class="ri-group-line text-chakra-600 text-lg"></i> <span class="en">Area & Population</span><span class="bn">এলাকা ও জনসংখ্যা</span></a>
-      <a href="links.html"  class="site-nav-link flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold border-b-[2px] border-transparent hover:bg-chakra-50"><i class="ri-links-line text-chakra-600 text-lg"></i> <span class="en">Govt. Services</span><span class="bn">সরকারি পরিষেবা</span></a>
-      <a href="news.html"  class="site-nav-link flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold border-b-[2px] border-transparent hover:bg-chakra-50"><i class="ri-notification-3-line text-chakra-600 text-lg"></i> <span class="en">News & Notices</span><span class="bn">খবর ও নোটিশ</span></a>
-      <a href="gallery.html"  class="site-nav-link flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold border-b-[2px] border-transparent hover:bg-chakra-50"><i class="ri-gallery-line text-chakra-600 text-lg"></i> <span class="en">Photos</span><span class="bn">ছবি</span></a>
-      <a href="business.html"  class="site-nav-link flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold border-b-[2px] border-transparent hover:bg-chakra-50"><i class="ri-store-2-line text-chakra-600 text-lg"></i> <span class="en">Local Business</span><span class="bn">স্থানীয় ব্যবসা</span></a>
-      <a href="app.html"  class="site-nav-link flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold border-b-[2px] border-transparent hover:bg-chakra-50"><i class="ri-qr-code-line text-chakra-600 text-lg"></i> <span class="en">Citizen App</span><span class="bn">নাগরিক অ্যাপ</span></a>
-      <a href="contact.html"  class="site-nav-link flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold border-b-[2px] border-transparent hover:bg-chakra-50"><i class="ri-phone-line text-chakra-600 text-lg"></i> <span class="en">Contact</span><span class="bn">যোগাযোগ</span></a>
-    </div>
-    <div class="mt-3 pt-3 border-t border-slate-100 flex gap-2">
-      <a href="app.html" class="flex-1 text-center rounded-xl bg-chakra-500 text-white py-2 text-sm font-semibold"><i class="ri-smartphone-line"></i> <span class="en">Citizen App</span><span class="bn">নাগরিক অ্যাপ</span></a>
-      <a href="services.html#ambulance" class="flex-1 text-center rounded-xl bg-red-600 text-white py-2 text-sm font-semibold"><i class="ri-alarm-warning-line"></i> <span class="en">Emergency</span><span class="bn">জরুরি</span></a>
-    </div>
-  </nav>
 </header>
 
-<!-- ============ NOTICE TICKER ============ -->
-<div class="bg-chakra-50 border-b border-chakra-100">
+<!-- ============ TABLET & MOBILE DRAWER MENU ============ -->
+<div id="mobile-drawer-backdrop" class="fixed inset-0 z-50 bg-[#040D24]/60 backdrop-blur-sm hidden lg:hidden" aria-hidden="true"></div>
+<nav id="mobile-nav-panel" aria-label="Mobile Primary" class="fixed inset-y-0 left-0 z-50 w-72 sm:w-80 bg-white shadow-2xl border-r border-slate-200 flex flex-col transform -translate-x-full transition-transform duration-200 ease-out lg:hidden">
+  <div class="tricolor-bar h-[3px] shrink-0"></div>
+  <div class="bg-[#0B235A] text-white px-4 py-3.5 flex items-center gap-3 border-b-2 border-[#D96A0B] shrink-0">
+    <span class="w-8 h-10 rounded bg-white p-1 border border-[#C8973E] grid place-items-center shrink-0"><img src="../assets/site/ashok-stambh.png" alt="State Emblem of India" class="h-full w-auto object-contain"></span>
+    <div class="min-w-0 flex-1 leading-tight">
+      <span class="block text-[9.5px] uppercase tracking-wider text-[#FCD34D] font-bold"><span class="en">Navigation</span><span class="bn">মেনু</span></span>
+      <span class="block font-serif font-bold text-sm text-white truncate"><span class="en">Bilkanda II GP</span><span class="bn">বিলকান্দা-২ জিপি</span></span>
+    </div>
+    <button type="button" id="mobile-drawer-close" class="w-8 h-8 rounded bg-white/10 hover:bg-white/20 grid place-items-center text-lg text-white shrink-0" aria-label="Close drawer"><i class="ri-close-line"></i></button>
+  </div>
+  <div class="flex-1 overflow-y-auto p-3 space-y-1">
+<a href="index.html" class="site-nav-link flex items-center gap-2.5 rounded px-3.5 py-2 text-sm font-semibold border border-slate-200/70 hover:bg-chakra-50"><i class="ri-home-5-line text-chakra-700 text-base"></i> <span class="en">Home</span><span class="bn">হোম</span></a>
+      <a href="about.html" class="site-nav-link flex items-center gap-2.5 rounded px-3.5 py-2 text-sm font-semibold border border-slate-200/70 hover:bg-chakra-50"><i class="ri-building-2-line text-chakra-700 text-base"></i> <span class="en">About Panchayat</span><span class="bn">পঞ্চায়েত পরিচিতি</span></a>
+      <a href="services.html" class="site-nav-link flex items-center gap-2.5 rounded px-3.5 py-2 text-sm font-semibold border border-slate-200/70 hover:bg-chakra-50"><i class="ri-hand-heart-line text-chakra-700 text-base"></i> <span class="en">Local Services</span><span class="bn">স্থানীয় পরিষেবা</span></a>
+      <a href="population.html" aria-current="page" class="site-nav-link flex items-center gap-2.5 rounded px-3.5 py-2 text-sm font-semibold border border-slate-200/70 hover:bg-chakra-50"><i class="ri-group-line text-chakra-700 text-base"></i> <span class="en">Area & Population</span><span class="bn">এলাকা ও জনসংখ্যা</span></a>
+      <a href="links.html" class="site-nav-link flex items-center gap-2.5 rounded px-3.5 py-2 text-sm font-semibold border border-slate-200/70 hover:bg-chakra-50"><i class="ri-links-line text-chakra-700 text-base"></i> <span class="en">Govt. Services</span><span class="bn">সরকারি পরিষেবা</span></a>
+      <a href="news.html" class="site-nav-link flex items-center gap-2.5 rounded px-3.5 py-2 text-sm font-semibold border border-slate-200/70 hover:bg-chakra-50"><i class="ri-notification-3-line text-chakra-700 text-base"></i> <span class="en">News & Notices</span><span class="bn">খবর ও নোটিশ</span></a>
+      <a href="gallery.html" class="site-nav-link flex items-center gap-2.5 rounded px-3.5 py-2 text-sm font-semibold border border-slate-200/70 hover:bg-chakra-50"><i class="ri-gallery-line text-chakra-700 text-base"></i> <span class="en">Photos</span><span class="bn">ছবি</span></a>
+      <a href="business.html" class="site-nav-link flex items-center gap-2.5 rounded px-3.5 py-2 text-sm font-semibold border border-slate-200/70 hover:bg-chakra-50"><i class="ri-store-2-line text-chakra-700 text-base"></i> <span class="en">Local Business</span><span class="bn">স্থানীয় ব্যবসা</span></a>
+      <a href="app.html" class="site-nav-link flex items-center gap-2.5 rounded px-3.5 py-2 text-sm font-semibold border border-slate-200/70 hover:bg-chakra-50"><i class="ri-qr-code-line text-chakra-700 text-base"></i> <span class="en">Citizen App</span><span class="bn">নাগরিক অ্যাপ</span></a>
+      <a href="contact.html" class="site-nav-link flex items-center gap-2.5 rounded px-3.5 py-2 text-sm font-semibold border border-slate-200/70 hover:bg-chakra-50"><i class="ri-phone-line text-chakra-700 text-base"></i> <span class="en">Contact</span><span class="bn">যোগাযোগ</span></a>
+  </div>
+  <div class="p-3 border-t border-slate-200 bg-slate-50 grid grid-cols-2 gap-2 shrink-0">
+    <a href="app.html" class="text-center rounded bg-[#0B235A] hover:bg-[#16389E] text-white py-2 text-xs font-bold"><i class="ri-smartphone-line"></i> <span class="en">Citizen App</span><span class="bn">নাগরিক অ্যাপ</span></a>
+    <a href="services.html#ambulance" class="text-center rounded bg-red-600 hover:bg-red-700 text-white py-2 text-xs font-bold"><i class="ri-alarm-warning-line"></i> <span class="en">Emergency</span><span class="bn">জরুরি</span></a>
+  </div>
+</nav>
+
+<!-- ============ OFFICIAL NOTIFICATION TICKER ============ -->
+<div class="bg-[#EEF3FA] border-b border-[#D5E0F0]">
   <div class="max-w-7xl mx-auto flex items-stretch">
-    <a href="news.html" class="shrink-0 flex items-center gap-1.5 bg-saffron-500 hover:bg-saffron-600 text-white font-display font-bold px-3.5 py-1.5 text-sm transition"><i class="ri-megaphone-line"></i> <span class="en">Latest</span><span class="bn">সর্বশেষ</span></a>
+    <a href="news.html" class="shrink-0 flex items-center gap-1.5 bg-[#B45309] hover:bg-[#92400E] text-white font-display font-bold px-4 py-1.5 text-xs uppercase tracking-wider transition"><i class="ri-notification-badge-line"></i> <span class="en">Notices</span><span class="bn">বিজ্ঞপ্তি</span></a>
     <div class="overflow-hidden flex-1 py-1.5">
       <div class="en ticker flex gap-12 whitespace-nowrap w-max text-sm font-medium text-chakra-700">
         <span><i class="ri-checkbox-blank-circle-fill text-[7px] align-middle mr-2"></i>20 December 2026 — Duare Sarkar Camp, Panchayat office ground, 10 AM</span>
@@ -185,10 +234,10 @@ tailwind.config = {
         <i class="ri-arrow-right-s-line"></i>
         <span class="text-saffron-400 font-semibold"><span class="en">Area & Population</span><span class="bn">এলাকা ও জনসংখ্যা</span></span>
       </nav>
-      <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-white leading-tight"><span class="en">Area & Population Statistics</span><span class="bn">এলাকা ও জনসংখ্যা পরিসংখ্যান</span></h1>
+      <h1 class="font-serif font-bold text-3xl sm:text-4xl text-white leading-tight"><span class="en">Area & Population Statistics</span><span class="bn">এলাকা ও জনসংখ্যা পরিসংখ্যান</span></h1>
       <p class="mt-2 text-blue-100 max-w-2xl"><span class="en">Source: Census 2011 (latest available) — 9 Mouzas, 12 Villages, 41,286 Residents.</span><span class="bn">তথ্যসূত্র: জনগণনা ২০১১ (সর্বশেষ উপলব্ধ) — ৯টি মৌজা, ১২টি গ্রাম, ৪১,২৮৬ জন বাসিন্দা।</span></p>
     </div>
-    <div class="hidden md:block rounded-2xl overflow-hidden ring-2 ring-white/35 shadow-xl h-36 bg-white"><img src="../assets/site/concrete-road.jpg" alt="Bilkanda II Gram Panchayat Rural Villages" class="w-full h-full object-cover"></div>
+    <div class="hidden md:block rounded-md overflow-hidden border-2 border-[#C8973E]/70 ring-4 ring-white/10 shadow-2xl h-36 bg-white"><img src="../assets/site/village-aerial.jpg" alt="Bilkanda II Gram Panchayat Rural Villages" class="w-full h-full object-cover"></div>
   </div>
   <div class="tricolor-bar h-1"></div>
 </section>
@@ -197,17 +246,17 @@ tailwind.config = {
 
 <section id="population" class="max-w-7xl mx-auto px-4 py-12">
   <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-    <div class="rounded-2xl bg-white ring-1 ring-slate-200/80 p-5 shadow-sm">
+    <div class="rounded-md bg-white border border-slate-200 p-5 shadow-sm">
       <i class="ri-map-2-line text-3xl text-saffron-500"></i>
       <p class="mt-2 font-display font-extrabold text-4xl text-chakra-700"><span class="en">9</span><span class="bn">৯</span></p>
       <p class="text-slate-500"><span class="en">Mouzas</span><span class="bn">মৌজা</span></p>
     </div>
-    <div class="rounded-2xl bg-white ring-1 ring-slate-200/80 p-5 shadow-sm">
+    <div class="rounded-md bg-white border border-slate-200 p-5 shadow-sm">
       <i class="ri-home-4-line text-3xl text-chakra-500"></i>
       <p class="mt-2 font-display font-extrabold text-4xl text-chakra-700"><span class="en">12</span><span class="bn">১২</span></p>
       <p class="text-slate-500"><span class="en">Villages</span><span class="bn">গ্রাম</span></p>
     </div>
-    <div class="rounded-2xl bg-gradient-to-br from-chakra-600 to-chakra-700 text-white p-5 col-span-2 shadow-sm">
+    <div class="rounded-md bg-gradient-to-br from-chakra-600 to-chakra-700 text-white p-5 col-span-2 shadow-sm">
       <i class="ri-group-line text-3xl text-saffron-400"></i>
       <p class="mt-2 font-display font-extrabold text-5xl"><span class="en">41,286</span><span class="bn">৪১,২৮৬</span></p>
       <p class="text-white/75"><span class="en">Total population · 9,812 households</span><span class="bn">মোট জনসংখ্যা · ৯,৮১২টি পরিবার</span></p>
@@ -215,7 +264,7 @@ tailwind.config = {
   </div>
 
   <div class="mt-5 grid lg:grid-cols-3 gap-5">
-    <div class="rounded-3xl bg-white ring-1 ring-slate-200/80 p-6 shadow-sm">
+    <div class="rounded-lg bg-white border border-slate-200 p-6 shadow-sm">
       <h2 class="font-display font-bold text-xl"><span class="en">Male &amp; Female</span><span class="bn">পুরুষ ও মহিলা</span></h2>
       <div class="mt-5 flex h-5 rounded-full overflow-hidden">
         <span class="bg-chakra-500" style="width:51.1%"></span>
@@ -225,10 +274,10 @@ tailwind.config = {
         <div><p class="flex items-center gap-2 text-sm text-slate-500"><i class="ri-men-line text-chakra-500 text-xl"></i> <span class="en">Male</span><span class="bn">পুরুষ</span></p><p class="font-display font-extrabold text-2xl"><span class="en">21,104</span><span class="bn">২১,১০৪</span></p><p class="text-sm text-slate-400"><span class="en">51.1%</span><span class="bn">৫১.১%</span></p></div>
         <div><p class="flex items-center gap-2 text-sm text-slate-500"><i class="ri-women-line text-saffron-500 text-xl"></i> <span class="en">Female</span><span class="bn">মহিলা</span></p><p class="font-display font-extrabold text-2xl"><span class="en">20,182</span><span class="bn">২০,১৮২</span></p><p class="text-sm text-slate-400"><span class="en">48.9%</span><span class="bn">৪৮.৯%</span></p></div>
       </div>
-      <p class="mt-4 text-sm bg-slate-50 rounded-xl px-3 py-2"><span class="en">Sex ratio: <b>956</b> females per 1000 males</span><span class="bn">লিঙ্গ অনুপাত: প্রতি ১০০০ পুরুষে <b>৯৫৬</b> জন মহিলা</span></p>
+      <p class="mt-4 text-sm bg-slate-50 rounded px-3 py-2"><span class="en">Sex ratio: <b>956</b> females per 1000 males</span><span class="bn">লিঙ্গ অনুপাত: প্রতি ১০০০ পুরুষে <b>৯৫৬</b> জন মহিলা</span></p>
     </div>
 
-    <div class="rounded-3xl bg-white ring-1 ring-slate-200/80 p-6 shadow-sm">
+    <div class="rounded-lg bg-white border border-slate-200 p-6 shadow-sm">
       <h2 class="font-display font-bold text-xl"><span class="en">Scheduled Castes &amp; Tribes</span><span class="bn">তফসিলি জাতি ও উপজাতি</span></h2>
       <div class="mt-5 space-y-4">
         <div>
@@ -248,7 +297,7 @@ tailwind.config = {
       </div>
     </div>
 
-    <div class="rounded-3xl bg-white ring-1 ring-slate-200/80 p-6 shadow-sm">
+    <div class="rounded-lg bg-white border border-slate-200 p-6 shadow-sm">
       <h2 class="font-display font-bold text-xl"><span class="en">By Age Group</span><span class="bn">বয়স অনুযায়ী</span></h2>
       <div class="mt-5 space-y-3 text-sm">
         <div class="flex items-center gap-3"><span class="w-28 shrink-0 flex items-center gap-1"><i class="ri-bear-smile-line text-chakra-500"></i> <span class="en">Children (0–6)</span><span class="bn">শিশু (০–৬)</span></span><div class="flex-1 h-3 rounded-full bg-slate-100"><div class="h-3 rounded-full bg-chakra-400" style="width:9.6%"></div></div><span class="w-14 text-right"><span class="en">3,954</span><span class="bn">৩,৯৫৪</span></span></div>
@@ -257,12 +306,12 @@ tailwind.config = {
         <div class="flex items-center gap-3"><span class="w-28 shrink-0"><span class="en">35–59 years</span><span class="bn">৩৫–৫৯ বছর</span></span><div class="flex-1 h-3 rounded-full bg-slate-100"><div class="h-3 rounded-full bg-chakra-500" style="width:30.9%"></div></div><span class="w-14 text-right"><span class="en">12,758</span><span class="bn">১২,৭৫৮</span></span></div>
         <div class="flex items-center gap-3"><span class="w-28 shrink-0 flex items-center gap-1"><i class="ri-walk-line text-chakra-500"></i> <span class="en">60+ years</span><span class="bn">৬০+ বছর</span></span><div class="flex-1 h-3 rounded-full bg-slate-100"><div class="h-3 rounded-full bg-chakra-500" style="width:10.5%"></div></div><span class="w-14 text-right"><span class="en">4,344</span><span class="bn">৪,৩৪৪</span></span></div>
       </div>
-      <p class="mt-4 text-sm bg-slate-50 rounded-xl px-3 py-2"><span class="en">Among children: boys <b>2,048</b> · girls <b>1,906</b></span><span class="bn">শিশুদের মধ্যে ছেলে <b>২,০৪৮</b> · মেয়ে <b>১,৯০৬</b></span></p>
+      <p class="mt-4 text-sm bg-slate-50 rounded px-3 py-2"><span class="en">Among children: boys <b>2,048</b> · girls <b>1,906</b></span><span class="bn">শিশুদের মধ্যে ছেলে <b>২,০৪৮</b> · মেয়ে <b>১,৯০৬</b></span></p>
     </div>
   </div>
 
   <!-- Village table -->
-  <div class="mt-6 rounded-3xl bg-white ring-1 ring-slate-200/80 overflow-hidden shadow-sm">
+  <div class="mt-6 rounded-lg bg-white border border-slate-200 overflow-hidden shadow-sm">
     <div class="px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100">
       <div>
         <h2 class="font-display font-bold text-xl"><span class="en">Village-wise Population</span><span class="bn">গ্রাম অনুযায়ী জনসংখ্যা</span></h2>
@@ -270,7 +319,7 @@ tailwind.config = {
       </div>
       <div class="relative w-full sm:w-64">
         <i class="ri-search-line absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-        <input type="search" id="village-search" placeholder="Search village / গ্রাম খুঁজুন..." aria-label="Search village or mouza" class="w-full rounded-xl bg-slate-50 ring-1 ring-slate-200 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-chakra-500">
+        <input type="search" id="village-search" placeholder="Search village / গ্রাম খুঁজুন..." aria-label="Search village or mouza" class="w-full rounded bg-slate-50 border border-slate-200 pl-9 pr-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-chakra-500">
       </div>
     </div>
     <div class="overflow-x-auto">
@@ -303,7 +352,7 @@ tailwind.config = {
 </main>
 
 <!-- ============ MODAL DIALOG ============ -->
-<dialog id="site-modal" class="m-auto w-[min(92dvw,44rem)] rounded-3xl bg-white p-0 shadow-2xl ring-1 ring-slate-200 overflow-hidden">
+<dialog id="site-modal" class="m-auto w-[min(92dvw,44rem)] rounded-lg bg-white p-0 shadow-2xl border border-slate-200 overflow-hidden">
   <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-slate-100 bg-slate-50">
     <h3 id="site-modal-title" class="font-display font-bold text-lg text-chakra-700 truncate">Details</h3>
     <button type="button" id="site-modal-close" class="w-8 h-8 rounded-full hover:bg-slate-200 grid place-items-center text-slate-500 text-lg" aria-label="Close"><i class="ri-close-line"></i></button>
@@ -312,15 +361,14 @@ tailwind.config = {
 </dialog>
 
 <!-- ============ FOOTER ============ -->
-<footer class="bg-chakra-900 text-white/80 mt-auto">
-  <div class="tricolor-bar h-1.5"></div>
-  <div class="max-w-7xl mx-auto px-4 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-[15px]">
+<footer class="bg-[#061538] text-slate-300 mt-auto border-t-4 border-[#D96A0B]">
+  <div class="max-w-7xl mx-auto px-4 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 text-[14.5px]">
     <div class="lg:col-span-2">
-      <div class="flex items-center gap-3">
-        <span class="w-12 h-12 rounded-full bg-white grid place-items-center"><svg class="w-9 h-9 text-chakra-500"><use href="#chakra"/></svg></span>
-        <span><span class="block font-display font-bold text-xl text-white"><span class="en">Bilkanda II Gram Panchayat</span><span class="bn">বিলকান্দা-২ গ্রাম পঞ্চায়েত</span></span><span class="text-sm">bilkanda2gp.gov.in</span></span>
+      <div class="flex items-center gap-3.5">
+        <span class="w-12 h-14 rounded bg-white p-1.5 border border-[#C8973E] shadow-sm grid place-items-center shrink-0"><img src="../assets/site/ashok-stambh.png" alt="State Emblem of India" class="h-full w-auto object-contain"></span>
+        <span><span class="block font-serif font-bold text-lg text-white"><span class="en">Bilkanda II Gram Panchayat</span><span class="bn">বিলকান্দা-২ গ্রাম পঞ্চায়েত</span></span><span class="text-xs text-slate-400 uppercase tracking-wider">Barrackpore-II Block · North 24 Parganas · West Bengal</span></span>
       </div>
-      <p class="mt-4 max-w-md text-sm text-white/60 flex gap-2"><i class="ri-lock-line mt-0.5"></i> <span><span class="en">Tax, ID and personal location details are never published on this website. Only verified residents can see their own details in the citizen app.</span><span class="bn">কর, পরিচয়পত্র ও ব্যক্তিগত অবস্থানের তথ্য এই ওয়েবসাইটে প্রকাশ করা হয় না। সেগুলো শুধু যাচাই করা বাসিন্দা নাগরিক অ্যাপে নিজের তথ্য দেখতে পান।</span></span></p>
+      <p class="mt-4 max-w-lg text-xs text-slate-400 leading-relaxed flex gap-2"><i class="ri-lock-2-line mt-0.5 text-saffron-400"></i> <span><span class="en">Tax, ID and personal location details are never published on this website. Only verified residents can see their own details in the Citizen App.</span><span class="bn">কর, পরিচয়পত্র ও ব্যক্তিগত অবস্থানের তথ্য এই ওয়েবসাইটে প্রকাশ করা হয় না। সেগুলো শুধু যাচাই করা বাসিন্দা নাগরিক অ্যাপে নিজের তথ্য দেখতে পান।</span></span></p>
     </div>
     <div>
       <p class="font-semibold text-white"><span class="en">Quick Links</span><span class="bn">দ্রুত লিংক</span></p>
@@ -335,16 +383,16 @@ tailwind.config = {
       <p class="font-semibold text-white"><span class="en">Others</span><span class="bn">অন্যান্য</span></p>
       <ul class="mt-3 space-y-2">
         <li><a href="#" data-modal-title="Privacy Policy / গোপনীয়তা নীতি" data-modal-html="<p class='text-slate-600'>Tax records, resident verification photos, and phone numbers are never shared publicly. Only verified Bilkanda II Gram Panchayat residents can view their personal dues inside the Citizen App.</p>" class="hover:text-saffron-400"><span class="en">Privacy policy</span><span class="bn">গোপনীয়তা নীতি</span></a></li>
-        <li><a href="#" data-modal-title="Terms of Use / ব্যবহারের শর্ত" data-modal-html="<p class='text-slate-600'>Information on bilkanda2gp.gov.in is maintained by Bilkanda II Gram Panchayat. Official govt. services link directly to State Government portals.</p>" class="hover:text-saffron-400"><span class="en">Terms of use</span><span class="bn">ব্যবহারের শর্ত</span></a></li>
+        <li><a href="#" data-modal-title="Terms of Use / ব্যবহারের শর্ত" data-modal-html="<p class='text-slate-600'>Information on this portal is maintained by Bilkanda II Gram Panchayat. Official govt. services link directly to State Government portals.</p>" class="hover:text-saffron-400"><span class="en">Terms of use</span><span class="bn">ব্যবহারের শর্ত</span></a></li>
         <li><a href="#" data-modal-title="Sitemap / সাইটম্যাপ" data-modal-html="<div class='grid grid-cols-2 gap-2 text-chakra-700 font-semibold'><a href='index.html' class='p-2 rounded-lg bg-slate-50 hover:bg-chakra-50'>Home</a><a href='about.html' class='p-2 rounded-lg bg-slate-50 hover:bg-chakra-50'>About Panchayat</a><a href='services.html' class='p-2 rounded-lg bg-slate-50 hover:bg-chakra-50'>Local Services</a><a href='population.html' class='p-2 rounded-lg bg-slate-50 hover:bg-chakra-50'>Area &amp; Population</a><a href='links.html' class='p-2 rounded-lg bg-slate-50 hover:bg-chakra-50'>Govt. Services</a><a href='news.html' class='p-2 rounded-lg bg-slate-50 hover:bg-chakra-50'>News &amp; Notices</a><a href='gallery.html' class='p-2 rounded-lg bg-slate-50 hover:bg-chakra-50'>Photo Gallery</a><a href='business.html' class='p-2 rounded-lg bg-slate-50 hover:bg-chakra-50'>Local Business</a><a href='app.html' class='p-2 rounded-lg bg-slate-50 hover:bg-chakra-50'>Citizen App</a><a href='contact.html' class='p-2 rounded-lg bg-slate-50 hover:bg-chakra-50'>Contact</a></div>" class="hover:text-saffron-400"><span class="en">Sitemap</span><span class="bn">সাইটম্যাপ</span></a></li>
         <li><a href="../admin-panel/index.html" class="hover:text-saffron-400"><i class="ri-lock-password-line"></i> <span class="en">Staff login</span><span class="bn">কর্মী লগইন</span></a></li>
       </ul>
     </div>
   </div>
-  <div class="border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap justify-between gap-2 text-xs text-white/50">
-      <span><span class="en">© 2026 Bilkanda II Gram Panchayat. All rights reserved.</span><span class="bn">© ২০২৬ বিলকান্দা-২ গ্রাম পঞ্চায়েত। সর্বস্বত্ব সংরক্ষিত।</span></span>
-      <span><span class="en">Last updated: 12 December 2026</span><span class="bn">শেষ আপডেট: ১২ ডিসেম্বর ২০২৬</span></span>
+  <div class="bg-[#040E26] border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+      <span><span class="en">© 2026 Bilkanda II Gram Panchayat · Content Owned &amp; Maintained by Bilkanda II Gram Panchayat, Govt. of West Bengal.</span><span class="bn">© ২০২৬ বিলকান্দা-২ গ্রাম পঞ্চায়েত · তথ্য ও তত্ত্বাবধানে: বিলকান্দা-২ গ্রাম পঞ্চায়েত, পশ্চিমবঙ্গ সরকার।</span></span>
+      <span><span class="en">Last updated: 12 December 2026</span><span class="bn">সর্বশেষ আপডেট: ১২ ডিসেম্বর ২০২৬</span></span>
     </div>
   </div>
 </footer>
@@ -356,6 +404,6 @@ tailwind.config = {
   <a href="https://wa.me/919830041827" class="py-2.5 text-center text-green-600"><i class="ri-whatsapp-fill block text-xl"></i>WhatsApp</a>
 </div>
 <div class="lg:hidden h-16"></div>
-<script src="site.js"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>

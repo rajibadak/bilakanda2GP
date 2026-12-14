@@ -6,7 +6,7 @@
 <title>Admin Panel | Bilkanda II Gram Panchayat</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.16"></script>
 <script>
@@ -14,54 +14,63 @@ tailwind.config = {
   theme: {
     extend: {
       colors: {
-        saffron: { 50:'#FFF6EC', 100:'#FFE8CC', 400:'#FF9F43', 500:'#F58220', 600:'#D96A0B', 700:'#B4540A' },
-        indigreen: { 50:'#ECF8EE', 100:'#D2EFD6', 500:'#1E8E3E', 600:'#137A30', 700:'#0E5F25' },
-        chakra: { 50:'#EEF0FA', 100:'#D9DDF3', 400:'#3D4FB8', 500:'#1F2F8F', 600:'#16237A', 700:'#0F1A5E', 900:'#0A1240' },
-        ink: '#1C2333'
+        saffron: { 50:'#FFF7ED', 100:'#FFEDD5', 400:'#F59E0B', 500:'#D96A0B', 600:'#B45309', 700:'#92400E' },
+        indigreen: { 50:'#ECFDF5', 100:'#D1FAE5', 500:'#15803D', 600:'#166534', 700:'#14532D' },
+        chakra: { 50:'#EFF6FF', 100:'#DBEAFE', 200:'#BFDBFE', 400:'#3B82F6', 500:'#1D4ED8', 600:'#16389E', 700:'#0B235A', 900:'#051130' },
+        ink: '#0F172A'
       },
-      fontFamily: { display: ['"Baloo Da 2"','sans-serif'], body: ['"Hind Siliguri"','sans-serif'] }
+      fontFamily: {
+        display: ['"Plus Jakarta Sans"','"Noto Sans Bengali"','sans-serif'],
+        serif: ['"Noto Serif"','"Noto Sans Bengali"','Georgia','serif'],
+        body: ['"Plus Jakarta Sans"','"Noto Sans Bengali"','sans-serif']
+      }
     }
   }
 }
 </script>
 <style>
-  body { font-family: "Hind Siliguri", sans-serif; font-variant-numeric: tabular-nums; }
+  body { font-family: "Plus Jakarta Sans", "Noto Sans Bengali", system-ui, sans-serif; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+  .font-display { letter-spacing: -0.015em; }
+  :focus-visible { outline: 2px solid #D96A0B; outline-offset: 2px; }
   /* Language switch (CSS only) — English is default */
   body:has(#lang-bn:checked) .en { display: none !important; }
   body:not(:has(#lang-bn:checked)) .bn { display: none !important; }
   .lang-btn { cursor: pointer; color: #64748B; transition: background-color .15s, color .15s; }
   body:not(:has(#lang-bn:checked)) .lang-btn[for="lang-en"],
-  body:has(#lang-bn:checked) .lang-btn[for="lang-bn"] { background: #fff; color: #0F1A5E; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  body:has(#lang-bn:checked) .lang-btn[for="lang-bn"] { background: #0B235A; color: #fff; font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
 
-  .tricolor-bar { background: linear-gradient(90deg,#F58220 0 33.3%,#ffffff 33.3% 66.6%,#1E8E3E 66.6%); }
-  .side-link { display:flex; align-items:center; gap:.55rem; padding:.38rem .7rem; border-radius:.6rem; color:rgba(255,255,255,.76); font-size:.82rem; font-weight:500; transition: background-color .15s, color .15s; }
-  .side-link:hover { background: rgba(255,255,255,.1); color:#fff; }
+  .tricolor-bar { background: linear-gradient(90deg,#F58220 0 33.3%,#ffffff 33.3% 66.6%,#137A30 66.6%); }
+  .side-link { display:flex; align-items:center; gap:.6rem; padding:.44rem .72rem; border-radius:.45rem; border-left: 3px solid transparent; color:rgba(226,232,240,.8); font-size:.81rem; font-weight:500; transition: all .15s ease; }
+  .side-link:hover { background: rgba(255,255,255,.08); color:#fff; border-left-color: rgba(200,151,62,.5); }
   .side-link.active,
-  .side-link[aria-current="page"] { background:#fff; color:#0F1A5E; font-weight:700; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+  .side-link[aria-current="page"] { background: linear-gradient(90deg, rgba(255,255,255,.98) 0%, #F8FAFC 100%); color:#0B235A; border-left-color: #D96A0B; font-weight:700; box-shadow: 0 4px 12px rgba(4,13,36,.35); }
   .side-link i { font-size:1.05rem; }
-  #mobile-nav a[aria-current="page"] { background:#fff; color:#0F1A5E; font-weight:600; }
+  #mobile-nav a[aria-current="page"] { background:#fff; color:#0B235A; font-weight:700; border-bottom: 2px solid #D96A0B; }
   .panel[hidden] { display: none !important; }
-  .panel h2 { font-size: 1.25rem; line-height: 1.3; }
-  .panel h3 { font-size: 1rem; }
-  .panel table th { padding: .5rem .85rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; }
-  .panel table td { padding: .55rem .85rem; font-size: .82rem; }
-  .card-surface { background:#fff; border-radius:.85rem; box-shadow: 0 1px 3px rgba(15,26,94,.05); border: 1px solid rgba(203,213,225,.75); }
-  .tab-pill { cursor:pointer; transition: background-color .15s, color .15s, border-color .15s; }
-  .tab-pill[aria-selected="true"] { background:#1F2F8F; color:#fff; border-bottom: 2px solid #0F1A5E; }
+  .panel h2 { font-family: "Noto Serif", "Noto Sans Bengali", Georgia, serif; font-size: 1.3rem; line-height: 1.28; letter-spacing: -0.01em; color: #0B235A; }
+  .panel h3 { font-size: .95rem; letter-spacing: -0.01em; }
+  .panel table thead { background: #F1F5FA !important; border-bottom: 1px solid #D6DFEC; }
+  .panel table th { padding: .6rem .9rem; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; font-weight: 700; color: #334155; }
+  .panel table td { padding: .62rem .9rem; font-size: .82rem; }
+  .panel table tbody tr:hover { background-color: #F8FAFC; }
+  .card-surface { background:#fff; border-radius:.6rem; box-shadow: 0 1px 2px rgba(4,13,36,.04), 0 8px 20px -8px rgba(11,35,90,.07); border: 1px solid #D6DFEC; }
+  .tab-pill { cursor:pointer; border-radius: .4rem !important; transition: all .15s ease; }
+  .tab-pill[aria-selected="true"] { background:#0B235A; color:#fff; border-bottom: 2px solid #D96A0B; box-shadow: 0 2px 6px rgba(11,35,90,.2); }
   .tab-pill[data-sos-filter][aria-selected="true"] { background:#DC2626; color:#fff; border-bottom: 2px solid #991B1B; }
   .msg-type-tab { cursor:pointer; transition: box-shadow .15s, background-color .15s; }
-  .msg-type-tab[aria-selected="true"] { box-shadow: 0 0 0 2px #F58220; background:#FFF6EC; }
-  dialog::backdrop { background: rgba(10, 18, 64, .45); backdrop-filter: blur(3px); }
+  .msg-type-tab[aria-selected="true"] { box-shadow: 0 0 0 2px #D96A0B; background:#FFF7ED; }
+  dialog::backdrop { background: rgba(4, 13, 36, .6); backdrop-filter: blur(4px); }
   @supports not selector(:popover-open) {
     [popover]:not(.\:popover-open) { display: none; }
   }
-  .field { width:100%; border-radius:.6rem; border:1px solid #CBD5E1; padding:.42rem .7rem; background:#fff; font-size:.82rem; transition: border-color .15s, box-shadow .15s; }
-  .field:focus { outline:none; border-color:#1F2F8F; box-shadow: 0 0 0 3px rgba(31,47,143,.14); }
+  .field { width:100%; border-radius:.45rem; border:1px solid #CBD5E1; padding:.45rem .72rem; background:#fff; font-size:.82rem; transition: border-color .15s, box-shadow .15s; }
+  .field:focus { outline:none; border-color:#1D4ED8; box-shadow: 0 0 0 3px rgba(29,78,216,.14); }
   .thin-scroll::-webkit-scrollbar { width:5px; } .thin-scroll::-webkit-scrollbar-thumb { background:rgba(255,255,255,.18); border-radius:9999px; }
-  .chip { display:inline-flex; align-items:center; gap:.25rem; border-radius:9999px; padding:.1rem .55rem; font-size:.7rem; font-weight:600; }
+  .chip { display:inline-flex; align-items:center; gap:.25rem; border-radius:.35rem; padding:.14rem .5rem; font-size:.7rem; font-weight:700; }
+  .chart-grid { background-image: repeating-linear-gradient(to top, rgba(11,35,90,0.06) 0, rgba(11,35,90,0.06) 1px, transparent 1px, transparent 25%); }
 </style>
 </head>
-<body class="bg-[#F3F6FB] text-ink text-[13.5px] antialiased">
+<body class="bg-[#F2F5FA] text-ink text-[13.5px] antialiased">
 <input type="radio" name="lang" id="lang-en" class="sr-only" checked>
 <input type="radio" name="lang" id="lang-bn" class="sr-only">
 
@@ -83,159 +92,167 @@ tailwind.config = {
   </defs>
 </svg>
 
-<!-- ============ SIDEBAR ============ -->
-<aside class="hidden lg:flex fixed inset-y-0 left-0 w-60 bg-gradient-to-b from-[#0A1240] via-[#101C60] to-[#080E33] text-white flex-col z-30 border-r border-white/10">
-  <div class="tricolor-bar h-1"></div>
-  <div class="px-4 py-3 flex items-center gap-2.5 border-b border-white/10">
-    <span class="w-9 h-9 rounded-lg bg-white grid place-items-center shrink-0 shadow-sm"><svg class="w-7 h-7 text-chakra-500"><use href="#chakra"/></svg></span>
-    <div class="leading-tight"><p class="font-display font-bold text-base"><span class="en">Bilkanda II GP</span><span class="bn">বিলকান্দা-২ জিপি</span></p><p class="text-[11px] text-white/55"><span class="en">Admin Panel</span><span class="bn">অ্যাডমিন প্যানেল</span></p></div>
+<!-- ============ MOBILE/TABLET DRAWER BACKDROP ============ -->
+<div id="sidebar-backdrop" class="fixed inset-0 z-30 bg-[#040D24]/60 backdrop-blur-sm hidden lg:hidden" aria-hidden="true"></div>
+
+<!-- ============ EXECUTIVE GOV SIDEBAR / DRAWER ============ -->
+<aside id="admin-sidebar" class="fixed inset-y-0 left-0 w-64 lg:w-60 bg-gradient-to-b from-[#040D24] via-[#0B235A] to-[#051130] text-white flex flex-col z-40 border-r border-[#C8973E]/25 shadow-2xl lg:shadow-xl transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+  <div class="tricolor-bar h-[3px]"></div>
+  <div class="px-4 py-3.5 flex items-center gap-3 border-b border-white/10 bg-black/15">
+    <span class="w-9 h-11 rounded bg-white p-1 border border-[#C8973E] grid place-items-center shrink-0 shadow-sm"><img src="../assets/site/ashok-stambh.png" alt="State Emblem of India" class="h-full w-auto object-contain"></span>
+    <div class="leading-tight min-w-0 flex-1">
+      <p class="text-[9.5px] uppercase tracking-widest text-[#FCD34D] font-bold"><span class="en">Control Room</span><span class="bn">নিয়ন্ত্রণ কক্ষ</span></p>
+      <p class="font-serif font-bold text-[15px] text-white truncate"><span class="en">Bilkanda II GP</span><span class="bn">বিলকান্দা-২ জিপি</span></p>
+      <p class="text-[10.5px] text-slate-300/80"><span class="en">Admin Portal</span><span class="bn">অ্যাডমিন পোর্টাল</span></p>
+    </div>
+    <button type="button" id="sidebar-close-btn" class="lg:hidden w-8 h-8 rounded bg-white/10 hover:bg-white/20 grid place-items-center text-lg text-white shrink-0" aria-label="Close drawer"><i class="ri-close-line"></i></button>
   </div>
-  <nav class="flex-1 overflow-y-auto thin-scroll px-2.5 py-2.5 space-y-0.5" aria-label="Admin menu">
+  <nav class="flex-1 overflow-y-auto thin-scroll px-2.5 py-3 space-y-0.5" aria-label="Admin menu">
     <a href="#dashboard" class="side-link active" aria-current="page"><i class="ri-dashboard-3-line"></i> <span class="en">Dashboard</span><span class="bn">ড্যাশবোর্ড</span></a>
-    <p class="px-2.5 pt-2.5 pb-0.5 text-[10px] font-semibold uppercase tracking-widest text-white/40"><span class="en">Citizen App</span><span class="bn">নাগরিক অ্যাপ</span></p>
-    <a href="#sos" class="side-link"><i class="ri-alarm-warning-line text-red-400"></i> <span class="en">Emergency</span><span class="bn">জরুরি অনুরোধ</span> <span class="ml-auto chip bg-red-500 text-white">2</span></a>
+    <p class="px-2.5 pt-3 pb-1 mt-1 border-t border-white/10 text-[10px] font-bold uppercase tracking-widest text-slate-400"><span class="en">Citizen App</span><span class="bn">নাগরিক অ্যাপ</span></p>
+    <a href="#sos" class="side-link"><i class="ri-alarm-warning-line text-red-400"></i> <span class="en">Emergency</span><span class="bn">জরুরি অনুরোধ</span> <span class="ml-auto chip bg-red-600 text-white">2</span></a>
     <a href="#verify" class="side-link"><i class="ri-user-follow-line"></i> <span class="en">Verification</span><span class="bn">বাসিন্দা যাচাই</span> <span class="ml-auto chip bg-saffron-500 text-white">38</span></a>
     <a href="#tax" class="side-link"><i class="ri-home-office-line"></i> <span class="en">Holding Tax</span><span class="bn">হোল্ডিং কর</span></a>
     <a href="#trade" class="side-link"><i class="ri-store-3-line"></i> <span class="en">Trade Renewal</span><span class="bn">ট্রেড নবীকরণ</span></a>
     <a href="#camp" class="side-link"><i class="ri-calendar-event-line"></i> <span class="en">Camps</span><span class="bn">ক্যাম্প</span></a>
     <a href="#messages" class="side-link"><i class="ri-send-plane-line"></i> <span class="en">Message Centre</span><span class="bn">বার্তা কেন্দ্র</span></a>
-    <p class="px-2.5 pt-2.5 pb-0.5 text-[10px] font-semibold uppercase tracking-widest text-white/40"><span class="en">Website</span><span class="bn">ওয়েবসাইট</span></p>
+    <p class="px-2.5 pt-3 pb-1 mt-1 border-t border-white/10 text-[10px] font-bold uppercase tracking-widest text-slate-400"><span class="en">Website</span><span class="bn">ওয়েবসাইট</span></p>
     <a href="#notices" class="side-link"><i class="ri-article-line"></i> <span class="en">Notices &amp; News</span><span class="bn">নোটিশ ও খবর</span></a>
     <a href="#gallery" class="side-link"><i class="ri-gallery-line"></i> <span class="en">Photo Gallery</span><span class="bn">ছবির গ্যালারি</span></a>
     <a href="#directory" class="side-link"><i class="ri-hand-heart-line"></i> <span class="en">Service Directory</span><span class="bn">পরিষেবা তালিকা</span></a>
     <a href="#population" class="side-link"><i class="ri-group-line"></i> <span class="en">Area &amp; Population</span><span class="bn">এলাকা ও জনসংখ্যা</span></a>
     <a href="#links" class="side-link"><i class="ri-links-line"></i> <span class="en">Govt. Links</span><span class="bn">সরকারি লিংক</span></a>
-    <a href="#ads" class="side-link"><i class="ri-advertisement-line"></i> <span class="en">Advertisements</span><span class="bn">বিজ্ঞাপন</span> <span class="ml-auto chip bg-violet-500 text-white">4</span></a>
+    <a href="#ads" class="side-link"><i class="ri-advertisement-line"></i> <span class="en">Advertisements</span><span class="bn">বিজ্ঞাপন</span> <span class="ml-auto chip bg-chakra-500 text-white">4</span></a>
     <a href="#officials" class="side-link"><i class="ri-user-star-line"></i> <span class="en">Officials &amp; Office</span><span class="bn">পদাধিকারী ও অফিস</span></a>
-    <p class="px-2.5 pt-2.5 pb-0.5 text-[10px] font-semibold uppercase tracking-widest text-white/40"><span class="en">Management</span><span class="bn">পরিচালনা</span></p>
+    <p class="px-2.5 pt-3 pb-1 mt-1 border-t border-white/10 text-[10px] font-bold uppercase tracking-widest text-slate-400"><span class="en">Management</span><span class="bn">পরিচালনা</span></p>
     <a href="#users" class="side-link"><i class="ri-shield-user-line"></i> <span class="en">Users &amp; Roles</span><span class="bn">ব্যবহারকারী ও ভূমিকা</span></a>
     <a href="#backup" class="side-link"><i class="ri-database-2-line"></i> <span class="en">Backup &amp; Handover</span><span class="bn">ব্যাকআপ ও হস্তান্তর</span></a>
     <a href="#settings" class="side-link"><i class="ri-settings-3-line"></i> <span class="en">Settings</span><span class="bn">সেটিংস</span></a>
   </nav>
-  <div class="p-3 border-t border-white/10 flex items-center gap-2.5 bg-black/15">
-    <span class="w-8 h-8 rounded-full bg-saffron-500 grid place-items-center text-xs font-bold shrink-0"><span class="en">SM</span><span class="bn">সু</span></span>
-    <div class="leading-tight text-xs min-w-0"><p class="font-semibold truncate"><span class="en">Subrata Mondal</span><span class="bn">সুব্রত মণ্ডল</span></p><p class="text-white/55 text-[11px] truncate"><span class="en">Approver · Panchayat</span><span class="bn">অনুমোদক · পঞ্চায়েত</span></p></div>
-    <button type="button" data-action="logout" class="ml-auto text-white/60 hover:text-white text-lg cursor-pointer" aria-label="Logout"><i class="ri-logout-box-r-line"></i></button>
+  <div class="p-3 border-t border-white/10 flex items-center gap-2.5 bg-[#030A1C]">
+    <span class="w-8 h-8 rounded bg-[#D96A0B] border border-[#FCD34D]/50 grid place-items-center text-xs font-bold shrink-0"><span class="en">SM</span><span class="bn">সু</span></span>
+    <div class="leading-tight text-xs min-w-0"><p class="font-semibold truncate"><span class="en">Subrata Mondal</span><span class="bn">সুব্রত মণ্ডল</span></p><p class="text-slate-400 text-[10.5px] truncate"><span class="en">Executive Asst. · GP</span><span class="bn">নির্বাহী সহায়ক · জিপি</span></p></div>
+    <button type="button" data-action="logout" class="ml-auto text-slate-400 hover:text-white text-lg cursor-pointer" aria-label="Logout"><i class="ri-logout-box-r-line"></i></button>
   </div>
 </aside>
 
 <!-- ============ MAIN ============ -->
 <div class="lg:pl-60 min-h-dvh flex flex-col">
   <!-- Topbar -->
-  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200/80 shadow-[0_1px_2px_rgba(15,26,94,0.03)]">
-    <div class="px-4 sm:px-6 h-13 py-2 flex items-center gap-3">
-      <button type="button" id="mobile-menu-btn" class="lg:hidden text-xl text-chakra-600" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="true"><i class="ri-menu-2-line"></i></button>
-      <label class="hidden sm:flex items-center gap-2 flex-1 max-w-sm rounded-lg bg-slate-100/90 px-3 py-1.5 text-slate-500 focus-within:ring-2 focus-within:ring-chakra-500 focus-within:bg-white transition">
+  <header class="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-[0_1px_4px_rgba(4,13,36,0.05)]">
+    <div class="px-4 sm:px-6 py-2.5 flex items-center gap-3">
+      <button type="button" id="mobile-menu-btn" class="lg:hidden w-9 h-9 rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 grid place-items-center text-xl text-[#0B235A]" aria-label="Open menu drawer" aria-controls="admin-sidebar" aria-expanded="false"><i class="ri-menu-2-line"></i></button>
+      <span class="lg:hidden font-serif font-bold text-sm text-[#0B235A] truncate"><span class="en">Bilkanda II Admin</span><span class="bn">বিলকান্দা-২ অ্যাডমিন</span></span>
+      <div class="hidden xl:flex items-center gap-2 pr-3 border-r border-slate-200 text-xs font-semibold text-[#0B235A]">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span class="en">Official Control Panel</span><span class="bn">সরকারি কন্ট্রোল প্যানেল</span>
+      </div>
+      <label class="hidden sm:flex items-center gap-2 flex-1 max-w-sm rounded border border-slate-200 bg-slate-50 px-3 py-1.5 text-slate-500 focus-within:ring-2 focus-within:ring-chakra-500 focus-within:bg-white transition">
         <i class="ri-search-line text-sm"></i>
         <input id="global-search" type="search" class="w-full bg-transparent text-ink text-xs outline-none placeholder:text-slate-500" placeholder="Search holding no., name or mobile… (Enter)">
       </label>
       <div class="ml-auto flex items-center gap-2 relative">
-        <a href="../website/index.html" class="hidden md:inline-flex items-center gap-1.5 rounded-lg ring-1 ring-slate-200 px-2.5 py-1.5 text-xs font-semibold hover:bg-slate-50 transition"><i class="ri-global-line"></i> <span class="en">View website</span><span class="bn">ওয়েবসাইট দেখুন</span></a>
-        <button type="button" id="notif-btn" popovertarget="notif-popover" class="relative w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 grid place-items-center text-lg cursor-pointer transition" aria-label="Notifications"><i class="ri-notification-3-line"></i><span id="notif-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-500"></span></button>
-        <div id="notif-popover" popover="auto" class="m-0 fixed inset-auto left-auto bottom-auto top-14 right-4 sm:right-6 w-80 max-w-[calc(100dvw-2rem)] rounded-xl bg-white shadow-xl ring-1 ring-slate-200 p-3.5 text-xs">
+        <a href="../website/index.html" class="hidden md:inline-flex items-center gap-1.5 rounded border border-slate-200 bg-slate-50 hover:bg-chakra-50 hover:border-chakra-200 px-3 py-1.5 text-xs font-semibold text-[#0B235A] transition"><i class="ri-global-line text-chakra-500"></i> <span class="en">Public Portal</span><span class="bn">ওয়েবসাইট দেখুন</span></a>
+        <button type="button" id="notif-btn" popovertarget="notif-popover" class="relative w-8 h-8 rounded border border-slate-200 bg-white hover:bg-slate-50 grid place-items-center text-base text-[#0B235A] cursor-pointer transition" aria-label="Notifications"><i class="ri-notification-3-line"></i><span id="notif-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-red-600"></span></button>
+        <div id="notif-popover" popover="auto" class="m-0 fixed inset-auto left-auto bottom-auto top-14 right-4 sm:right-6 w-80 max-w-[calc(100dvw-2rem)] rounded-md bg-white shadow-2xl border border-slate-200 border-t-[3px] border-t-[#C8973E] p-3.5 text-xs">
           <div class="flex items-center justify-between pb-2 border-b border-slate-100">
-            <b class="font-display text-sm text-chakra-700"><span class="en">Notifications</span><span class="bn">বিজ্ঞপ্তি</span></b>
-            <button type="button" data-action="clear-notifs" class="text-[11px] text-chakra-600 font-semibold hover:underline"><span class="en">Mark all read</span><span class="bn">সব পঠিত</span></button>
+            <b class="font-serif text-sm text-[#0B235A]"><span class="en">Notifications</span><span class="bn">বিজ্ঞপ্তি</span></b>
+            <button type="button" data-action="clear-notifs" class="text-[11px] text-chakra-500 font-semibold hover:underline"><span class="en">Mark all read</span><span class="bn">সব পঠিত</span></button>
           </div>
           <div class="mt-2 space-y-1.5">
-            <a href="#sos" data-close-popover="notif-popover" class="flex items-start gap-2 rounded-lg bg-red-50 p-2 hover:bg-red-100"><i class="ri-alarm-warning-fill text-red-600 text-base"></i><span><b class="block text-red-700"><span class="en">2 Emergency SOS open</span><span class="bn">২টি জরুরি অনুরোধ খোলা</span></b><span class="text-[11px] text-slate-600">Sumitra Pal · Ruiya</span></span></a>
-            <a href="#verify" data-close-popover="notif-popover" class="flex items-start gap-2 rounded-lg bg-saffron-50 p-2 hover:bg-saffron-100"><i class="ri-user-follow-line text-saffron-600 text-base"></i><span><b class="block"><span class="en">38 Pending verifications</span><span class="bn">৩৮টি যাচাই বাকি</span></b><span class="text-[11px] text-slate-600">9 older than 2 days</span></span></a>
-            <a href="#ads" data-close-popover="notif-popover" class="flex items-start gap-2 rounded-lg bg-violet-50 p-2 hover:bg-violet-100"><i class="ri-advertisement-line text-violet-600 text-base"></i><span><b class="block"><span class="en">4 Ads awaiting approval</span><span class="bn">৪টি বিজ্ঞাপন অনুমোদন বাকি</span></b><span class="text-[11px] text-slate-600">Sabuj Sathi, Maa Sarada…</span></span></a>
+            <a href="#sos" data-close-popover="notif-popover" class="flex items-start gap-2 rounded bg-red-50 border border-red-100 p-2 hover:bg-red-100"><i class="ri-alarm-warning-fill text-red-600 text-base"></i><span><b class="block text-red-700"><span class="en">2 Emergency SOS open</span><span class="bn">২টি জরুরি অনুরোধ খোলা</span></b><span class="text-[11px] text-slate-600">Sumitra Pal · Ruiya</span></span></a>
+            <a href="#verify" data-close-popover="notif-popover" class="flex items-start gap-2 rounded bg-saffron-50 border border-saffron-100 p-2 hover:bg-saffron-100"><i class="ri-user-follow-line text-saffron-600 text-base"></i><span><b class="block text-[#0B235A]"><span class="en">38 Pending verifications</span><span class="bn">৩৮টি যাচাই বাকি</span></b><span class="text-[11px] text-slate-600">9 older than 2 days</span></span></a>
+            <a href="#ads" data-close-popover="notif-popover" class="flex items-start gap-2 rounded bg-chakra-50 border border-chakra-100 p-2 hover:bg-chakra-100"><i class="ri-advertisement-line text-chakra-500 text-base"></i><span><b class="block text-[#0B235A]"><span class="en">4 Ads awaiting approval</span><span class="bn">৪টি বিজ্ঞাপন অনুমোদন বাকি</span></b><span class="text-[11px] text-slate-600">Sabuj Sathi, Maa Sarada…</span></span></a>
           </div>
         </div>
-        <span class="flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-semibold"><label for="lang-en" class="lang-btn rounded-md px-2 py-1">English</label><label for="lang-bn" class="lang-btn rounded-md px-2 py-1">বাংলা</label></span>
+        <span class="flex rounded border border-slate-200 bg-slate-50 p-0.5 text-[11px] font-semibold"><label for="lang-en" class="lang-btn rounded px-2 py-0.5">English</label><label for="lang-bn" class="lang-btn rounded px-2 py-0.5">বাংলা</label></span>
       </div>
     </div>
   </header>
 
-  <!-- mobile nav -->
-  <nav id="mobile-nav" class="lg:hidden bg-chakra-900 text-white overflow-x-auto" aria-label="Admin menu mobile">
-    <div class="flex gap-1 px-3 py-1.5 text-xs whitespace-nowrap">
-      <a href="#dashboard" class="rounded-md px-2.5 py-1" aria-current="page"><span class="en">Dashboard</span><span class="bn">ড্যাশবোর্ড</span></a>
-      <a href="#sos" class="rounded-md px-2.5 py-1"><span class="en">SOS</span><span class="bn">জরুরি</span></a><a href="#verify" class="rounded-md px-2.5 py-1"><span class="en">Verify</span><span class="bn">যাচাই</span></a><a href="#tax" class="rounded-md px-2.5 py-1"><span class="en">Tax</span><span class="bn">কর</span></a><a href="#trade" class="rounded-md px-2.5 py-1"><span class="en">Trade</span><span class="bn">ট্রেড</span></a><a href="#camp" class="rounded-md px-2.5 py-1"><span class="en">Camps</span><span class="bn">ক্যাম্প</span></a><a href="#messages" class="rounded-md px-2.5 py-1"><span class="en">Messages</span><span class="bn">বার্তা</span></a><a href="#notices" class="rounded-md px-2.5 py-1"><span class="en">Notices</span><span class="bn">নোটিশ</span></a><a href="#gallery" class="rounded-md px-2.5 py-1"><span class="en">Photos</span><span class="bn">ছবি</span></a><a href="#directory" class="rounded-md px-2.5 py-1"><span class="en">Services</span><span class="bn">পরিষেবা</span></a><a href="#population" class="rounded-md px-2.5 py-1"><span class="en">Population</span><span class="bn">জনসংখ্যা</span></a><a href="#links" class="rounded-md px-2.5 py-1"><span class="en">Links</span><span class="bn">লিংক</span></a><a href="#ads" class="rounded-md px-2.5 py-1"><span class="en">Ads</span><span class="bn">বিজ্ঞাপন</span></a><a href="#officials" class="rounded-md px-2.5 py-1"><span class="en">Officials</span><span class="bn">পদাধিকারী</span></a><a href="#users" class="rounded-md px-2.5 py-1"><span class="en">Users</span><span class="bn">ব্যবহারকারী</span></a><a href="#backup" class="rounded-md px-2.5 py-1"><span class="en">Backup</span><span class="bn">ব্যাকআপ</span></a><a href="#settings" class="rounded-md px-2.5 py-1"><span class="en">Settings</span><span class="bn">সেটিংস</span></a>
-    </div>
-  </nav>
-
-  <main class="flex-1 px-4 sm:px-6 py-4 flex flex-col">
+  <main class="flex-1 px-4 sm:px-6 py-5 flex flex-col">
 
     <!-- ================= DASHBOARD ================= -->
     <section id="dashboard" class="panel">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200/80">
         <div>
-          <p class="text-xs text-slate-500"><span class="en">Sunday, 13 December 2026</span><span class="bn">রবিবার, ১৩ ডিসেম্বর ২০২৬</span></p>
-          <h1 class="font-display font-extrabold text-2xl text-chakra-700 leading-tight"><span class="en">Hello, Subrata</span><span class="bn">নমস্কার, সুব্রতবাবু</span></h1>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-saffron-600"><span class="en">Sunday, 13 December 2026 · Barrackpore-II Block</span><span class="bn">রবিবার, ১৩ ডিসেম্বর ২০২৬ · ব্যারাকপুর-২ ব্লক</span></p>
+          <h1 class="font-serif font-bold text-2xl text-[#0B235A] leading-tight mt-0.5"><span class="en">Executive Overview — Subrata Mondal</span><span class="bn">স্বাগতম, সুব্রত মণ্ডল — প্রশাসনিক সারসংক্ষেপ</span></h1>
         </div>
         <div class="flex gap-2">
-          <a href="#notices" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-3 py-2 text-xs font-semibold shadow-sm transition"><i class="ri-add-line"></i> <span class="en">New notice</span><span class="bn">নতুন নোটিশ</span></a>
-          <a href="#tax" class="rounded-lg bg-white hover:bg-slate-50 ring-1 ring-slate-200 px-3 py-2 text-xs font-semibold shadow-sm transition"><i class="ri-upload-2-line"></i> <span class="en">Upload list</span><span class="bn">তালিকা আপলোড</span></a>
+          <a href="#notices" class="rounded bg-[#0B235A] hover:bg-[#16389E] text-white px-3.5 py-2 text-xs font-bold shadow-sm transition"><i class="ri-add-line"></i> <span class="en">Publish Notice</span><span class="bn">নতুন নোটিশ</span></a>
+          <a href="#tax" class="rounded bg-white hover:bg-slate-50 border border-slate-200 text-[#0B235A] px-3.5 py-2 text-xs font-semibold shadow-sm transition"><i class="ri-upload-2-line"></i> <span class="en">Upload Tax List</span><span class="bn">তালিকা আপলোড</span></a>
         </div>
       </div>
 
       <!-- SOS alert -->
-      <a href="#sos" class="mt-3 flex items-center gap-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-700 hover:to-rose-700 text-white px-4 py-2.5 shadow-sm transition">
-        <span class="w-9 h-9 shrink-0 rounded-lg bg-white/20 grid place-items-center text-lg"><i class="ri-alarm-warning-fill"></i></span>
-        <span class="flex-1 min-w-0"><b class="font-display text-sm"><span class="en">2 emergency requests are open</span><span class="bn">২টি জরুরি অনুরোধ খোলা আছে</span></b><span class="block text-xs text-white/85 truncate"><span class="en">Women safety · Ruiya (10:12) — police alerted, family responded</span><span class="bn">মহিলা সুরক্ষা · রুইয়া (১০:১২) — থানায় খবর গেছে, পরিবার সাড়া দিয়েছে</span></span></span>
-        <span class="rounded-lg bg-white text-red-700 px-3 py-1 font-semibold text-xs shrink-0"><span class="en">View</span><span class="bn">দেখুন</span></span>
+      <a href="#sos" class="mt-4 flex items-center gap-3.5 rounded-md bg-gradient-to-r from-[#991B1B] via-[#DC2626] to-[#B91C1C] hover:brightness-105 text-white px-4 py-3 border-l-4 border-l-amber-300 shadow-md transition">
+        <span class="w-9 h-9 shrink-0 rounded bg-white/15 border border-white/20 grid place-items-center text-lg"><i class="ri-alarm-warning-fill"></i></span>
+        <span class="flex-1 min-w-0"><b class="font-display text-sm tracking-tight"><span class="en">Priority Alert: 2 emergency SOS requests are open</span><span class="bn">জরুরি সতর্কতা: ২টি SOS অনুরোধ খোলা আছে</span></b><span class="block text-xs text-white/85 truncate"><span class="en">Women safety · Ruiya (10:12) — Police alerted, family responded</span><span class="bn">মহিলা সুরক্ষা · রুইয়া (১০:১২) — থানায় খবর গেছে, পরিবার সাড়া দিয়েছে</span></span></span>
+        <span class="rounded bg-white text-red-700 px-3 py-1.5 font-bold text-xs uppercase tracking-wide shrink-0 shadow-sm"><span class="en">Open Desk</span><span class="bn">দেখুন</span></span>
       </a>
 
-      <div class="mt-3 grid grid-cols-2 xl:grid-cols-4 gap-3">
-        <div class="card-surface p-3.5 border-t-2 border-t-chakra-500">
-          <div class="flex items-center justify-between"><span class="text-slate-500 text-xs font-medium"><span class="en">Registered on app</span><span class="bn">অ্যাপে নিবন্ধিত</span></span><span class="w-8 h-8 rounded-lg bg-chakra-50 text-chakra-600 grid place-items-center text-base"><i class="ri-smartphone-line"></i></span></div>
-          <p class="mt-1 font-display font-extrabold text-2xl text-ink leading-tight"><span class="en">6,412</span><span class="bn">৬,৪১২</span></p>
-          <p class="text-[11px] text-indigreen-600 font-semibold"><i class="ri-arrow-up-line"></i> <span class="en">312 new this week</span><span class="bn">এই সপ্তাহে ৩১২ জন নতুন</span></p>
+      <div class="mt-4 grid grid-cols-2 xl:grid-cols-4 gap-3.5">
+        <div class="card-surface p-4 border-t-[3px] border-t-[#0B235A]">
+          <div class="flex items-center justify-between"><span class="text-slate-500 text-xs font-semibold uppercase tracking-wide"><span class="en">App Residents</span><span class="bn">অ্যাপে নিবন্ধিত</span></span><span class="w-8 h-8 rounded bg-chakra-50 border border-chakra-100 text-[#0B235A] grid place-items-center text-base"><i class="ri-smartphone-line"></i></span></div>
+          <p class="mt-1.5 font-display font-extrabold text-2xl text-[#0B235A] leading-tight"><span class="en">6,412</span><span class="bn">৬,৪১২</span></p>
+          <p class="mt-1 text-[11px] text-indigreen-600 font-semibold flex items-center gap-1"><i class="ri-arrow-up-line"></i> <span class="en">+312 verified this week</span><span class="bn">এই সপ্তাহে ৩১২ জন নতুন</span></p>
         </div>
-        <div class="card-surface p-3.5 border-t-2 border-t-indigreen-500">
-          <div class="flex items-center justify-between"><span class="text-slate-500 text-xs font-medium"><span class="en">Total taxpayers</span><span class="bn">মোট করদাতা</span></span><span class="w-8 h-8 rounded-lg bg-indigreen-50 text-indigreen-600 grid place-items-center text-base"><i class="ri-home-4-line"></i></span></div>
-          <p class="mt-1 font-display font-extrabold text-2xl text-ink leading-tight"><span class="en">14,038</span><span class="bn">১৪,০৩৮</span></p>
-          <p class="text-[11px] text-slate-500"><span class="en">15,217 holdings</span><span class="bn">হোল্ডিং ১৫,২১৭টি</span></p>
+        <div class="card-surface p-4 border-t-[3px] border-t-chakra-500">
+          <div class="flex items-center justify-between"><span class="text-slate-500 text-xs font-semibold uppercase tracking-wide"><span class="en">Total Taxpayers</span><span class="bn">মোট করদাতা</span></span><span class="w-8 h-8 rounded bg-chakra-50 border border-chakra-100 text-chakra-500 grid place-items-center text-base"><i class="ri-home-4-line"></i></span></div>
+          <p class="mt-1.5 font-display font-extrabold text-2xl text-[#0B235A] leading-tight"><span class="en">14,038</span><span class="bn">১৪,০৩৮</span></p>
+          <p class="mt-1 text-[11px] text-slate-500"><span class="en">Across 15,217 holdings</span><span class="bn">মোট হোল্ডিং ১৫,২১৭টি</span></p>
         </div>
-        <div class="card-surface p-3.5 border-t-2 border-t-saffron-500">
-          <div class="flex items-center justify-between"><span class="text-slate-500 text-xs font-medium"><span class="en">Total tax due</span><span class="bn">মোট কর বকেয়া</span></span><span class="w-8 h-8 rounded-lg bg-saffron-50 text-saffron-600 grid place-items-center text-base"><i class="ri-money-rupee-circle-line"></i></span></div>
-          <p class="mt-1 font-display font-extrabold text-2xl text-ink leading-tight"><span class="en">₹48.6 lakh</span><span class="bn">₹৪৮.৬ লক্ষ</span></p>
-          <p class="text-[11px] text-slate-500"><span class="en">Pending on 5,981 holdings</span><span class="bn">৫,৯৮১টি হোল্ডিংয়ে বাকি</span></p>
+        <div class="card-surface p-4 border-t-[3px] border-t-[#D96A0B]">
+          <div class="flex items-center justify-between"><span class="text-slate-500 text-xs font-semibold uppercase tracking-wide"><span class="en">Pending Tax Due</span><span class="bn">মোট কর বকেয়া</span></span><span class="w-8 h-8 rounded bg-saffron-50 border border-saffron-100 text-saffron-600 grid place-items-center text-base"><i class="ri-money-rupee-circle-line"></i></span></div>
+          <p class="mt-1.5 font-display font-extrabold text-2xl text-[#0B235A] leading-tight"><span class="en">₹48.6 lakh</span><span class="bn">₹৪৮.৬ লক্ষ</span></p>
+          <p class="mt-1 text-[11px] text-slate-500"><span class="en">On 5,981 holdings</span><span class="bn">৫,৯৮১টি হোল্ডিংয়ে বাকি</span></p>
         </div>
-        <div class="card-surface p-3.5 border-t-2 border-t-amber-500">
-          <div class="flex items-center justify-between"><span class="text-slate-500 text-xs font-medium"><span class="en">Pending verification</span><span class="bn">যাচাই বাকি</span></span><span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 grid place-items-center text-base"><i class="ri-user-search-line"></i></span></div>
-          <p class="mt-1 font-display font-extrabold text-2xl text-ink leading-tight"><span class="en">38</span><span class="bn">৩৮</span></p>
-          <p class="text-[11px] text-red-600 font-semibold"><span class="en">9 older than 2 days</span><span class="bn">৯টি ২ দিনের বেশি পুরনো</span></p>
+        <div class="card-surface p-4 border-t-[3px] border-t-red-600">
+          <div class="flex items-center justify-between"><span class="text-slate-500 text-xs font-semibold uppercase tracking-wide"><span class="en">Verification Queue</span><span class="bn">যাচাই বাকি</span></span><span class="w-8 h-8 rounded bg-red-50 border border-red-100 text-red-600 grid place-items-center text-base"><i class="ri-user-search-line"></i></span></div>
+          <p class="mt-1.5 font-display font-extrabold text-2xl text-[#0B235A] leading-tight"><span class="en">38</span><span class="bn">৩৮</span></p>
+          <p class="mt-1 text-[11px] text-red-600 font-semibold"><span class="en">9 pending &gt; 48 hours</span><span class="bn">৯টি ২ দিনের বেশি পুরনো</span></p>
         </div>
       </div>
 
-      <div class="mt-3 grid xl:grid-cols-3 gap-3">
+      <div class="mt-4 grid xl:grid-cols-3 gap-4">
         <!-- collection chart -->
         <div class="xl:col-span-2 card-surface p-4">
-          <div class="flex items-center justify-between"><h3 class="font-display font-bold text-base text-chakra-700"><span class="en">Monthly tax collection (2026-27)</span><span class="bn">মাসিক কর আদায় (২০২৬-২৭)</span></h3><span class="text-xs text-slate-500 bg-slate-100 rounded-md px-2 py-0.5"><span class="en">₹ in lakh</span><span class="bn">লক্ষ টাকায়</span></span></div>
-          <div class="mt-3 h-36 flex items-end gap-2.5 border-b border-slate-100 pb-1">
-            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500">4.2</span><div class="w-full rounded-t-md bg-gradient-to-t from-chakra-200 to-chakra-100" style="height:42%"></div><span class="text-[11px] text-slate-500"><span class="en">Apr</span><span class="bn">এপ্রি</span></span></div>
-            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500">5.1</span><div class="w-full rounded-t-md bg-gradient-to-t from-chakra-200 to-chakra-100" style="height:51%"></div><span class="text-[11px] text-slate-500"><span class="en">May</span><span class="bn">মে</span></span></div>
-            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500">3.6</span><div class="w-full rounded-t-md bg-gradient-to-t from-chakra-200 to-chakra-100" style="height:36%"></div><span class="text-[11px] text-slate-500"><span class="en">Jun</span><span class="bn">জুন</span></span></div>
-            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500">3.9</span><div class="w-full rounded-t-md bg-gradient-to-t from-chakra-200 to-chakra-100" style="height:39%"></div><span class="text-[11px] text-slate-500"><span class="en">Jul</span><span class="bn">জুলা</span></span></div>
-            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500">4.4</span><div class="w-full rounded-t-md bg-gradient-to-t from-chakra-200 to-chakra-100" style="height:44%"></div><span class="text-[11px] text-slate-500"><span class="en">Aug</span><span class="bn">আগ</span></span></div>
-            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500">5.8</span><div class="w-full rounded-t-md bg-gradient-to-t from-chakra-200 to-chakra-100" style="height:58%"></div><span class="text-[11px] text-slate-500"><span class="en">Sep</span><span class="bn">সেপ্টে</span></span></div>
-            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-600 font-semibold">7.3</span><div class="w-full rounded-t-md bg-gradient-to-t from-chakra-500 to-chakra-400" style="height:73%"></div><span class="text-[11px] text-slate-600"><span class="en">Oct</span><span class="bn">অক্টো</span></span></div>
-            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-chakra-700 font-semibold">9.2</span><div class="w-full rounded-t-md bg-gradient-to-t from-chakra-700 to-chakra-500" style="height:92%"></div><span class="text-[11px] text-chakra-700 font-semibold"><span class="en">Nov</span><span class="bn">নভে</span></span></div>
-            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] font-semibold text-saffron-600">4.8</span><div class="w-full rounded-t-md bg-gradient-to-t from-saffron-600 to-saffron-400" style="height:48%"></div><span class="text-[11px] font-semibold text-saffron-600"><span class="en">Dec</span><span class="bn">ডিসে</span></span></div>
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+            <h3 class="font-serif font-bold text-base text-[#0B235A]"><span class="en">Monthly Tax Collection Trend (FY 2026–27)</span><span class="bn">মাসিক কর আদায় (অর্থবছর ২০২৬–২৭)</span></h3>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-100 border border-slate-200 rounded px-2 py-0.5"><span class="en">₹ in Lakhs</span><span class="bn">লক্ষ টাকায়</span></span>
           </div>
-          <p class="mt-2 text-[11px] text-slate-500"><i class="ri-information-line text-chakra-500"></i> <span class="en">Collection rose after app dues reminders started (from October).</span><span class="bn">অ্যাপে বকেয়ার বার্তা চালুর পর (অক্টোবর থেকে) আদায় বেড়েছে।</span></p>
+          <div class="mt-4 h-36 flex items-end gap-2.5 border-b border-slate-200 pb-1 chart-grid">
+            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500 font-medium">4.2</span><div class="w-full rounded-t bg-slate-300" style="height:42%"></div><span class="text-[11px] text-slate-500"><span class="en">Apr</span><span class="bn">এপ্রি</span></span></div>
+            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500 font-medium">5.1</span><div class="w-full rounded-t bg-slate-300" style="height:51%"></div><span class="text-[11px] text-slate-500"><span class="en">May</span><span class="bn">মে</span></span></div>
+            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500 font-medium">3.6</span><div class="w-full rounded-t bg-slate-300" style="height:36%"></div><span class="text-[11px] text-slate-500"><span class="en">Jun</span><span class="bn">জুন</span></span></div>
+            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500 font-medium">3.9</span><div class="w-full rounded-t bg-slate-300" style="height:39%"></div><span class="text-[11px] text-slate-500"><span class="en">Jul</span><span class="bn">জুলা</span></span></div>
+            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500 font-medium">4.4</span><div class="w-full rounded-t bg-slate-300" style="height:44%"></div><span class="text-[11px] text-slate-500"><span class="en">Aug</span><span class="bn">আগ</span></span></div>
+            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-slate-500 font-medium">5.8</span><div class="w-full rounded-t bg-chakra-200" style="height:58%"></div><span class="text-[11px] text-slate-500"><span class="en">Sep</span><span class="bn">সেপ্টে</span></span></div>
+            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-chakra-600 font-bold">7.3</span><div class="w-full rounded-t bg-gradient-to-t from-chakra-600 to-chakra-400" style="height:73%"></div><span class="text-[11px] text-chakra-600 font-semibold"><span class="en">Oct</span><span class="bn">অক্টো</span></span></div>
+            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] text-[#0B235A] font-bold">9.2</span><div class="w-full rounded-t bg-gradient-to-t from-[#0B235A] to-chakra-500" style="height:92%"></div><span class="text-[11px] text-[#0B235A] font-bold"><span class="en">Nov</span><span class="bn">নভে</span></span></div>
+            <div class="flex-1 h-full flex flex-col justify-end items-center gap-1"><span class="text-[11px] font-bold text-saffron-600">4.8</span><div class="w-full rounded-t bg-gradient-to-t from-[#B45309] to-[#F59E0B]" style="height:48%"></div><span class="text-[11px] font-bold text-saffron-600"><span class="en">Dec</span><span class="bn">ডিসে</span></span></div>
+          </div>
+          <p class="mt-2.5 text-[11px] text-slate-500 flex items-center gap-1.5"><i class="ri-information-line text-chakra-500"></i> <span class="en">Collections increased significantly after automated Citizen App due reminders began in October.</span><span class="bn">অ্যাপে বকেয়ার বার্তা চালুর পর (অক্টোবর থেকে) আদায় উল্লেখযোগ্যভাবে বেড়েছে।</span></p>
         </div>
         <!-- Message budget -->
         <div class="card-surface p-4 flex flex-col">
-          <h3 class="font-display font-bold text-base text-chakra-700"><span class="en">Messages this month</span><span class="bn">এই মাসের বার্তা</span></h3>
-          <div class="mt-2.5 space-y-2.5 text-xs">
-            <div><div class="flex justify-between"><span><i class="ri-smartphone-line text-chakra-600"></i> <span class="en">App notification</span><span class="bn">অ্যাপ নোটিফিকেশন</span></span><b>8,920</b></div><div class="mt-1 h-1.5 rounded-full bg-slate-100"><div class="h-1.5 rounded-full bg-chakra-500" style="width:100%"></div></div><p class="text-[11px] text-slate-400 mt-0.5"><span class="en">Free</span><span class="bn">বিনামূল্যে</span></p></div>
-            <div><div class="flex justify-between"><span><i class="ri-message-2-line text-saffron-600"></i> SMS</span><b>3,140 / 5,000</b></div><div class="mt-1 h-1.5 rounded-full bg-slate-100"><div class="h-1.5 rounded-full bg-saffron-500" style="width:63%"></div></div><p class="text-[11px] text-slate-400 mt-0.5"><span class="en">Approx. cost ₹565</span><span class="bn">খরচ আনুমানিক ₹৫৬৫</span></p></div>
-            <div><div class="flex justify-between"><span><i class="ri-whatsapp-line text-green-600"></i> WhatsApp</span><b>1,205 / 2,000</b></div><div class="mt-1 h-1.5 rounded-full bg-slate-100"><div class="h-1.5 rounded-full bg-green-500" style="width:60%"></div></div><p class="text-[11px] text-slate-400 mt-0.5"><span class="en">Approx. cost ₹964</span><span class="bn">খরচ আনুমানিক ₹৯৬৪</span></p></div>
+          <h3 class="font-serif font-bold text-base text-[#0B235A] border-b border-slate-100 pb-2.5"><span class="en">Outreach Usage (Dec 2026)</span><span class="bn">এই মাসের বার্তা ব্যবহার</span></h3>
+          <div class="mt-3 space-y-3 text-xs">
+            <div><div class="flex justify-between"><span><i class="ri-smartphone-line text-[#0B235A]"></i> <span class="en">App Push Alerts</span><span class="bn">অ্যাপ নোটিফিকেশন</span></span><b>8,920</b></div><div class="mt-1 h-1.5 rounded bg-slate-100"><div class="h-1.5 rounded bg-[#0B235A]" style="width:100%"></div></div><p class="text-[11px] text-emerald-700 font-medium mt-0.5"><span class="en">₹0 · Unlimited Official Push</span><span class="bn">বিনামূল্যে</span></p></div>
+            <div><div class="flex justify-between"><span><i class="ri-message-2-line text-saffron-600"></i> SMS Gateway</span><b>3,140 / 5,000</b></div><div class="mt-1 h-1.5 rounded bg-slate-100"><div class="h-1.5 rounded bg-saffron-500" style="width:63%"></div></div><p class="text-[11px] text-slate-400 mt-0.5"><span class="en">Estimated ₹565</span><span class="bn">খরচ আনুমানিক ₹৫৬৫</span></p></div>
+            <div><div class="flex justify-between"><span><i class="ri-whatsapp-line text-emerald-600"></i> WhatsApp API</span><b>1,205 / 2,000</b></div><div class="mt-1 h-1.5 rounded bg-slate-100"><div class="h-1.5 rounded bg-emerald-600" style="width:60%"></div></div><p class="text-[11px] text-slate-400 mt-0.5"><span class="en">Estimated ₹964</span><span class="bn">খরচ আনুমানিক ₹৯৬৪</span></p></div>
           </div>
-          <a href="#messages" class="mt-auto pt-3 inline-flex items-center gap-1 text-chakra-600 hover:text-chakra-700 font-semibold text-xs"><span class="en">Full account</span><span class="bn">বিস্তারিত হিসাব</span> <i class="ri-arrow-right-line"></i></a>
+          <a href="#messages" class="mt-auto pt-3 inline-flex items-center gap-1 text-chakra-600 hover:text-[#0B235A] font-bold text-xs uppercase tracking-wider"><span class="en">Full Communication Log</span><span class="bn">বিস্তারিত হিসাব</span> <i class="ri-arrow-right-line"></i></a>
         </div>
       </div>
 
-      <!-- tasks -->
-      <div class="mt-3 grid md:grid-cols-2 xl:grid-cols-4 gap-3">
-        <a href="#ads" class="card-surface p-3 flex items-center gap-3 hover:shadow-md hover:border-violet-300 transition"><span class="w-9 h-9 shrink-0 rounded-lg bg-violet-50 text-violet-600 grid place-items-center text-lg"><i class="ri-advertisement-line"></i></span><span class="leading-tight"><b class="text-xs"><span class="en">4 advertisements</span><span class="bn">৪টি বিজ্ঞাপন</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Awaiting approval</span><span class="bn">অনুমোদনের অপেক্ষায়</span></span></span></a>
-        <a href="#trade" class="card-surface p-3 flex items-center gap-3 hover:shadow-md hover:border-sky-300 transition"><span class="w-9 h-9 shrink-0 rounded-lg bg-sky-50 text-sky-600 grid place-items-center text-lg"><i class="ri-store-3-line"></i></span><span class="leading-tight"><b class="text-xs"><span class="en">217 trades</span><span class="bn">২১৭টি ট্রেড</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Expire on 31 December</span><span class="bn">৩১ ডিসেম্বরে মেয়াদ শেষ</span></span></span></a>
-        <a href="#camp" class="card-surface p-3 flex items-center gap-3 hover:shadow-md hover:border-saffron-300 transition"><span class="w-9 h-9 shrink-0 rounded-lg bg-saffron-50 text-saffron-600 grid place-items-center text-lg"><i class="ri-calendar-event-line"></i></span><span class="leading-tight"><b class="text-xs"><span class="en">3 camps</span><span class="bn">৩টি ক্যাম্প</span></b><br><span class="text-[11px] text-slate-500"><span class="en">In the next 30 days</span><span class="bn">পরের ৩০ দিনে</span></span></span></a>
-        <a href="#backup" class="card-surface p-3 flex items-center gap-3 hover:shadow-md hover:border-indigreen-300 transition"><span class="w-9 h-9 shrink-0 rounded-lg bg-indigreen-50 text-indigreen-600 grid place-items-center text-lg"><i class="ri-database-2-line"></i></span><span class="leading-tight"><b class="text-xs"><span class="en">Last backup</span><span class="bn">শেষ ব্যাকআপ</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Today 2:00 AM · Successful</span><span class="bn">আজ রাত ২:০০ · সফল</span></span></span></a>
+      <!-- Executive Quick Queues -->
+      <div class="mt-4 grid md:grid-cols-2 xl:grid-cols-4 gap-3">
+        <a href="#ads" class="card-surface p-3.5 flex items-center gap-3 hover:border-chakra-400 transition"><span class="w-9 h-9 shrink-0 rounded bg-chakra-50 border border-chakra-100 text-[#0B235A] grid place-items-center text-lg"><i class="ri-advertisement-line"></i></span><span class="leading-tight"><b class="text-xs text-[#0B235A]"><span class="en">4 Advertisements</span><span class="bn">৪টি বিজ্ঞাপন</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Awaiting GP approval</span><span class="bn">অনুমোদনের অপেক্ষায়</span></span></span></a>
+        <a href="#trade" class="card-surface p-3.5 flex items-center gap-3 hover:border-chakra-400 transition"><span class="w-9 h-9 shrink-0 rounded bg-chakra-50 border border-chakra-100 text-chakra-500 grid place-items-center text-lg"><i class="ri-store-3-line"></i></span><span class="leading-tight"><b class="text-xs text-[#0B235A]"><span class="en">217 Trade Licenses</span><span class="bn">২১৭টি ট্রেড</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Expiring 31 December</span><span class="bn">৩১ ডিসেম্বরে মেয়াদ শেষ</span></span></span></a>
+        <a href="#camp" class="card-surface p-3.5 flex items-center gap-3 hover:border-saffron-400 transition"><span class="w-9 h-9 shrink-0 rounded bg-saffron-50 border border-saffron-100 text-saffron-600 grid place-items-center text-lg"><i class="ri-calendar-event-line"></i></span><span class="leading-tight"><b class="text-xs text-[#0B235A]"><span class="en">3 Scheduled Camps</span><span class="bn">৩টি ক্যাম্প</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Next 30 days schedule</span><span class="bn">পরের ৩০ দিনে</span></span></span></a>
+        <a href="#backup" class="card-surface p-3.5 flex items-center gap-3 hover:border-emerald-400 transition"><span class="w-9 h-9 shrink-0 rounded bg-emerald-50 border border-emerald-100 text-emerald-700 grid place-items-center text-lg"><i class="ri-database-2-line"></i></span><span class="leading-tight"><b class="text-xs text-[#0B235A]"><span class="en">System Backup</span><span class="bn">শেষ ব্যাকআপ</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Today 2:00 AM · Verified</span><span class="bn">আজ রাত ২:০০ · সফল</span></span></span></a>
       </div>
     </section>
 
@@ -244,19 +261,19 @@ tailwind.config = {
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <h2 class="font-display font-extrabold text-red-700 flex items-center gap-2"><i class="ri-alarm-warning-fill"></i> <span class="en">Emergency Requests</span><span class="bn">জরুরি অনুরোধ</span></h2>
         <div role="tablist" aria-label="Emergency status filter" class="flex gap-1.5 text-xs font-semibold">
-          <button type="button" role="tab" aria-selected="true" data-sos-filter="open" class="tab-pill rounded-full bg-white ring-1 ring-slate-200 px-2.5 py-1"><span class="en">Open (<span data-sos-open-count>2</span>)</span><span class="bn">খোলা (<span data-sos-open-count>2</span>)</span></button>
-          <button type="button" role="tab" aria-selected="false" data-sos-filter="today" class="tab-pill rounded-full bg-white ring-1 ring-slate-200 px-2.5 py-1"><span class="en">Today (4)</span><span class="bn">আজ (৪)</span></button>
-          <button type="button" role="tab" aria-selected="false" data-sos-filter="all" class="tab-pill rounded-full bg-white ring-1 ring-slate-200 px-2.5 py-1"><span class="en">All</span><span class="bn">সব</span></button>
+          <button type="button" role="tab" aria-selected="true" data-sos-filter="open" class="tab-pill rounded bg-white border border-slate-200 px-2.5 py-1"><span class="en">Open (<span data-sos-open-count>2</span>)</span><span class="bn">খোলা (<span data-sos-open-count>2</span>)</span></button>
+          <button type="button" role="tab" aria-selected="false" data-sos-filter="today" class="tab-pill rounded bg-white border border-slate-200 px-2.5 py-1"><span class="en">Today (4)</span><span class="bn">আজ (৪)</span></button>
+          <button type="button" role="tab" aria-selected="false" data-sos-filter="all" class="tab-pill rounded bg-white border border-slate-200 px-2.5 py-1"><span class="en">All</span><span class="bn">সব</span></button>
         </div>
       </div>
       <div class="mt-3 card-surface overflow-x-auto">
         <table class="w-full min-w-[820px]">
           <thead class="bg-slate-50/90 text-slate-500 text-left border-b border-slate-100"><tr><th><span class="en">Type</span><span class="bn">ধরন</span></th><th><span class="en">Resident</span><span class="bn">বাসিন্দা</span></th><th><span class="en">Location</span><span class="bn">অবস্থান</span></th><th><span class="en">Time</span><span class="bn">সময়</span></th><th><span class="en">Alert sent to</span><span class="bn">খবর গেছে</span></th><th><span class="en">Status</span><span class="bn">অবস্থা</span></th><th></th></tr></thead>
           <tbody id="sos-tbody" class="divide-y divide-slate-100">
-            <tr data-sos-status="open" data-sos-today="true" class="bg-red-50/50"><td><span class="chip bg-fuchsia-100 text-fuchsia-700"><i class="ri-shield-user-fill"></i> <span class="en">Women safety</span><span class="bn">মহিলা সুরক্ষা</span></span></td><td><b><span class="en">Sumitra Pal</span><span class="bn">সুমিত্রা পাল</span></b><br><span class="text-[11px] text-slate-500">98361 24570</span></td><td><button type="button" data-action="view-location" data-loc="Ruiya, Purbapara (22.6941° N, 88.4122° E)" class="text-chakra-600 hover:underline text-left"><i class="ri-map-pin-2-fill"></i> <span class="en">Ruiya, Purbapara</span><span class="bn">রুইয়া, পূর্বপাড়া</span></button></td><td><span class="en">Today 10:12</span><span class="bn">আজ ১০:১২</span></td><td><span class="en">Family (2), Police</span><span class="bn">পরিবার (২), থানা</span></td><td><span class="chip bg-red-100 text-red-700"><span class="en">Open</span><span class="bn">খোলা</span></span></td><td class="whitespace-nowrap flex gap-1.5"><button type="button" data-action="call-sos" data-name="Sumitra Pal" data-phone="98361 24570" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-2.5 py-1 font-semibold text-xs"><span class="en">Call</span><span class="bn">ফোন করুন</span></button><button type="button" data-action="resolve-sos" class="rounded-lg ring-1 ring-indigreen-300 text-indigreen-700 hover:bg-indigreen-50 px-2 py-1 font-semibold text-xs"><span class="en">Resolve</span><span class="bn">সমাধান</span></button></td></tr>
-            <tr data-sos-status="open" data-sos-today="true" class="bg-red-50/50"><td><span class="chip bg-pink-100 text-pink-700"><i class="ri-women-fill"></i> <span class="en">Pregnant woman</span><span class="bn">গর্ভবতী মহিলা</span></span></td><td><b><span class="en">Puja Halder</span><span class="bn">পূজা হালদার</span></b><br><span class="text-[11px] text-slate-500">79085 31627</span></td><td><button type="button" data-action="view-location" data-loc="Chandipur (22.6889° N, 88.4205° E)" class="text-chakra-600 hover:underline text-left"><i class="ri-map-pin-2-fill"></i> <span class="en">Chandipur</span><span class="bn">চণ্ডীপুর</span></button></td><td><span class="en">Today 09:38</span><span class="bn">আজ ০৯:৩৮</span></td><td><span class="en">Sub-health centre, Ambulance</span><span class="bn">উপস্বাস্থ্যকেন্দ্র, অ্যাম্বুলেন্স</span></td><td><span class="chip bg-amber-100 text-amber-700"><span class="en">Ambulance on the way</span><span class="bn">অ্যাম্বুলেন্স রওনা</span></span></td><td class="whitespace-nowrap flex gap-1.5"><button type="button" data-action="call-sos" data-name="Puja Halder" data-phone="79085 31627" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-2.5 py-1 font-semibold text-xs"><span class="en">Call</span><span class="bn">ফোন করুন</span></button><button type="button" data-action="resolve-sos" class="rounded-lg ring-1 ring-indigreen-300 text-indigreen-700 hover:bg-indigreen-50 px-2 py-1 font-semibold text-xs"><span class="en">Resolve</span><span class="bn">সমাধান</span></button></td></tr>
+            <tr data-sos-status="open" data-sos-today="true" class="bg-red-50/50"><td><span class="chip bg-chakra-50 text-[#0B235A] border border-chakra-200"><i class="ri-shield-user-fill"></i> <span class="en">Women safety</span><span class="bn">মহিলা সুরক্ষা</span></span></td><td><b><span class="en">Sumitra Pal</span><span class="bn">সুমিত্রা পাল</span></b><br><span class="text-[11px] text-slate-500">98361 24570</span></td><td><button type="button" data-action="view-location" data-loc="Ruiya, Purbapara (22.6941° N, 88.4122° E)" class="text-chakra-600 hover:underline text-left"><i class="ri-map-pin-2-fill"></i> <span class="en">Ruiya, Purbapara</span><span class="bn">রুইয়া, পূর্বপাড়া</span></button></td><td><span class="en">Today 10:12</span><span class="bn">আজ ১০:১২</span></td><td><span class="en">Family (2), Police</span><span class="bn">পরিবার (২), থানা</span></td><td><span class="chip bg-red-100 text-red-700"><span class="en">Open</span><span class="bn">খোলা</span></span></td><td class="whitespace-nowrap flex gap-1.5"><button type="button" data-action="call-sos" data-name="Sumitra Pal" data-phone="98361 24570" class="rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white px-2.5 py-1 font-semibold text-xs"><span class="en">Call</span><span class="bn">ফোন করুন</span></button><button type="button" data-action="resolve-sos" class="rounded-lg ring-1 ring-indigreen-300 text-indigreen-700 hover:bg-indigreen-50 px-2 py-1 font-semibold text-xs"><span class="en">Resolve</span><span class="bn">সমাধান</span></button></td></tr>
+            <tr data-sos-status="open" data-sos-today="true" class="bg-red-50/50"><td><span class="chip bg-saffron-50 text-saffron-700 border border-saffron-200"><i class="ri-women-fill"></i> <span class="en">Pregnant woman</span><span class="bn">গর্ভবতী মহিলা</span></span></td><td><b><span class="en">Puja Halder</span><span class="bn">পূজা হালদার</span></b><br><span class="text-[11px] text-slate-500">79085 31627</span></td><td><button type="button" data-action="view-location" data-loc="Chandipur (22.6889° N, 88.4205° E)" class="text-chakra-600 hover:underline text-left"><i class="ri-map-pin-2-fill"></i> <span class="en">Chandipur</span><span class="bn">চণ্ডীপুর</span></button></td><td><span class="en">Today 09:38</span><span class="bn">আজ ০৯:৩৮</span></td><td><span class="en">Sub-health centre, Ambulance</span><span class="bn">উপস্বাস্থ্যকেন্দ্র, অ্যাম্বুলেন্স</span></td><td><span class="chip bg-amber-100 text-amber-700"><span class="en">Ambulance on the way</span><span class="bn">অ্যাম্বুলেন্স রওনা</span></span></td><td class="whitespace-nowrap flex gap-1.5"><button type="button" data-action="call-sos" data-name="Puja Halder" data-phone="79085 31627" class="rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white px-2.5 py-1 font-semibold text-xs"><span class="en">Call</span><span class="bn">ফোন করুন</span></button><button type="button" data-action="resolve-sos" class="rounded-lg ring-1 ring-indigreen-300 text-indigreen-700 hover:bg-indigreen-50 px-2 py-1 font-semibold text-xs"><span class="en">Resolve</span><span class="bn">সমাধান</span></button></td></tr>
             <tr data-sos-status="closed" data-sos-today="true" hidden><td><span class="chip bg-orange-100 text-orange-700"><i class="ri-car-washing-fill"></i> <span class="en">Accident</span><span class="bn">দুর্ঘটনা</span></span></td><td><b><span class="en">Rakesh Mondal</span><span class="bn">রাকেশ মণ্ডল</span></b><br><span class="text-[11px] text-slate-500">90517 42380</span></td><td><i class="ri-map-pin-2-line"></i> <span class="en">Mohanpur More</span><span class="bn">মোহনপুর মোড়</span></td><td><span class="en">Today 07:05</span><span class="bn">আজ ০৭:০৫</span></td><td><span class="en">Ambulance, Police</span><span class="bn">অ্যাম্বুলেন্স, থানা</span></td><td><span class="chip bg-indigreen-100 text-indigreen-700"><span class="en">Resolved</span><span class="bn">সমাধান</span></span></td><td class="text-slate-400">—</td></tr>
-            <tr data-sos-status="closed" data-sos-today="true" hidden><td><span class="chip bg-fuchsia-100 text-fuchsia-700"><i class="ri-shield-user-fill"></i> <span class="en">Women safety</span><span class="bn">মহিলা সুরক্ষা</span></span></td><td><b><span class="en">Anita Das</span><span class="bn">অনিতা দাস</span></b><br><span class="text-[11px] text-slate-500">83481 90264</span></td><td><i class="ri-map-pin-2-line"></i> <span class="en">Narayanpur</span><span class="bn">নারায়ণপুর</span></td><td><span class="en">Today 06:41</span><span class="bn">আজ ০৬:৪১</span></td><td>—</td><td><span class="chip bg-slate-100 text-slate-600"><span class="en">False alarm · Cancelled</span><span class="bn">ভুল সংকেত · বাতিল</span></span></td><td class="text-slate-400">—</td></tr>
+            <tr data-sos-status="closed" data-sos-today="true" hidden><td><span class="chip bg-chakra-50 text-[#0B235A] border border-chakra-200"><i class="ri-shield-user-fill"></i> <span class="en">Women safety</span><span class="bn">মহিলা সুরক্ষা</span></span></td><td><b><span class="en">Anita Das</span><span class="bn">অনিতা দাস</span></b><br><span class="text-[11px] text-slate-500">83481 90264</span></td><td><i class="ri-map-pin-2-line"></i> <span class="en">Narayanpur</span><span class="bn">নারায়ণপুর</span></td><td><span class="en">Today 06:41</span><span class="bn">আজ ০৬:৪১</span></td><td>—</td><td><span class="chip bg-slate-100 text-slate-600"><span class="en">False alarm · Cancelled</span><span class="bn">ভুল সংকেত · বাতিল</span></span></td><td class="text-slate-400">—</td></tr>
           </tbody>
         </table>
       </div>
@@ -264,9 +281,9 @@ tailwind.config = {
       <div class="mt-3 card-surface p-4">
         <div class="flex items-center justify-between gap-2"><h3 class="font-display font-bold"><span class="en">Approved emergency contacts &amp; responsible persons</span><span class="bn">অনুমোদিত জরুরি যোগাযোগপথ ও দায়িত্বপ্রাপ্ত ব্যক্তি</span></h3><button type="button" data-action="add-emergency-contact" class="rounded-lg bg-chakra-50 hover:bg-chakra-100 text-chakra-600 px-2.5 py-1.5 font-semibold text-xs whitespace-nowrap"><i class="ri-add-line"></i> <span class="en">Add</span><span class="bn">যোগ করুন</span></button></div>
         <div id="sos-contacts-grid" class="mt-3 grid md:grid-cols-3 gap-2.5">
-          <div class="rounded-xl ring-1 ring-slate-200/80 bg-slate-50/50 p-3"><p class="flex items-center gap-2 font-semibold text-xs"><i class="ri-police-car-fill text-chakra-600 text-base"></i> <span class="en">Local police station</span><span class="bn">স্থানীয় থানা</span></p><p class="text-xs text-slate-600 mt-1"><span class="en">Duty officer</span><span class="bn">ডিউটি অফিসার</span> · 033 2565 1200</p><p class="text-[11px] text-slate-400"><span class="en">Villages: all (12)</span><span class="bn">গ্রাম: সব (১২টি)</span></p></div>
-          <div class="rounded-xl ring-1 ring-slate-200/80 bg-slate-50/50 p-3"><p class="flex items-center gap-2 font-semibold text-xs"><i class="ri-hospital-fill text-pink-600 text-base"></i> <span class="en">Ruiya Sub-Health Centre</span><span class="bn">রুইয়া উপস্বাস্থ্যকেন্দ্র</span></p><p class="text-xs text-slate-600 mt-1"><span class="en">ANM Mitali Saha</span><span class="bn">ANM মিতালী সাহা</span> · 83481 26607</p><p class="text-[11px] text-slate-400"><span class="en">Villages: Ruiya, Chandipur, Narayanpur</span><span class="bn">গ্রাম: রুইয়া, চণ্ডীপুর, নারায়ণপুর</span></p></div>
-          <div class="rounded-xl ring-1 ring-slate-200/80 bg-slate-50/50 p-3"><p class="flex items-center gap-2 font-semibold text-xs"><i class="ri-truck-fill text-red-600 text-base"></i> <span class="en">Panchayat Ambulance</span><span class="bn">পঞ্চায়েত অ্যাম্বুলেন্স</span></p><p class="text-xs text-slate-600 mt-1"><span class="en">Driver Shyamal Dey</span><span class="bn">চালক শ্যামল দে</span> · 97332 18450</p><p class="text-[11px] text-slate-400"><span class="en">24 hours</span><span class="bn">২৪ ঘণ্টা</span></p></div>
+          <div class="rounded-md border border-slate-200 bg-slate-50/50 p-3"><p class="flex items-center gap-2 font-semibold text-xs"><i class="ri-police-car-fill text-chakra-600 text-base"></i> <span class="en">Local police station</span><span class="bn">স্থানীয় থানা</span></p><p class="text-xs text-slate-600 mt-1"><span class="en">Duty officer</span><span class="bn">ডিউটি অফিসার</span> · 033 2565 1200</p><p class="text-[11px] text-slate-400"><span class="en">Villages: all (12)</span><span class="bn">গ্রাম: সব (১২টি)</span></p></div>
+          <div class="rounded-md border border-slate-200 bg-slate-50/50 p-3"><p class="flex items-center gap-2 font-semibold text-xs"><i class="ri-hospital-fill text-saffron-600 text-base"></i> <span class="en">Ruiya Sub-Health Centre</span><span class="bn">রুইয়া উপস্বাস্থ্যকেন্দ্র</span></p><p class="text-xs text-slate-600 mt-1"><span class="en">ANM Mitali Saha</span><span class="bn">ANM মিতালী সাহা</span> · 83481 26607</p><p class="text-[11px] text-slate-400"><span class="en">Villages: Ruiya, Chandipur, Narayanpur</span><span class="bn">গ্রাম: রুইয়া, চণ্ডীপুর, নারায়ণপুর</span></p></div>
+          <div class="rounded-md border border-slate-200 bg-slate-50/50 p-3"><p class="flex items-center gap-2 font-semibold text-xs"><i class="ri-truck-fill text-red-600 text-base"></i> <span class="en">Panchayat Ambulance</span><span class="bn">পঞ্চায়েত অ্যাম্বুলেন্স</span></p><p class="text-xs text-slate-600 mt-1"><span class="en">Driver Shyamal Dey</span><span class="bn">চালক শ্যামল দে</span> · 97332 18450</p><p class="text-[11px] text-slate-400"><span class="en">24 hours</span><span class="bn">২৪ ঘণ্টা</span></p></div>
         </div>
         <p class="mt-2.5 text-[11px] text-slate-500"><i class="ri-test-tube-line"></i> <span class="en">Test number: 98300 00417 — all three request types will be sent here and shown before launch.</span><span class="bn">পরীক্ষামূলক নম্বর: 98300 00417 — চালুর আগে তিন ধরনের অনুরোধ এই নম্বরে পাঠিয়ে দেখানো হবে।</span></p>
       </div>
@@ -275,11 +292,11 @@ tailwind.config = {
     <!-- ================= VERIFY ================= -->
     <section id="verify" class="panel" hidden>
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-user-follow-line"></i> <span class="en">Resident Verification</span><span class="bn">বাসিন্দা যাচাই</span></h2>
+        <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-user-follow-line"></i> <span class="en">Resident Verification</span><span class="bn">বাসিন্দা যাচাই</span></h2>
         <div role="tablist" aria-label="Verification status filter" class="flex gap-1.5 text-xs font-semibold">
-          <button type="button" role="tab" aria-selected="true" data-verify-filter="pending" class="tab-pill rounded-full bg-white ring-1 ring-slate-200 px-2.5 py-1"><span class="en">Pending (<span data-verify-pending-count>38</span>)</span><span class="bn">বাকি (<span data-verify-pending-count>38</span>)</span></button>
-          <button type="button" role="tab" aria-selected="false" data-verify-filter="approved" class="tab-pill rounded-full bg-white ring-1 ring-slate-200 px-2.5 py-1"><span class="en">Approved (<span data-verify-approved-count>6,412</span>)</span><span class="bn">অনুমোদিত (<span data-verify-approved-count>6,412</span>)</span></button>
-          <button type="button" role="tab" aria-selected="false" data-verify-filter="rejected" class="tab-pill rounded-full bg-white ring-1 ring-slate-200 px-2.5 py-1"><span class="en">Rejected (<span data-verify-rejected-count>57</span>)</span><span class="bn">বাতিল (<span data-verify-rejected-count>57</span>)</span></button>
+          <button type="button" role="tab" aria-selected="true" data-verify-filter="pending" class="tab-pill rounded bg-white border border-slate-200 px-2.5 py-1"><span class="en">Pending (<span data-verify-pending-count>38</span>)</span><span class="bn">বাকি (<span data-verify-pending-count>38</span>)</span></button>
+          <button type="button" role="tab" aria-selected="false" data-verify-filter="approved" class="tab-pill rounded bg-white border border-slate-200 px-2.5 py-1"><span class="en">Approved (<span data-verify-approved-count>6,412</span>)</span><span class="bn">অনুমোদিত (<span data-verify-approved-count>6,412</span>)</span></button>
+          <button type="button" role="tab" aria-selected="false" data-verify-filter="rejected" class="tab-pill rounded bg-white border border-slate-200 px-2.5 py-1"><span class="en">Rejected (<span data-verify-rejected-count>57</span>)</span><span class="bn">বাতিল (<span data-verify-rejected-count>57</span>)</span></button>
         </div>
       </div>
       <div class="mt-3 card-surface p-2.5 flex flex-wrap gap-2 items-center">
@@ -335,7 +352,7 @@ tailwind.config = {
           </div>
         </article>
         <article data-verify-status="pending" data-resident="Riya Pal" data-village="Ruiya" data-type="Family member" class="card-surface p-3.5 flex flex-col">
-          <div class="flex items-center gap-2.5"><span class="w-9 h-9 shrink-0 rounded-full bg-pink-100 text-pink-700 grid place-items-center font-bold text-xs"><span class="en">RP</span><span class="bn">রি</span></span><div class="min-w-0"><b class="text-xs"><span class="en">Riya Pal</span><span class="bn">রিয়া পাল</span></b><p class="text-[11px] text-slate-500">90073 51846 · <span class="en">Ruiya</span><span class="bn">রুইয়া</span></p></div><span class="ml-auto chip bg-pink-100 text-pink-700"><span class="en">Family member</span><span class="bn">পরিবারের সদস্য</span></span></div>
+          <div class="flex items-center gap-2.5"><span class="w-9 h-9 shrink-0 rounded-full bg-saffron-50 text-saffron-700 border border-saffron-200 grid place-items-center font-bold text-xs"><span class="en">RP</span><span class="bn">রি</span></span><div class="min-w-0"><b class="text-xs"><span class="en">Riya Pal</span><span class="bn">রিয়া পাল</span></b><p class="text-[11px] text-slate-500">90073 51846 · <span class="en">Ruiya</span><span class="bn">রুইয়া</span></p></div><span class="ml-auto chip bg-saffron-50 text-saffron-700 border border-saffron-200"><span class="en">Family member</span><span class="bn">পরিবারের সদস্য</span></span></div>
           <ul class="mt-2.5 space-y-1 text-xs border-t border-slate-100 pt-2.5">
             <li class="flex justify-between"><span class="text-slate-500"><span class="en">Application · Date</span><span class="bn">আবেদন · তারিখ</span></span><span class="font-medium">APP-2036 · Yesterday</span></li>
             <li class="flex justify-between"><span class="text-slate-500"><span class="en">Head of family</span><span class="bn">পরিবারের প্রধান</span></span><b><span class="en">Sumitra Pal</span><span class="bn">সুমিত্রা পাল</span></b></li>
@@ -376,11 +393,11 @@ tailwind.config = {
 
     <!-- ================= HOLDING TAX ================= -->
     <section id="tax" class="panel" hidden>
-      <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-home-office-line"></i> <span class="en">Holding Tax Dues</span><span class="bn">হোল্ডিং কর বকেয়া</span></h2>
+      <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-home-office-line"></i> <span class="en">Holding Tax Dues</span><span class="bn">হোল্ডিং কর বকেয়া</span></h2>
       <div class="mt-3 grid xl:grid-cols-3 gap-3">
         <div class="card-surface p-4">
           <h3 class="font-display font-bold"><span class="en">Upload list</span><span class="bn">তালিকা আপলোড</span></h3>
-          <button type="button" data-action="upload-file" data-accept=".csv,.xlsx,.xls" data-label="Holding tax Excel / CSV" class="mt-2.5 w-full rounded-xl border-2 border-dashed border-chakra-200 bg-chakra-50/40 hover:bg-chakra-50 p-4 text-center cursor-pointer transition">
+          <button type="button" data-action="upload-file" data-accept=".csv,.xlsx,.xls" data-label="Holding tax Excel / CSV" class="mt-2.5 w-full rounded-md border-2 border-dashed border-chakra-200 bg-chakra-50/40 hover:bg-chakra-50 p-4 text-center cursor-pointer transition">
             <i class="ri-file-excel-2-line text-4xl text-indigreen-600"></i>
             <p class="mt-1.5 text-xs font-semibold"><span class="en">Click or drag an Excel / CSV file here</span><span class="bn">Excel / CSV ফাইল এখানে নির্বাচন করুন</span></p>
             <p class="text-[11px] text-slate-500"><span class="en">or</span><span class="bn">অথবা</span> <span class="text-chakra-600 font-semibold"><span class="en">choose a file</span><span class="bn">ফাইল বেছে নিন</span></span></p>
@@ -434,8 +451,8 @@ tailwind.config = {
     <!-- ================= TRADE ================= -->
     <section id="trade" class="panel" hidden>
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-store-3-line"></i> <span class="en">Trade Registration Renewal</span><span class="bn">ট্রেড রেজিস্ট্রেশন নবীকরণ</span></h2>
-        <button type="button" data-action="upload-file" data-accept=".csv,.xlsx,.xls" data-label="Trade register Excel / CSV" class="rounded-lg bg-white hover:bg-slate-50 ring-1 ring-slate-200 px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-upload-2-line"></i> <span class="en">Upload trade list</span><span class="bn">ট্রেড তালিকা আপলোড</span></button>
+        <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-store-3-line"></i> <span class="en">Trade Registration Renewal</span><span class="bn">ট্রেড রেজিস্ট্রেশন নবীকরণ</span></h2>
+        <button type="button" data-action="upload-file" data-accept=".csv,.xlsx,.xls" data-label="Trade register Excel / CSV" class="rounded-lg bg-white hover:bg-slate-50 border border-slate-200 px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-upload-2-line"></i> <span class="en">Upload trade list</span><span class="bn">ট্রেড তালিকা আপলোড</span></button>
       </div>
       <div class="mt-3 card-surface overflow-x-auto">
         <table class="w-full min-w-[740px]">
@@ -449,13 +466,13 @@ tailwind.config = {
       </div>
       <div class="mt-3 flex flex-wrap gap-2 text-xs">
         <a href="#messages" data-select-msg="trade" class="rounded-lg bg-sky-600 hover:bg-sky-700 text-white px-3 py-1.5 font-semibold shadow-sm"><i class="ri-send-plane-fill"></i> <span class="en">Remind all 217 pending</span><span class="bn">বাকি ২১৭ জনকে রিমাইন্ডার</span></a>
-        <span class="rounded-lg bg-white ring-1 ring-slate-200 px-3 py-1.5 text-slate-600"><i class="ri-information-line"></i> <span class="en">Data source: Panchayat trade register (Excel)</span><span class="bn">তথ্যের উৎস: পঞ্চায়েতের ট্রেড রেজিস্টার (Excel)</span></span>
+        <span class="rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-slate-600"><i class="ri-information-line"></i> <span class="en">Data source: Panchayat trade register (Excel)</span><span class="bn">তথ্যের উৎস: পঞ্চায়েতের ট্রেড রেজিস্টার (Excel)</span></span>
       </div>
     </section>
 
     <!-- ================= CAMP ================= -->
     <section id="camp" class="panel" hidden>
-      <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-calendar-event-line"></i> <span class="en">Camps</span><span class="bn">ক্যাম্প</span></h2>
+      <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-calendar-event-line"></i> <span class="en">Camps</span><span class="bn">ক্যাম্প</span></h2>
       <div class="mt-3 grid xl:grid-cols-2 gap-3">
         <form id="camp-form" class="card-surface p-4 space-y-2.5">
           <h3 class="font-display font-bold"><span class="en">New camp</span><span class="bn">নতুন ক্যাম্প</span></h3>
@@ -466,7 +483,7 @@ tailwind.config = {
           </div>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Venue</span><span class="bn">জায়গা</span></span><input id="camp-venue" class="field mt-1 en" value="Panchayat office ground, Bilkanda"><input class="field mt-1 bn" value="পঞ্চায়েত অফিস প্রাঙ্গণ, বিলকান্দা"></label>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Documents to bring</span><span class="bn">সঙ্গে কী কী আনতে হবে</span></span><textarea class="field mt-1 en" rows="2">Voter card, first page of bank passbook, 2 passport-size photos</textarea><textarea class="field mt-1 bn" rows="2">ভোটার কার্ড, ব্যাংক পাসবইয়ের প্রথম পাতা, ২ কপি পাসপোর্ট ছবি</textarea></label>
-          <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Related link</span><span class="bn">প্রাসঙ্গিক লিংক</span></span><input class="field mt-1" value="https://bilkanda2gp.gov.in/notice/duare-sarkar-dec26"></label>
+          <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Related link</span><span class="bn">প্রাসঙ্গিক লিংক</span></span><input class="field mt-1" value="../website/news.html"></label>
           <div><span class="text-xs font-semibold text-slate-600"><span class="en">Who to inform</span><span class="bn">কাদের জানানো হবে</span></span>
             <div id="camp-audience" class="mt-1.5 flex flex-wrap gap-1.5 text-xs">
               <label class="chip cursor-pointer bg-chakra-600 text-white !py-1 !px-2.5"><input type="checkbox" checked class="mr-1"><span class="en">All residents</span><span class="bn">সব বাসিন্দা</span></label>
@@ -475,14 +492,14 @@ tailwind.config = {
               <label class="chip cursor-pointer bg-slate-100 !py-1 !px-2.5"><input type="checkbox" class="mr-1"><span class="en">Selected villages</span><span class="bn">নির্দিষ্ট গ্রাম</span></label>
             </div>
           </div>
-          <div class="flex flex-wrap gap-2 pt-1"><button type="button" data-action="save-camp" data-mode="publish" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-3.5 py-2 font-semibold text-xs shadow-sm"><i class="ri-save-line"></i> <span class="en">Save &amp; publish on website</span><span class="bn">সংরক্ষণ ও ওয়েবসাইটে প্রকাশ</span></button><button type="button" data-action="save-camp" data-mode="message" class="rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white px-3.5 py-2 font-semibold text-xs shadow-sm"><i class="ri-send-plane-fill"></i> <span class="en">Send message</span><span class="bn">বার্তা পাঠান</span></button></div>
+          <div class="flex flex-wrap gap-2 pt-1"><button type="button" data-action="save-camp" data-mode="publish" class="rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white px-3.5 py-2 font-semibold text-xs shadow-sm"><i class="ri-save-line"></i> <span class="en">Save &amp; publish on website</span><span class="bn">সংরক্ষণ ও ওয়েবসাইটে প্রকাশ</span></button><button type="button" data-action="save-camp" data-mode="message" class="rounded-lg bg-saffron-500 hover:bg-saffron-600 text-white px-3.5 py-2 font-semibold text-xs shadow-sm"><i class="ri-send-plane-fill"></i> <span class="en">Send message</span><span class="bn">বার্তা পাঠান</span></button></div>
         </form>
         <div class="card-surface p-4">
           <h3 class="font-display font-bold"><span class="en">Upcoming camps</span><span class="bn">আগামী ক্যাম্প</span></h3>
           <ul id="camp-list" class="mt-2.5 space-y-2">
-            <li class="flex gap-2.5 rounded-xl ring-1 ring-slate-200/80 bg-slate-50/40 p-2.5"><span class="w-12 shrink-0 rounded-lg bg-gradient-to-b from-saffron-500 to-saffron-600 text-white text-center py-1"><b class="block text-lg leading-none">20</b><span class="text-[11px]"><span class="en">Dec</span><span class="bn">ডিসে</span></span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Duare Sarkar Camp</span><span class="bn">দুয়ারে সরকার ক্যাম্প</span></b><p class="text-[11px] text-slate-500"><span class="en">Panchayat office · Everyone · Sent to 6,412</span><span class="bn">পঞ্চায়েত অফিস · সবাইকে · ৬,৪১২ জনকে পাঠানো হয়েছে</span></p></div><span class="chip bg-indigreen-100 text-indigreen-700 self-start"><span class="en">Published</span><span class="bn">প্রকাশিত</span></span></li>
-            <li class="flex gap-2.5 rounded-xl ring-1 ring-slate-200/80 bg-slate-50/40 p-2.5"><span class="w-12 shrink-0 rounded-lg bg-gradient-to-b from-indigreen-500 to-indigreen-700 text-white text-center py-1"><b class="block text-lg leading-none">27</b><span class="text-[11px]"><span class="en">Dec</span><span class="bn">ডিসে</span></span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Mother &amp; Child Health Camp</span><span class="bn">মা ও শিশু স্বাস্থ্য শিবির</span></b><p class="text-[11px] text-slate-500"><span class="en">Ruiya Sub-Health Centre · Pregnant women &amp; mothers · 412</span><span class="bn">রুইয়া উপস্বাস্থ্যকেন্দ্র · গর্ভবতী মহিলা ও মায়েরা · ৪১২ জন</span></p></div><span class="chip bg-indigreen-100 text-indigreen-700 self-start"><span class="en">Published</span><span class="bn">প্রকাশিত</span></span></li>
-            <li class="flex gap-2.5 rounded-xl ring-1 ring-slate-200/80 bg-slate-50/40 p-2.5"><span class="w-12 shrink-0 rounded-lg bg-gradient-to-b from-chakra-500 to-chakra-700 text-white text-center py-1"><b class="block text-lg leading-none">08</b><span class="text-[11px]"><span class="en">Jan</span><span class="bn">জানু</span></span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Tax Collection &amp; Trade Renewal Camp</span><span class="bn">কর আদায় ও ট্রেড নবীকরণ শিবির</span></b><p class="text-[11px] text-slate-500"><span class="en">Community Hall, Mohanpur · Dues &amp; trade pending</span><span class="bn">কমিউনিটি হল, মোহনপুর · বকেয়া ও ট্রেড বাকি</span></p></div><span class="chip bg-slate-100 text-slate-600 self-start"><span class="en">Draft</span><span class="bn">খসড়া</span></span></li>
+            <li class="flex gap-2.5 rounded-md border border-slate-200 bg-slate-50/40 p-2.5"><span class="w-12 shrink-0 rounded-lg bg-gradient-to-b from-saffron-500 to-saffron-600 text-white text-center py-1"><b class="block text-lg leading-none">20</b><span class="text-[11px]"><span class="en">Dec</span><span class="bn">ডিসে</span></span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Duare Sarkar Camp</span><span class="bn">দুয়ারে সরকার ক্যাম্প</span></b><p class="text-[11px] text-slate-500"><span class="en">Panchayat office · Everyone · Sent to 6,412</span><span class="bn">পঞ্চায়েত অফিস · সবাইকে · ৬,৪১২ জনকে পাঠানো হয়েছে</span></p></div><span class="chip bg-indigreen-100 text-indigreen-700 self-start"><span class="en">Published</span><span class="bn">প্রকাশিত</span></span></li>
+            <li class="flex gap-2.5 rounded-md border border-slate-200 bg-slate-50/40 p-2.5"><span class="w-12 shrink-0 rounded-lg bg-gradient-to-b from-indigreen-500 to-indigreen-700 text-white text-center py-1"><b class="block text-lg leading-none">27</b><span class="text-[11px]"><span class="en">Dec</span><span class="bn">ডিসে</span></span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Mother &amp; Child Health Camp</span><span class="bn">মা ও শিশু স্বাস্থ্য শিবির</span></b><p class="text-[11px] text-slate-500"><span class="en">Ruiya Sub-Health Centre · Pregnant women &amp; mothers · 412</span><span class="bn">রুইয়া উপস্বাস্থ্যকেন্দ্র · গর্ভবতী মহিলা ও মায়েরা · ৪১২ জন</span></p></div><span class="chip bg-indigreen-100 text-indigreen-700 self-start"><span class="en">Published</span><span class="bn">প্রকাশিত</span></span></li>
+            <li class="flex gap-2.5 rounded-md border border-slate-200 bg-slate-50/40 p-2.5"><span class="w-12 shrink-0 rounded-lg bg-gradient-to-b from-chakra-500 to-chakra-700 text-white text-center py-1"><b class="block text-lg leading-none">08</b><span class="text-[11px]"><span class="en">Jan</span><span class="bn">জানু</span></span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Tax Collection &amp; Trade Renewal Camp</span><span class="bn">কর আদায় ও ট্রেড নবীকরণ শিবির</span></b><p class="text-[11px] text-slate-500"><span class="en">Community Hall, Mohanpur · Dues &amp; trade pending</span><span class="bn">কমিউনিটি হল, মোহনপুর · বকেয়া ও ট্রেড বাকি</span></p></div><span class="chip bg-slate-100 text-slate-600 self-start"><span class="en">Draft</span><span class="bn">খসড়া</span></span></li>
           </ul>
         </div>
       </div>
@@ -490,21 +507,21 @@ tailwind.config = {
 
     <!-- ================= MESSAGES ================= -->
     <section id="messages" class="panel" hidden>
-      <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-send-plane-line"></i> <span class="en">Message Centre</span><span class="bn">বার্তা কেন্দ্র</span></h2>
+      <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-send-plane-line"></i> <span class="en">Message Centre</span><span class="bn">বার্তা কেন্দ্র</span></h2>
       <div class="mt-3 grid xl:grid-cols-3 gap-3">
         <div class="xl:col-span-2 card-surface p-4 space-y-3">
           <div>
             <p class="text-xs font-semibold text-slate-600"><span class="en">1. Message type</span><span class="bn">১. কী ধরনের বার্তা</span></p>
             <div role="tablist" aria-label="Message type" class="mt-1.5 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs font-semibold">
-              <button type="button" role="tab" aria-selected="true" data-msg-type="tax" class="msg-type-tab rounded-lg ring-1 ring-slate-200 p-2.5 text-center"><i class="ri-home-office-line text-lg block text-saffron-600"></i><span class="en">Tax dues</span><span class="bn">কর বকেয়া</span></button>
-              <button type="button" role="tab" aria-selected="false" data-msg-type="trade" class="msg-type-tab rounded-lg ring-1 ring-slate-200 p-2.5 text-center"><i class="ri-store-3-line text-lg block text-sky-600"></i><span class="en">Trade renewal</span><span class="bn">ট্রেড নবীকরণ</span></button>
-              <button type="button" role="tab" aria-selected="false" data-msg-type="camp" class="msg-type-tab rounded-lg ring-1 ring-slate-200 p-2.5 text-center"><i class="ri-calendar-event-line text-lg block text-indigreen-600"></i><span class="en">Camp</span><span class="bn">ক্যাম্প</span></button>
-              <button type="button" role="tab" aria-selected="false" data-msg-type="notice" class="msg-type-tab rounded-lg ring-1 ring-slate-200 p-2.5 text-center"><i class="ri-megaphone-line text-lg block text-chakra-600"></i><span class="en">General notice</span><span class="bn">সাধারণ নোটিশ</span></button>
+              <button type="button" role="tab" aria-selected="true" data-msg-type="tax" class="msg-type-tab rounded-lg border border-slate-200 p-2.5 text-center"><i class="ri-home-office-line text-lg block text-saffron-600"></i><span class="en">Tax dues</span><span class="bn">কর বকেয়া</span></button>
+              <button type="button" role="tab" aria-selected="false" data-msg-type="trade" class="msg-type-tab rounded-lg border border-slate-200 p-2.5 text-center"><i class="ri-store-3-line text-lg block text-sky-600"></i><span class="en">Trade renewal</span><span class="bn">ট্রেড নবীকরণ</span></button>
+              <button type="button" role="tab" aria-selected="false" data-msg-type="camp" class="msg-type-tab rounded-lg border border-slate-200 p-2.5 text-center"><i class="ri-calendar-event-line text-lg block text-indigreen-600"></i><span class="en">Camp</span><span class="bn">ক্যাম্প</span></button>
+              <button type="button" role="tab" aria-selected="false" data-msg-type="notice" class="msg-type-tab rounded-lg border border-slate-200 p-2.5 text-center"><i class="ri-megaphone-line text-lg block text-chakra-600"></i><span class="en">General notice</span><span class="bn">সাধারণ নোটিশ</span></button>
             </div>
           </div>
           <div>
             <p class="text-xs font-semibold text-slate-600"><span class="en">2. Message text</span><span class="bn">২. বার্তার লেখা</span></p>
-            <div id="msg-preview-box" class="mt-1.5 rounded-lg bg-slate-50 ring-1 ring-slate-200 p-3 text-xs leading-relaxed"><span class="en">Tax of ₹<span class="chip bg-chakra-100 text-chakra-700">[amount]</span> for the year <span class="chip bg-chakra-100 text-chakra-700">[financial year]</span> is due on your holding. Please pay by <span class="chip bg-chakra-100 text-chakra-700">[date]</span>. If already paid, please ignore this message.</span><span class="bn">আপনার হোল্ডিংয়ের <span class="chip bg-chakra-100 text-chakra-700">[অর্থবছর]</span> সালের কর বাবদ ₹<span class="chip bg-chakra-100 text-chakra-700">[পরিমাণ]</span> বকেয়া রয়েছে। অনুগ্রহ করে <span class="chip bg-chakra-100 text-chakra-700">[তারিখ]</span>-এর মধ্যে জমা দিন। ইতিমধ্যে পরিশোধ করে থাকলে এই বার্তাটি উপেক্ষা করুন।</span></div>
+            <div id="msg-preview-box" class="mt-1.5 rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs leading-relaxed"><span class="en">Tax of ₹<span class="chip bg-chakra-100 text-[#0B235A]">[amount]</span> for the year <span class="chip bg-chakra-100 text-[#0B235A]">[financial year]</span> is due on your holding. Please pay by <span class="chip bg-chakra-100 text-[#0B235A]">[date]</span>. If already paid, please ignore this message.</span><span class="bn">আপনার হোল্ডিংয়ের <span class="chip bg-chakra-100 text-[#0B235A]">[অর্থবছর]</span> সালের কর বাবদ ₹<span class="chip bg-chakra-100 text-[#0B235A]">[পরিমাণ]</span> বকেয়া রয়েছে। অনুগ্রহ করে <span class="chip bg-chakra-100 text-[#0B235A]">[তারিখ]</span>-এর মধ্যে জমা দিন। ইতিমধ্যে পরিশোধ করে থাকলে এই বার্তাটি উপেক্ষা করুন।</span></div>
             <p class="mt-1 text-[11px] text-slate-500"><i class="ri-translate-2"></i> <span class="en">Each resident gets the message in the language chosen in their app.</span><span class="bn">প্রত্যেক বাসিন্দা অ্যাপে যে ভাষা বেছেছেন, সেই ভাষায় বার্তা পাবেন।</span></p>
           </div>
           <div>
@@ -512,7 +529,7 @@ tailwind.config = {
             <div id="msg-channels" class="mt-1.5 grid md:grid-cols-3 gap-2 text-xs">
               <label class="cursor-pointer rounded-lg ring-2 ring-chakra-500 bg-chakra-50 p-2.5 flex gap-2"><input type="checkbox" data-ch="app" data-count="2810" data-rate="0" checked><span><b><span class="en">App notification</span><span class="bn">অ্যাপ নোটিফিকেশন</span></b><br><span class="text-[11px] text-slate-500"><span class="en">2,810 people · Free</span><span class="bn">২,৮১০ জন · বিনামূল্যে</span></span></span></label>
               <label class="cursor-pointer rounded-lg ring-2 ring-saffron-500 bg-saffron-50 p-2.5 flex gap-2"><input type="checkbox" data-ch="sms" data-count="3148" data-rate="0.18" checked><span><b>SMS</b><br><span class="text-[11px] text-slate-500"><span class="en">Without app · 3,148 people</span><span class="bn">যাঁদের অ্যাপ নেই · ৩,১৪৮ জন</span></span></span></label>
-              <label class="cursor-pointer rounded-lg ring-1 ring-slate-200 p-2.5 flex gap-2"><input type="checkbox" data-ch="wa" data-count="1200" data-rate="0.80"><span><b>WhatsApp</b><br><span class="text-[11px] text-slate-500"><span class="en">Client decision pending</span><span class="bn">ক্লায়েন্টের সিদ্ধান্ত বাকি</span></span></span></label>
+              <label class="cursor-pointer rounded-lg border border-slate-200 p-2.5 flex gap-2"><input type="checkbox" data-ch="wa" data-count="1200" data-rate="0.80"><span><b>WhatsApp</b><br><span class="text-[11px] text-slate-500"><span class="en">Client decision pending</span><span class="bn">ক্লায়েন্টের সিদ্ধান্ত বাকি</span></span></span></label>
             </div>
           </div>
           <div class="rounded-lg bg-saffron-50 ring-1 ring-saffron-200 p-3 flex flex-wrap items-center gap-4">
@@ -536,21 +553,21 @@ tailwind.config = {
 
     <!-- ================= NOTICES & NEWS ================= -->
     <section id="notices" class="panel" hidden>
-      <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-article-line"></i> <span class="en">Notices &amp; News</span><span class="bn">নোটিশ ও খবর</span></h2>
+      <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-article-line"></i> <span class="en">Notices &amp; News</span><span class="bn">নোটিশ ও খবর</span></h2>
       <div class="mt-3 grid xl:grid-cols-5 gap-3">
         <form id="notice-form" class="xl:col-span-2 card-surface p-4 space-y-2.5">
           <div role="tablist" aria-label="Post type" class="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold">
             <button type="button" role="tab" aria-selected="true" data-post-type="Notice" class="flex-1 text-center rounded-md bg-white shadow-sm py-1"><span class="en">Notice</span><span class="bn">নোটিশ</span></button>
             <button type="button" role="tab" aria-selected="false" data-post-type="News" class="flex-1 text-center rounded-md py-1 text-slate-500"><span class="en">News</span><span class="bn">খবর</span></button>
           </div>
-          <div class="rounded-lg bg-chakra-50 px-2.5 py-1.5 text-[11px] text-chakra-700"><i class="ri-translate-2"></i> <span class="en">Write in both languages — the website shows the one the visitor selects.</span><span class="bn">দুই ভাষাতেই লিখুন — দর্শক যে ভাষা বাছবেন ওয়েবসাইটে সেটি দেখাবে।</span></div>
+          <div class="rounded-lg bg-chakra-50 px-2.5 py-1.5 text-[11px] text-[#0B235A]"><i class="ri-translate-2"></i> <span class="en">Write in both languages — the website shows the one the visitor selects.</span><span class="bn">দুই ভাষাতেই লিখুন — দর্শক যে ভাষা বাছবেন ওয়েবসাইটে সেটি দেখাবে।</span></div>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Title (English)</span><span class="bn">শিরোনাম (English)</span></span><input id="notice-title-en" class="field mt-1" value="Special Gram Sabha — 28 December 2026"></label>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Title (Bengali)</span><span class="bn">শিরোনাম (বাংলা)</span></span><input id="notice-title-bn" class="field mt-1" value="বিশেষ গ্রামসভা — ২৮ ডিসেম্বর ২০২৬"></label>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Details</span><span class="bn">বিস্তারিত</span></span><textarea class="field mt-1 en" rows="2">A special Gram Sabha on the annual plan will be held at 12 noon at the Panchayat office ground. All residents are requested to attend.</textarea><textarea class="field mt-1 bn" rows="2">দুপুর ১২টায় পঞ্চায়েত অফিস প্রাঙ্গণে বার্ষিক পরিকল্পনা নিয়ে বিশেষ গ্রামসভা হবে। সকল বাসিন্দাকে উপস্থিত থাকার অনুরোধ।</textarea></label>
           <button type="button" data-action="upload-file" data-accept=".pdf,image/*" data-label="Notice PDF or image" class="w-full rounded-lg border-2 border-dashed border-slate-300 hover:bg-slate-50 p-2.5 text-center text-xs text-slate-500 cursor-pointer"><i class="ri-file-pdf-2-line text-lg text-red-500 align-middle mr-1"></i><span class="en">Add PDF or image</span><span class="bn">PDF বা ছবি যোগ করুন</span></button>
           <label class="flex items-center gap-2 text-xs"><input type="checkbox" checked> <span class="en">Show in website scrolling ticker</span><span class="bn">ওয়েবসাইটের চলমান পট্টিতে দেখাবে</span></label>
           <label class="flex items-center gap-2 text-xs"><input type="checkbox" checked> <span class="en">Send as app message</span><span class="bn">অ্যাপে বার্তা পাঠাবে</span></label>
-          <button type="button" data-action="submit-notice" class="w-full rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white py-2 font-semibold text-xs shadow-sm"><i class="ri-send-plane-line"></i> <span class="en">Send for approval</span><span class="bn">অনুমোদনের জন্য পাঠান</span></button>
+          <button type="button" data-action="submit-notice" class="w-full rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white py-2 font-semibold text-xs shadow-sm"><i class="ri-send-plane-line"></i> <span class="en">Send for approval</span><span class="bn">অনুমোদনের জন্য পাঠান</span></button>
         </form>
         <div class="xl:col-span-3 card-surface overflow-x-auto">
           <table class="w-full min-w-[540px]">
@@ -570,8 +587,8 @@ tailwind.config = {
     <!-- ================= GALLERY ================= -->
     <section id="gallery" class="panel" hidden>
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-gallery-line"></i> <span class="en">Photo Gallery</span><span class="bn">ছবির গ্যালারি</span></h2>
-        <button type="button" data-action="upload-file" data-accept="image/*" data-label="Gallery photos" data-target="gallery" data-multiple="true" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-image-add-line"></i> <span class="en">Upload photos</span><span class="bn">ছবি আপলোড</span></button>
+        <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-gallery-line"></i> <span class="en">Photo Gallery</span><span class="bn">ছবির গ্যালারি</span></h2>
+        <button type="button" data-action="upload-file" data-accept="image/*" data-label="Gallery photos" data-target="gallery" data-multiple="true" class="rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-image-add-line"></i> <span class="en">Upload photos</span><span class="bn">ছবি আপলোড</span></button>
       </div>
       <div class="mt-3 grid sm:grid-cols-3 gap-3">
         <button type="button" data-action="open-album" data-album="Gram Sabha (24 photos)" data-album-id="gram-sabha" class="group text-left card-surface hover:shadow-md hover:border-chakra-300 overflow-hidden transition">
@@ -606,28 +623,28 @@ tailwind.config = {
           <span class="text-[11px] text-slate-500"><span class="en"><b id="gallery-photo-count">4</b> shown · Click any photo to preview</span><span class="bn"><b id="gallery-photo-count-bn">৪</b>টি দেখানো হচ্ছে · বড় করে দেখতে ক্লিক করুন</span></span>
         </div>
         <div id="gallery-photos-grid" class="mt-2.5 grid grid-cols-2 md:grid-cols-4 gap-3">
-          <article class="group rounded-xl ring-1 ring-slate-200/80 overflow-hidden bg-slate-50/50">
+          <article class="group rounded-md border border-slate-200 overflow-hidden bg-slate-50/50">
             <button type="button" data-action="preview-photo" data-src="../assets/gallery/gram-sabha.jpg" data-title="Annual Gram Sabha, Nov 2026" class="block w-full aspect-[16/10] overflow-hidden bg-slate-100"><img src="../assets/gallery/gram-sabha.jpg" alt="Annual Gram Sabha meeting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"></button>
             <div class="p-2 flex items-center justify-between gap-1.5">
               <div class="min-w-0"><p class="text-xs font-semibold truncate"><span class="en">Annual Gram Sabha</span><span class="bn">বার্ষিক গ্রামসভা</span></p><p class="text-[11px] text-slate-400">Gram Sabha · 22/11</p></div>
               <button type="button" data-action="delete-photo" class="shrink-0 text-slate-400 hover:text-red-600 p-1" aria-label="Remove photo"><i class="ri-delete-bin-line"></i></button>
             </div>
           </article>
-          <article class="group rounded-xl ring-1 ring-slate-200/80 overflow-hidden bg-slate-50/50">
+          <article class="group rounded-md border border-slate-200 overflow-hidden bg-slate-50/50">
             <button type="button" data-action="preview-photo" data-src="../assets/gallery/special-events.jpg" data-title="Republic Day Celebration" class="block w-full aspect-[16/10] overflow-hidden bg-slate-100"><img src="../assets/gallery/special-events.jpg" alt="Republic Day flag hoisting ceremony" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"></button>
             <div class="p-2 flex items-center justify-between gap-1.5">
               <div class="min-w-0"><p class="text-xs font-semibold truncate"><span class="en">Republic Day Flag</span><span class="bn">প্রজাতন্ত্র দিবস</span></p><p class="text-[11px] text-slate-400">Special Events · 26/01</p></div>
               <button type="button" data-action="delete-photo" class="shrink-0 text-slate-400 hover:text-red-600 p-1" aria-label="Remove photo"><i class="ri-delete-bin-line"></i></button>
             </div>
           </article>
-          <article class="group rounded-xl ring-1 ring-slate-200/80 overflow-hidden bg-slate-50/50">
+          <article class="group rounded-md border border-slate-200 overflow-hidden bg-slate-50/50">
             <button type="button" data-action="preview-photo" data-src="../assets/gallery/award-distribution.jpg" data-title="Student Felicitation Ceremony" class="block w-full aspect-[16/10] overflow-hidden bg-slate-100"><img src="../assets/gallery/award-distribution.jpg" alt="Student receiving certificate and award" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"></button>
             <div class="p-2 flex items-center justify-between gap-1.5">
               <div class="min-w-0"><p class="text-xs font-semibold truncate"><span class="en">Student Felicitation</span><span class="bn">কৃতী ছাত্রছাত্রী সংবর্ধনা</span></p><p class="text-[11px] text-slate-400">Awards · 05/12</p></div>
               <button type="button" data-action="delete-photo" class="shrink-0 text-slate-400 hover:text-red-600 p-1" aria-label="Remove photo"><i class="ri-delete-bin-line"></i></button>
             </div>
           </article>
-          <article class="group rounded-xl ring-1 ring-slate-200/80 overflow-hidden bg-slate-50/50">
+          <article class="group rounded-md border border-slate-200 overflow-hidden bg-slate-50/50">
             <button type="button" data-action="preview-photo" data-src="../assets/gallery/health-camp.jpg" data-title="Mother & Child Health Camp" class="block w-full aspect-[16/10] overflow-hidden bg-slate-100"><img src="../assets/gallery/health-camp.jpg" alt="Rural health camp service desk" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"></button>
             <div class="p-2 flex items-center justify-between gap-1.5">
               <div class="min-w-0"><p class="text-xs font-semibold truncate"><span class="en">Health Camp</span><span class="bn">স্বাস্থ্য শিবির</span></p><p class="text-[11px] text-slate-400">Special Events · 10/12</p></div>
@@ -641,8 +658,8 @@ tailwind.config = {
     <!-- ================= DIRECTORY ================= -->
     <section id="directory" class="panel" hidden>
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-hand-heart-line"></i> <span class="en">Local Service Directory</span><span class="bn">স্থানীয় পরিষেবা তালিকা</span></h2>
-        <div class="flex gap-2"><button type="button" data-action="upload-file" data-accept=".csv,.xlsx,.xls" data-label="Service directory Excel" class="rounded-lg bg-white hover:bg-slate-50 ring-1 ring-slate-200 px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-upload-2-line"></i> <span class="en">Excel upload</span><span class="bn">Excel আপলোড</span></button><button type="button" data-action="new-dir-entry" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-add-line"></i> <span class="en">New entry</span><span class="bn">নতুন এন্ট্রি</span></button></div>
+        <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-hand-heart-line"></i> <span class="en">Local Service Directory</span><span class="bn">স্থানীয় পরিষেবা তালিকা</span></h2>
+        <div class="flex gap-2"><button type="button" data-action="upload-file" data-accept=".csv,.xlsx,.xls" data-label="Service directory Excel" class="rounded-lg bg-white hover:bg-slate-50 border border-slate-200 px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-upload-2-line"></i> <span class="en">Excel upload</span><span class="bn">Excel আপলোড</span></button><button type="button" data-action="new-dir-entry" class="rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-add-line"></i> <span class="en">New entry</span><span class="bn">নতুন এন্ট্রি</span></button></div>
       </div>
       <div class="mt-3 grid xl:grid-cols-3 gap-3">
         <div class="xl:col-span-2 card-surface overflow-x-auto">
@@ -682,14 +699,14 @@ tailwind.config = {
             <button type="button" data-action="upload-file" data-accept="image/*" data-label="Service entry photo" class="rounded-lg border-2 border-dashed border-slate-300 hover:bg-slate-50 p-2 text-center text-slate-500"><i class="ri-camera-line text-base block"></i><span class="en">Photo</span><span class="bn">ছবি</span></button>
             <button type="button" data-action="pin-map" class="rounded-lg border-2 border-dashed border-slate-300 hover:bg-slate-50 p-2 text-center text-slate-500"><i class="ri-map-pin-add-line text-base block"></i><span class="en">Pin on map</span><span class="bn">মানচিত্রে পিন</span></button>
           </div>
-          <button type="button" data-action="save-dir-entry" class="w-full rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white py-2 font-semibold text-xs shadow-sm"><i class="ri-save-line"></i> <span class="en">Save — shows on website instantly</span><span class="bn">সংরক্ষণ — ওয়েবসাইটে সঙ্গে সঙ্গে দেখাবে</span></button>
+          <button type="button" data-action="save-dir-entry" class="w-full rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white py-2 font-semibold text-xs shadow-sm"><i class="ri-save-line"></i> <span class="en">Save — shows on website instantly</span><span class="bn">সংরক্ষণ — ওয়েবসাইটে সঙ্গে সঙ্গে দেখাবে</span></button>
         </form>
       </div>
     </section>
 
     <!-- ================= POPULATION ================= -->
     <section id="population" class="panel" hidden>
-      <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-group-line"></i> <span class="en">Area &amp; Population</span><span class="bn">এলাকা ও জনসংখ্যা</span></h2>
+      <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-group-line"></i> <span class="en">Area &amp; Population</span><span class="bn">এলাকা ও জনসংখ্যা</span></h2>
       <div class="mt-3 card-surface p-4">
         <div class="flex flex-wrap items-center gap-2.5"><span class="text-xs font-semibold text-slate-600"><span class="en">Source:</span><span class="bn">তথ্যসূত্র:</span></span><select id="pop-source" class="field !w-auto text-xs"><option>Census 2011 / জনগণনা ২০১১</option><option>Panchayat Survey 2026</option></select><span class="text-[11px] text-slate-500"><span class="en">Village-wise breakdown enabled</span><span class="bn">গ্রাম অনুযায়ী আলাদা হিসাব চালু</span></span></div>
         <div class="mt-3 grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-2.5">
@@ -706,15 +723,15 @@ tailwind.config = {
           <label class="block"><span class="text-[11px] font-semibold text-slate-500"><span class="en">15–59 years</span><span class="bn">১৫–৫৯ বছর</span></span><input class="field mt-1" value="27,290"></label>
           <label class="block"><span class="text-[11px] font-semibold text-slate-500"><span class="en">60+ years</span><span class="bn">৬০+ বছর</span></span><input class="field mt-1" value="4,344"></label>
         </div>
-        <div class="mt-3 flex flex-wrap gap-2"><button type="button" data-action="save-population" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-3.5 py-2 font-semibold text-xs shadow-sm"><i class="ri-save-line"></i> <span class="en">Save</span><span class="bn">সংরক্ষণ</span></button><button type="button" data-action="open-village-table" class="rounded-lg bg-white hover:bg-slate-50 ring-1 ring-slate-200 px-3.5 py-2 font-semibold text-xs shadow-sm"><i class="ri-table-line"></i> <span class="en">Edit village-wise table</span><span class="bn">গ্রামভিত্তিক তালিকা সম্পাদনা</span></button></div>
+        <div class="mt-3 flex flex-wrap gap-2"><button type="button" data-action="save-population" class="rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white px-3.5 py-2 font-semibold text-xs shadow-sm"><i class="ri-save-line"></i> <span class="en">Save</span><span class="bn">সংরক্ষণ</span></button><button type="button" data-action="open-village-table" class="rounded-lg bg-white hover:bg-slate-50 border border-slate-200 px-3.5 py-2 font-semibold text-xs shadow-sm"><i class="ri-table-line"></i> <span class="en">Edit village-wise table</span><span class="bn">গ্রামভিত্তিক তালিকা সম্পাদনা</span></button></div>
       </div>
     </section>
 
     <!-- ================= GOVT LINKS ================= -->
     <section id="links" class="panel" hidden>
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-links-line"></i> <span class="en">Government Service Links</span><span class="bn">সরকারি পরিষেবার লিংক</span></h2>
-        <button type="button" data-action="add-govt-link" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-add-line"></i> <span class="en">New link</span><span class="bn">নতুন লিংক</span></button>
+        <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-links-line"></i> <span class="en">Government Service Links</span><span class="bn">সরকারি পরিষেবার লিংক</span></h2>
+        <button type="button" data-action="add-govt-link" class="rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-add-line"></i> <span class="en">New link</span><span class="bn">নতুন লিংক</span></button>
       </div>
       <div class="mt-3 card-surface overflow-x-auto">
         <table class="w-full min-w-[660px]">
@@ -732,9 +749,9 @@ tailwind.config = {
 
     <!-- ================= ADS ================= -->
     <section id="ads" class="panel" hidden>
-      <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-advertisement-line"></i> <span class="en">Local Business Advertisements</span><span class="bn">স্থানীয় ব্যবসার বিজ্ঞাপন</span></h2>
+      <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-advertisement-line"></i> <span class="en">Local Business Advertisements</span><span class="bn">স্থানীয় ব্যবসার বিজ্ঞাপন</span></h2>
       <div class="mt-3 grid md:grid-cols-2 xl:grid-cols-4 gap-3">
-        <div class="rounded-xl bg-gradient-to-br from-violet-600 to-indigo-700 text-white p-3.5 shadow-sm"><p class="text-white/75 text-xs"><span class="en">Running</span><span class="bn">চলছে</span></p><p id="ads-running-count" class="font-display font-extrabold text-2xl mt-0.5">14</p><p class="text-[11px] text-white/75"><span class="en">Income this month ₹4,200</span><span class="bn">এই মাসে আয় ₹৪,২০০</span></p></div>
+        <div class="rounded-md bg-gradient-to-br from-violet-600 to-indigo-700 text-white p-3.5 shadow-sm"><p class="text-white/75 text-xs"><span class="en">Running</span><span class="bn">চলছে</span></p><p id="ads-running-count" class="font-display font-extrabold text-2xl mt-0.5">14</p><p class="text-[11px] text-white/75"><span class="en">Income this month ₹4,200</span><span class="bn">এই মাসে আয় ₹৪,২০০</span></p></div>
         <div class="card-surface border-t-2 border-t-amber-500 p-3.5"><p class="text-slate-500 text-xs"><span class="en">Awaiting approval</span><span class="bn">অনুমোদন বাকি</span></p><p id="ads-pending-count" class="font-display font-extrabold text-2xl text-amber-600 mt-0.5">4</p></div>
         <div class="card-surface border-t-2 border-t-red-500 p-3.5"><p class="text-slate-500 text-xs"><span class="en">Expiring in 7 days</span><span class="bn">৭ দিনে মেয়াদ শেষ</span></p><p class="font-display font-extrabold text-2xl text-red-600 mt-0.5">3</p></div>
         <div class="card-surface border-t-2 border-t-chakra-600 p-3.5"><p class="text-slate-500 text-xs"><span class="en">Fee rate (30 days)</span><span class="bn">ফি হার (৩০ দিন)</span></p><p class="font-display font-extrabold text-2xl mt-0.5">₹300</p><p class="text-[11px] text-slate-400"><span class="en">To be fixed by Panchayat</span><span class="bn">পঞ্চায়েত ঠিক করবে</span></p></div>
@@ -753,16 +770,16 @@ tailwind.config = {
 
     <!-- ================= OFFICIALS ================= -->
     <section id="officials" class="panel" hidden>
-      <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-user-star-line"></i> <span class="en">Officials &amp; Office Details</span><span class="bn">পদাধিকারী ও অফিসের তথ্য</span></h2>
+      <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-user-star-line"></i> <span class="en">Officials &amp; Office Details</span><span class="bn">পদাধিকারী ও অফিসের তথ্য</span></h2>
       <div class="mt-3 grid xl:grid-cols-3 gap-3">
         <form class="card-surface p-4 space-y-2.5">
-          <div class="flex items-center gap-3"><span class="w-12 h-12 rounded-xl bg-saffron-50 text-saffron-600 grid place-items-center font-display font-extrabold text-base"><span class="en">RS</span><span class="bn">রস</span></span><div><span class="chip bg-saffron-100 text-saffron-700"><span class="en">Pradhan</span><span class="bn">প্রধান</span></span><button type="button" data-action="upload-file" data-accept="image/*" data-label="Pradhan photo" class="block text-[11px] text-chakra-600 hover:underline font-semibold mt-1"><i class="ri-camera-line"></i> <span class="en">Change photo</span><span class="bn">ছবি বদলান</span></button></div></div>
+          <div class="flex items-center gap-3"><span class="w-12 h-12 rounded-md bg-saffron-50 text-saffron-600 grid place-items-center font-display font-extrabold text-base"><span class="en">RS</span><span class="bn">রস</span></span><div><span class="chip bg-saffron-100 text-saffron-700"><span class="en">Pradhan</span><span class="bn">প্রধান</span></span><button type="button" data-action="upload-file" data-accept="image/*" data-label="Pradhan photo" class="block text-[11px] text-chakra-600 hover:underline font-semibold mt-1"><i class="ri-camera-line"></i> <span class="en">Change photo</span><span class="bn">ছবি বদলান</span></button></div></div>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Name</span><span class="bn">নাম</span></span><input class="field mt-1 en" value="Smt. Ruma Sarkar"><input class="field mt-1 bn" value="শ্রীমতী রুমা সরকার"></label>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Public phone</span><span class="bn">প্রকাশযোগ্য ফোন</span></span><input class="field mt-1" value="94330 52716"></label>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Message</span><span class="bn">বার্তা</span></span><textarea class="field mt-1 en" rows="2">Our aim is to bring government services to every household.</textarea><textarea class="field mt-1 bn" rows="2">প্রতিটি পরিবারের কাছে সরকারি পরিষেবা পৌঁছে দেওয়াই আমাদের লক্ষ্য।</textarea></label>
         </form>
         <form class="card-surface p-4 space-y-2.5">
-          <div class="flex items-center gap-3"><span class="w-12 h-12 rounded-xl bg-indigreen-50 text-indigreen-600 grid place-items-center font-display font-extrabold text-base"><span class="en">AG</span><span class="bn">অঘ</span></span><div><span class="chip bg-indigreen-100 text-indigreen-700"><span class="en">Upa-Pradhan</span><span class="bn">উপপ্রধান</span></span><button type="button" data-action="upload-file" data-accept="image/*" data-label="Upa-Pradhan photo" class="block text-[11px] text-chakra-600 hover:underline font-semibold mt-1"><i class="ri-camera-line"></i> <span class="en">Change photo</span><span class="bn">ছবি বদলান</span></button></div></div>
+          <div class="flex items-center gap-3"><span class="w-12 h-12 rounded-md bg-indigreen-50 text-indigreen-600 grid place-items-center font-display font-extrabold text-base"><span class="en">AG</span><span class="bn">অঘ</span></span><div><span class="chip bg-indigreen-100 text-indigreen-700"><span class="en">Upa-Pradhan</span><span class="bn">উপপ্রধান</span></span><button type="button" data-action="upload-file" data-accept="image/*" data-label="Upa-Pradhan photo" class="block text-[11px] text-chakra-600 hover:underline font-semibold mt-1"><i class="ri-camera-line"></i> <span class="en">Change photo</span><span class="bn">ছবি বদলান</span></button></div></div>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Name</span><span class="bn">নাম</span></span><input class="field mt-1 en" value="Shri Amalendu Ghosh"><input class="field mt-1 bn" value="শ্রী অমলেন্দু ঘোষ"></label>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Public phone</span><span class="bn">প্রকাশযোগ্য ফোন</span></span><input class="field mt-1" value="98314 67205"></label>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Message</span><span class="bn">বার্তা</span></span><textarea class="field mt-1 en" rows="2">With the citizen app, emergency help and tax updates are now in your hands.</textarea><textarea class="field mt-1 bn" rows="2">নাগরিক অ্যাপের মাধ্যমে জরুরি সাহায্য আর করের খবর এখন আপনার হাতের মুঠোয়।</textarea></label>
@@ -772,8 +789,8 @@ tailwind.config = {
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Helpline</span><span class="bn">হেল্পলাইন</span></span><input class="field mt-1" value="033 2563 4182"></label>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">WhatsApp number</span><span class="bn">WhatsApp নম্বর</span></span><input class="field mt-1" value="98300 41827"></label>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Office hours</span><span class="bn">অফিস খোলার সময়</span></span><input class="field mt-1 en" value="Mon – Fri, 10 AM – 5 PM"><input class="field mt-1 bn" value="সোম – শুক্র, সকাল ১০টা – বিকেল ৫টা"></label>
-          <div><span class="text-xs font-semibold text-slate-600"><span class="en">President &amp; PM photos</span><span class="bn">রাষ্ট্রপতি ও প্রধানমন্ত্রীর ছবি</span></span><span class="mt-1 flex gap-2 text-xs"><button type="button" data-action="upload-file" data-accept="image/*" data-label="President photo" class="flex-1 rounded-lg ring-1 ring-slate-200 hover:bg-slate-50 p-1.5 text-center"><i class="ri-checkbox-circle-fill text-indigreen-500"></i> <span class="en">President</span><span class="bn">রাষ্ট্রপতি</span></button><button type="button" data-action="upload-file" data-accept="image/*" data-label="Prime Minister photo" class="flex-1 rounded-lg ring-1 ring-slate-200 hover:bg-slate-50 p-1.5 text-center"><i class="ri-checkbox-circle-fill text-indigreen-500"></i> <span class="en">Prime Minister</span><span class="bn">প্রধানমন্ত্রী</span></button></span></div>
-          <button type="button" data-action="save-officials" class="mt-auto w-full rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white py-2 font-semibold text-xs shadow-sm"><i class="ri-save-line"></i> <span class="en">Save all</span><span class="bn">সব সংরক্ষণ</span></button>
+          <div><span class="text-xs font-semibold text-slate-600"><span class="en">President &amp; PM photos</span><span class="bn">রাষ্ট্রপতি ও প্রধানমন্ত্রীর ছবি</span></span><span class="mt-1 flex gap-2 text-xs"><button type="button" data-action="upload-file" data-accept="image/*" data-label="President photo" class="flex-1 rounded-lg border border-slate-200 hover:bg-slate-50 p-1.5 text-center"><i class="ri-checkbox-circle-fill text-indigreen-500"></i> <span class="en">President</span><span class="bn">রাষ্ট্রপতি</span></button><button type="button" data-action="upload-file" data-accept="image/*" data-label="Prime Minister photo" class="flex-1 rounded-lg border border-slate-200 hover:bg-slate-50 p-1.5 text-center"><i class="ri-checkbox-circle-fill text-indigreen-500"></i> <span class="en">Prime Minister</span><span class="bn">প্রধানমন্ত্রী</span></button></span></div>
+          <button type="button" data-action="save-officials" class="mt-auto w-full rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white py-2 font-semibold text-xs shadow-sm"><i class="ri-save-line"></i> <span class="en">Save all</span><span class="bn">সব সংরক্ষণ</span></button>
         </form>
       </div>
     </section>
@@ -781,13 +798,13 @@ tailwind.config = {
     <!-- ================= USERS & ROLES ================= -->
     <section id="users" class="panel" hidden>
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-shield-user-line"></i> <span class="en">Users &amp; Roles</span><span class="bn">ব্যবহারকারী ও ভূমিকা</span></h2>
-        <button type="button" data-action="add-staff" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-user-add-line"></i> <span class="en">New staff</span><span class="bn">নতুন কর্মী</span></button>
+        <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-shield-user-line"></i> <span class="en">Users &amp; Roles</span><span class="bn">ব্যবহারকারী ও ভূমিকা</span></h2>
+        <button type="button" data-action="add-staff" class="rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-user-add-line"></i> <span class="en">New staff</span><span class="bn">নতুন কর্মী</span></button>
       </div>
       <div class="mt-3 grid xl:grid-cols-5 gap-3">
         <div id="staff-list" class="xl:col-span-2 card-surface divide-y divide-slate-100">
-          <div class="p-3 flex items-center gap-2.5"><span class="w-8 h-8 shrink-0 rounded-full bg-saffron-500 text-white grid place-items-center font-bold text-xs"><span class="en">SM</span><span class="bn">সু</span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Subrata Mondal</span><span class="bn">সুব্রত মণ্ডল</span></b><p class="text-[11px] text-slate-500"><span class="en">Executive Assistant</span><span class="bn">নির্বাহী সহায়ক</span></p></div><span class="chip bg-chakra-100 text-chakra-700"><span class="en">Approver</span><span class="bn">অনুমোদক</span></span></div>
-          <div class="p-3 flex items-center gap-2.5"><span class="w-8 h-8 shrink-0 rounded-full bg-chakra-500 text-white grid place-items-center font-bold text-xs"><span class="en">PB</span><span class="bn">প্র</span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Pradip Biswas</span><span class="bn">প্রদীপ বিশ্বাস</span></b><p class="text-[11px] text-slate-500"><span class="en">Secretary</span><span class="bn">সচিব</span></p></div><span class="chip bg-chakra-100 text-chakra-700"><span class="en">Approver</span><span class="bn">অনুমোদক</span></span></div>
+          <div class="p-3 flex items-center gap-2.5"><span class="w-8 h-8 shrink-0 rounded-full bg-saffron-500 text-white grid place-items-center font-bold text-xs"><span class="en">SM</span><span class="bn">সু</span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Subrata Mondal</span><span class="bn">সুব্রত মণ্ডল</span></b><p class="text-[11px] text-slate-500"><span class="en">Executive Assistant</span><span class="bn">নির্বাহী সহায়ক</span></p></div><span class="chip bg-chakra-100 text-[#0B235A]"><span class="en">Approver</span><span class="bn">অনুমোদক</span></span></div>
+          <div class="p-3 flex items-center gap-2.5"><span class="w-8 h-8 shrink-0 rounded-full bg-chakra-500 text-white grid place-items-center font-bold text-xs"><span class="en">PB</span><span class="bn">প্র</span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Pradip Biswas</span><span class="bn">প্রদীপ বিশ্বাস</span></b><p class="text-[11px] text-slate-500"><span class="en">Secretary</span><span class="bn">সচিব</span></p></div><span class="chip bg-chakra-100 text-[#0B235A]"><span class="en">Approver</span><span class="bn">অনুমোদক</span></span></div>
           <div class="p-3 flex items-center gap-2.5"><span class="w-8 h-8 shrink-0 rounded-full bg-indigreen-500 text-white grid place-items-center font-bold text-xs"><span class="en">DK</span><span class="bn">দে</span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Debasish Kar</span><span class="bn">দেবাশিস কর</span></b><p class="text-[11px] text-slate-500"><span class="en">Agency staff · Data</span><span class="bn">সংস্থার কর্মী · ডেটা</span></p></div><span class="chip bg-indigreen-100 text-indigreen-700"><span class="en">Data operator</span><span class="bn">ডেটা অপারেটর</span></span></div>
           <div class="p-3 flex items-center gap-2.5"><span class="w-8 h-8 shrink-0 rounded-full bg-red-500 text-white grid place-items-center font-bold text-xs"><span class="en">MS</span><span class="bn">মি</span></span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Mitali Saha</span><span class="bn">মিতালী সাহা</span></b><p class="text-[11px] text-slate-500"><span class="en">Health coordination</span><span class="bn">স্বাস্থ্য সমন্বয়</span></p></div><span class="chip bg-red-100 text-red-700"><span class="en">SOS monitor</span><span class="bn">SOS দেখাশোনা</span></span></div>
           <div class="p-3 flex items-center gap-2.5"><span class="w-8 h-8 shrink-0 rounded-full bg-slate-700 text-white grid place-items-center font-bold text-xs">A</span><div class="flex-1 min-w-0"><b class="text-xs"><span class="en">Agency Admin</span><span class="bn">সংস্থা অ্যাডমিন</span></b><p class="text-[11px] text-slate-500"><span class="en">Technical support</span><span class="bn">কারিগরি সহায়তা</span></p></div><span class="chip bg-slate-200 text-slate-700"><span class="en">Super admin</span><span class="bn">সুপার অ্যাডমিন</span></span></div>
@@ -811,17 +828,17 @@ tailwind.config = {
 
     <!-- ================= BACKUP & HANDOVER ================= -->
     <section id="backup" class="panel" hidden>
-      <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-database-2-line"></i> <span class="en">Backup &amp; Handover</span><span class="bn">ব্যাকআপ ও হস্তান্তর</span></h2>
+      <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-database-2-line"></i> <span class="en">Backup &amp; Handover</span><span class="bn">ব্যাকআপ ও হস্তান্তর</span></h2>
       <div class="mt-3 grid xl:grid-cols-2 gap-3">
         <div class="card-surface p-4">
-          <div class="flex items-center justify-between"><h3 class="font-display font-bold"><span class="en">Backups</span><span class="bn">ব্যাকআপ</span></h3><button type="button" data-action="backup-now" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-2.5 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-refresh-line"></i> <span class="en">Backup now</span><span class="bn">এখনই ব্যাকআপ</span></button></div>
+          <div class="flex items-center justify-between"><h3 class="font-display font-bold"><span class="en">Backups</span><span class="bn">ব্যাকআপ</span></h3><button type="button" data-action="backup-now" class="rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white px-2.5 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-refresh-line"></i> <span class="en">Backup now</span><span class="bn">এখনই ব্যাকআপ</span></button></div>
           <ul id="backup-list" class="mt-2.5 divide-y divide-slate-100 text-xs">
-            <li class="py-2 flex items-center gap-2.5"><i class="ri-checkbox-circle-fill text-lg text-indigreen-500"></i><span class="flex-1"><b><span class="en">13 December 2026, 2:00 AM</span><span class="bn">১৩ ডিসেম্বর ২০২৬, রাত ২:০০</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Automatic · 384 MB</span><span class="bn">স্বয়ংক্রিয় · ৩৮৪ MB</span></span></span><button type="button" data-action="download-backup" data-file="backup-2026-12-13.sql.gz" class="text-base text-chakra-600 hover:text-chakra-700" aria-label="Download backup"><i class="ri-download-2-line"></i></button></li>
-            <li class="py-2 flex items-center gap-2.5"><i class="ri-checkbox-circle-fill text-lg text-indigreen-500"></i><span class="flex-1"><b><span class="en">12 December 2026, 2:00 AM</span><span class="bn">১২ ডিসেম্বর ২০২৬, রাত ২:০০</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Automatic · 381 MB</span><span class="bn">স্বয়ংক্রিয় · ৩৮১ MB</span></span></span><button type="button" data-action="download-backup" data-file="backup-2026-12-12.sql.gz" class="text-base text-chakra-600 hover:text-chakra-700" aria-label="Download backup"><i class="ri-download-2-line"></i></button></li>
-            <li class="py-2 flex items-center gap-2.5"><i class="ri-checkbox-circle-fill text-lg text-indigreen-500"></i><span class="flex-1"><b><span class="en">10 December 2026, 4:15 PM</span><span class="bn">১০ ডিসেম্বর ২০২৬, বিকেল ৪:১৫</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Manual · before tax list upload</span><span class="bn">হাতে · কর তালিকা আপলোডের আগে</span></span></span><button type="button" data-action="download-backup" data-file="backup-2026-12-10-manual.sql.gz" class="text-base text-chakra-600 hover:text-chakra-700" aria-label="Download backup"><i class="ri-download-2-line"></i></button></li>
+            <li class="py-2 flex items-center gap-2.5"><i class="ri-checkbox-circle-fill text-lg text-indigreen-500"></i><span class="flex-1"><b><span class="en">13 December 2026, 2:00 AM</span><span class="bn">১৩ ডিসেম্বর ২০২৬, রাত ২:০০</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Automatic · 384 MB</span><span class="bn">স্বয়ংক্রিয় · ৩৮৪ MB</span></span></span><button type="button" data-action="download-backup" data-file="backup-2026-12-13.sql.gz" class="text-base text-chakra-600 hover:text-[#0B235A]" aria-label="Download backup"><i class="ri-download-2-line"></i></button></li>
+            <li class="py-2 flex items-center gap-2.5"><i class="ri-checkbox-circle-fill text-lg text-indigreen-500"></i><span class="flex-1"><b><span class="en">12 December 2026, 2:00 AM</span><span class="bn">১২ ডিসেম্বর ২০২৬, রাত ২:০০</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Automatic · 381 MB</span><span class="bn">স্বয়ংক্রিয় · ৩৮১ MB</span></span></span><button type="button" data-action="download-backup" data-file="backup-2026-12-12.sql.gz" class="text-base text-chakra-600 hover:text-[#0B235A]" aria-label="Download backup"><i class="ri-download-2-line"></i></button></li>
+            <li class="py-2 flex items-center gap-2.5"><i class="ri-checkbox-circle-fill text-lg text-indigreen-500"></i><span class="flex-1"><b><span class="en">10 December 2026, 4:15 PM</span><span class="bn">১০ ডিসেম্বর ২০২৬, বিকেল ৪:১৫</span></b><br><span class="text-[11px] text-slate-500"><span class="en">Manual · before tax list upload</span><span class="bn">হাতে · কর তালিকা আপলোডের আগে</span></span></span><button type="button" data-action="download-backup" data-file="backup-2026-12-10-manual.sql.gz" class="text-base text-chakra-600 hover:text-[#0B235A]" aria-label="Download backup"><i class="ri-download-2-line"></i></button></li>
           </ul>
           <div class="mt-2.5 rounded-lg bg-chakra-50 p-3 text-xs">
-            <p class="font-semibold text-chakra-700"><i class="ri-key-2-line"></i> <span class="en">Handed to the Panchayat at contract end</span><span class="bn">চুক্তি শেষে পঞ্চায়েতকে যা দেওয়া হবে</span></p>
+            <p class="font-semibold text-[#0B235A]"><i class="ri-key-2-line"></i> <span class="en">Handed to the Panchayat at contract end</span><span class="bn">চুক্তি শেষে পঞ্চায়েতকে যা দেওয়া হবে</span></p>
             <ul class="mt-1.5 grid sm:grid-cols-2 gap-1 text-slate-700 text-[11px]">
               <li><i class="ri-check-line text-indigreen-600"></i> <span class="en">All data (Excel &amp; database)</span><span class="bn">সব তথ্য (Excel ও ডেটাবেস)</span></li>
               <li><i class="ri-check-line text-indigreen-600"></i> <span class="en">Admin access</span><span class="bn">অ্যাডমিন অ্যাক্সেস</span></li>
@@ -848,19 +865,19 @@ tailwind.config = {
     <!-- ================= SETTINGS ================= -->
     <section id="settings" class="panel" hidden>
       <div class="flex flex-wrap items-center justify-between gap-2.5">
-        <h2 class="font-display font-extrabold text-chakra-700 flex items-center gap-2"><i class="ri-settings-3-line"></i> <span class="en">Settings</span><span class="bn">সেটিংস</span></h2>
-        <button type="button" data-action="save-settings" class="rounded-lg bg-chakra-600 hover:bg-chakra-700 text-white px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-save-line"></i> <span class="en">Save settings</span><span class="bn">সেটিংস সংরক্ষণ</span></button>
+        <h2 class="font-display font-extrabold text-[#0B235A] flex items-center gap-2"><i class="ri-settings-3-line"></i> <span class="en">Settings</span><span class="bn">সেটিংস</span></h2>
+        <button type="button" data-action="save-settings" class="rounded-lg bg-[#0B235A] hover:bg-[#16389E] text-white px-3 py-1.5 font-semibold text-xs shadow-sm"><i class="ri-save-line"></i> <span class="en">Save settings</span><span class="bn">সেটিংস সংরক্ষণ</span></button>
       </div>
       <div class="mt-3 grid md:grid-cols-2 xl:grid-cols-3 gap-3">
         <div class="card-surface p-4 space-y-2.5">
           <h3 class="font-display font-bold"><i class="ri-global-line text-chakra-600"></i> <span class="en">Domain &amp; Website</span><span class="bn">ডোমেন ও ওয়েবসাইট</span></h3>
-          <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Domain</span><span class="bn">ডোমেন</span></span><input class="field mt-1" value="bilkanda2gp.gov.in"></label>
+          <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Domain</span><span class="bn">ডোমেন</span></span><input class="field mt-1" value="" placeholder="Enter Panchayat domain"></label>
           <p class="text-[11px] text-amber-700 bg-amber-50 rounded-lg p-2"><i class="ri-error-warning-line"></i> <span class="en">Spelling, availability and NIC approval still to be checked</span><span class="bn">বানান, প্রাপ্যতা ও NIC অনুমোদন যাচাই বাকি</span></p>
           <div><span class="text-xs font-semibold text-slate-600"><span class="en">Languages</span><span class="bn">ভাষা</span></span><div class="mt-1 flex flex-wrap gap-1.5 text-xs"><button type="button" data-action="toggle-setting-chip" data-active="true" class="chip bg-chakra-600 text-white !py-1 !px-2.5">English · <span class="en">default</span><span class="bn">ডিফল্ট</span></button><button type="button" data-action="toggle-setting-chip" data-active="true" class="chip bg-chakra-600 text-white !py-1 !px-2.5">বাংলা</button></div></div>
         </div>
         <div class="card-surface p-4 space-y-2.5">
           <h3 class="font-display font-bold"><i class="ri-smartphone-line text-chakra-600"></i> <span class="en">App</span><span class="bn">অ্যাপ</span></h3>
-          <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Official download link</span><span class="bn">আধিকারিক ডাউনলোড লিংক</span></span><input class="field mt-1" value="https://bilkanda2gp.gov.in/app"></label>
+          <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Official download link</span><span class="bn">আধিকারিক ডাউনলোড লিংক</span></span><input class="field mt-1" value="../mobile-app/index.html"></label>
           <div class="flex gap-2 text-xs"><button type="button" data-action="toggle-platform-chip" data-active="true" class="flex-1 rounded-lg ring-2 ring-indigreen-500 bg-indigreen-50 p-1.5 text-center font-semibold"><i class="ri-google-play-fill text-indigreen-600"></i> Android</button><button type="button" data-action="toggle-platform-chip" data-active="true" class="flex-1 rounded-lg ring-2 ring-chakra-500 bg-chakra-50 p-1.5 text-center font-semibold"><i class="ri-apple-fill"></i> iPhone</button></div>
           <label class="block"><span class="text-xs font-semibold text-slate-600"><span class="en">Fake app complaint number</span><span class="bn">নকল অ্যাপের অভিযোগ নম্বর</span></span><input class="field mt-1" value="033 2563 4182"></label>
         </div>
@@ -898,8 +915,10 @@ tailwind.config = {
 (() => {
   const panels = [...document.querySelectorAll('main > section.panel[id]')];
   const panelIds = new Set(panels.map((p) => p.id));
-  const navLinks = [...document.querySelectorAll('aside nav a[href^="#"], #mobile-nav a[href^="#"]')];
-  const mobileNav = document.getElementById('mobile-nav');
+  const navLinks = [...document.querySelectorAll('#admin-sidebar nav a[href^="#"]')];
+  const sidebarEl = document.getElementById('admin-sidebar');
+  const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+  const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const fileInput = document.getElementById('shared-file-input');
   const modal = document.getElementById('admin-modal');
@@ -1200,7 +1219,7 @@ tailwind.config = {
       bn: '<span class="chip bg-chakra-100 text-chakra-700">[ক্যাম্পের নাম]</span> আগামী <span class="chip bg-chakra-100 text-chakra-700">[তারিখ ও সময়]</span>, <span class="chip bg-chakra-100 text-chakra-700">[জায়গা]</span>-এ অনুষ্ঠিত হবে। ভোটার কার্ড ও পাসবই আনুন।'
     },
     notice: {
-      en: 'Important notice from Bilkanda II Gram Panchayat: <span class="chip bg-chakra-100 text-chakra-700">[subject]</span>. Check the app or bilkanda2gp.gov.in for full details.',
+      en: 'Important notice from Bilkanda II Gram Panchayat: <span class="chip bg-chakra-100 text-chakra-700">[subject]</span>. Check the Citizen App or official Panchayat website for full details.',
       bn: 'বিলকান্দা-২ গ্রাম পঞ্চায়েতের জরুরি বিজ্ঞপ্তি: <span class="chip bg-chakra-100 text-chakra-700">[বিষয়]</span>। বিস্তারিত জানতে অ্যাপ বা ওয়েবসাইট দেখুন।'
     }
   };
@@ -1744,12 +1763,32 @@ tailwind.config = {
     if (e.target === modal) modal.close();
   });
 
-  if (mobileBtn && mobileNav) {
-    mobileBtn.addEventListener('click', () => {
-      const hidden = mobileNav.classList.toggle('hidden');
-      mobileBtn.setAttribute('aria-expanded', String(!hidden));
-    });
+  function setDrawerOpen(open) {
+    if (!sidebarEl || !sidebarBackdrop) return;
+    sidebarEl.classList.toggle('-translate-x-full', !open);
+    sidebarBackdrop.classList.toggle('hidden', !open);
+    mobileBtn?.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('overflow-hidden', open);
   }
+  mobileBtn?.addEventListener('click', () => {
+    const isClosed = sidebarEl.classList.contains('-translate-x-full');
+    setDrawerOpen(isClosed);
+  });
+  sidebarCloseBtn?.addEventListener('click', () => setDrawerOpen(false));
+  sidebarBackdrop?.addEventListener('click', () => setDrawerOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sidebarEl && !sidebarEl.classList.contains('-translate-x-full')) {
+      setDrawerOpen(false);
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) setDrawerOpen(false);
+  });
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth < 1024) setDrawerOpen(false);
+    });
+  });
 
   window.addEventListener('hashchange', () => {
     showPanel(location.hash.slice(1), true);
